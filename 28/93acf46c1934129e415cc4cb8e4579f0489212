@@ -1,0 +1,19 @@
+next.config.ts
+  s_72750757f426de::t_0e84e939fbaff9 2,13-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2893acf46c1934129e415cc4cb8e4579f0489212",
+  "prompts": {},
+  "sessions": {
+    "s_72750757f426de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29334-3834-7c43-b5ca-690019227542",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
