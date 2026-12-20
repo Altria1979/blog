@@ -1,0 +1,30 @@
+README.md
+  s_72750757f426de::t_99165ac4dfdb2d 3
+  s_72750757f426de::t_1a7e75cb6bd299 28
+  s_72750757f426de::t_87bc02c9dc6ee0 85
+components/site-layout.tsx
+  s_72750757f426de::t_87bc02c9dc6ee0 21
+blog.config.ts
+  s_72750757f426de::t_99165ac4dfdb2d 1,9,13
+app/favicon.ico/route.ts
+  s_72750757f426de::t_87bc02c9dc6ee0 4-5
+docs/image-storage.md
+  s_72750757f426de::t_1a7e75cb6bd299 5,7
+  s_72750757f426de::t_3977adb3b1449b 77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89c75f81177e489543a1607dc39e20f6725900fd",
+  "prompts": {},
+  "sessions": {
+    "s_72750757f426de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29334-3834-7c43-b5ca-690019227542",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
