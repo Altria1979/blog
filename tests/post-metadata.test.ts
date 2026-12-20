@@ -193,10 +193,13 @@ test("YAML drafts and localized publication still follow the existing visibility
   assert.equal(translated?.locale, "en");
 });
 
-test("all existing published articles remain readable with the YAML parser", () => {
-  const slugs = getPosts().map(post => post.slug);
-  for (const slug of ["nextjs-blog", "2023-year-in-review", "2024-year-in-review", "2025-year-in-review"]) assert.ok(slugs.includes(slug), slug);
-  for (const locale of ["en", "ja"] as const) assert.ok(getPosts(undefined, locale).some(post => post.slug === "nextjs-blog"));
+test("published year reviews remain readable in all three languages with the YAML parser", () => {
+  for (const locale of ["zh", "en", "ja"] as const) {
+    const slugs = getPosts(undefined, locale).map(post => post.slug);
+    for (const slug of ["2023-year-in-review", "2024-year-in-review", "2025-year-in-review"]) {
+      assert.ok(slugs.includes(slug), `${locale}/${slug}`);
+    }
+  }
 });
 
 test("MDC excerpts and word counts use readable content rather than component syntax", () => {

@@ -37,7 +37,7 @@ SOFTWARE.
 
 The language routing and language/theme capsule are adapted for Next.js and React from [senshinya/blog](https://github.com/senshinya/blog), pinned at `6dac6683dbd0e9c9a921a7790086a44696d43910` (Clarity 3.8.0). Reference files: `app/components/blog/LangToggle.vue`, `app/components/blog/ReadingPreferences.vue`, `app/assets/css/reading-preferences.css`, `app/composables/useLocaleAlternates.ts`, and `modules/i18n-manifest`.
 
-The original authors' posts, photos, personal information, and service configurations are not included. English and Japanese posts translate Altria's Next.js blog implementation article. Altria's year-in-review posts migrated from Juejin retain their source links. The Next.js article cover, wallhaven-y8137x.jpg, was supplied by the user; image rights are separate from the site's software license.
+The original authors' posts, photos, personal information, and service configurations are not included. Altria's year-in-review posts migrated from Juejin retain their source links and have English and Japanese translations. The user supplied the former article cover wallhaven-y8137x.jpg. Image rights are separate from the site's software license.
 
 The brand's blurred, floating emoji background is also adapted from `app/components/blog/BlogHeader.global.vue` at the same pinned revision. It uses Altria's configurable decorations, CSS-only hover/focus activation, and the site's reduced-motion preference.
 
