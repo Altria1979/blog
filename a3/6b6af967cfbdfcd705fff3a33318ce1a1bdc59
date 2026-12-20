@@ -1,0 +1,39 @@
+tests/i18n.test.ts
+  s_b3631a6c166fa8::t_a8de06d42f9ca5 34-47,52,58,85
+app/sitemap.ts
+  s_b3631a6c166fa8::t_efa7c8d3c07eaf 16-22
+  s_b3631a6c166fa8::t_b461cc65856fa5 4
+lib/theme.ts
+  s_b3631a6c166fa8::t_540a13b9c0942a 1-18
+components/site-layout.tsx
+  s_b3631a6c166fa8::t_540a13b9c0942a 8,29,31-37,43
+components/locale-provider.tsx
+  s_b3631a6c166fa8::t_540a13b9c0942a 5,12-20
+lib/metadata.ts
+  s_b3631a6c166fa8::t_b461cc65856fa5 3,14,19
+  s_b3631a6c166fa8::t_efa7c8d3c07eaf 35-39
+tests/theme.test.ts
+  s_b3631a6c166fa8::t_e38dd99c4f9a0c 1-15
+components/theme-toggle.tsx
+  s_b3631a6c166fa8::t_540a13b9c0942a 6,10,13,18,34,37
+lib/i18n.ts
+  s_b3631a6c166fa8::t_b461cc65856fa5 3,15-18,20,23-25,28,31-32
+next.config.ts
+  s_b3631a6c166fa8::t_b461cc65856fa5 3,15-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a36b6af967cfbdfcd705fff3a33318ce1a1bdc59",
+  "prompts": {},
+  "sessions": {
+    "s_b3631a6c166fa8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29349-476d-75c0-8418-91f253de0fbb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
