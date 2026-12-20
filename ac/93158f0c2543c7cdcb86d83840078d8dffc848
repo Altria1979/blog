@@ -1,0 +1,37 @@
+lib/i18n.ts
+  s_b3631a6c166fa8::t_9e316153080f76 58-59
+lib/messages.ts
+  s_b3631a6c166fa8::t_28bad635a88c39 7,37,65
+app/_pages/about.tsx
+  s_b3631a6c166fa8::t_28bad635a88c39 4
+  s_b3631a6c166fa8::t_1208ee1aa05826 43
+  s_b3631a6c166fa8::t_4e74de71d8272f 7-10,13,41-42,44-59,71-76
+  s_b3631a6c166fa8::t_d4b731be9fac53 62-67
+blog.config.ts
+  s_b3631a6c166fa8::t_9e316153080f76 43
+  s_b3631a6c166fa8::t_5e292886ec0cb2 20-31
+lib/page-messages.ts
+  s_b3631a6c166fa8::t_dcbd4acb6aa7c0 11-15,37,41-43,80,84-86,123,127-129
+  s_b3631a6c166fa8::t_70bd78d1e323f8 36
+  s_b3631a6c166fa8::t_f04d6c6e930132 48,56
+  s_b3631a6c166fa8::t_07e7c67295a363 28-30,32,38-40,44,63-64,72-73,75,79,81-83,87,106-107,115-116,118,122,124-126,130,149-150
+  s_b3631a6c166fa8::t_d4b731be9fac53 17,45-47,49-55,57-62,88-105,131-148
+  s_b3631a6c166fa8::t_b32c4662152cf0 34,77,120
+  s_b3631a6c166fa8::t_dcc57803893197 33,35,76,78,119,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac93158f0c2543c7cdcb86d83840078d8dffc848",
+  "prompts": {},
+  "sessions": {
+    "s_b3631a6c166fa8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29349-476d-75c0-8418-91f253de0fbb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
