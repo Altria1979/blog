@@ -2,9 +2,9 @@
 
 [返回项目介绍](../README.md)
 
-图片由阿里云 OSS 托管，Bucket 为 `altria-blog-images-5225758`，地域为中国香港 `cn-hongkong`。仓库通过 `content/image-assets.json` 保存图片宽高、大小、SHA-256 和 MIME；图片二进制不随代码长期保存。
+正文、封面和分享图片由阿里云 OSS 托管，Bucket 为 `altria-blog-images-5225758`，地域为中国香港 `cn-hongkong`。仓库通过 `content/image-assets.json` 保存这些图片的宽高、大小、SHA-256 和 MIME，不长期保存其二进制文件。
 
-正文、封面、头像和分享图片继续使用 `/images/...` 逻辑路径，`lib/image-assets.ts` 默认映射到：
+这些图片使用 `/images/...` 逻辑路径，`lib/image-assets.ts` 默认映射到：
 
 ```text
 https://altria-blog-images-5225758.oss-cn-hongkong.aliyuncs.com
@@ -74,7 +74,7 @@ cat "$ALTRIA_VERIFY_DIR/headers.txt"
 
 ## 素材来源
 
-当前头像 `/images/avatar-altria.jpg` 使用用户提供的 `IMG_5614.jpg`，图片保存在 OSS。
+头像和浏览器图标共用用户提供的 `public/github-avatar.png`，随网站托管，不上传到 OSS。
 
 Next.js 建站文章封面使用用户提供的 `wallhaven-y8137x.jpg`，其图片授权独立于网站代码许可。
 

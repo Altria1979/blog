@@ -1,6 +1,6 @@
 # Altria Blog
 
-> 万事万物皆有数，希望你心里也有。
+> 总会有人去做的，不是吗？
 
 Altria 的个人博客，用来记录前端开发、技术实践、年度总结，以及生活和旅行中的见闻，也作为学习和实践 Next.js 的个人项目。
 
@@ -25,7 +25,7 @@ Altria 的个人博客，用来记录前端开发、技术实践、年度总结�
 | 语言与样式 | TypeScript 5.9 + 原生 CSS / CSS Modules |
 | 内容管理 | 本地 Markdown 文件 + YAML 元数据，使用 unified / remark / MDC 解析 |
 | 富内容 | Shiki 代码高亮、KaTeX 公式、Mermaid 图表、abcjs 乐谱 |
-| 图片存储 | 阿里云 OSS，仓库保存图片尺寸与校验清单 |
+| 图片存储 | 头像随网站托管，其余图片使用阿里云 OSS，仓库保存图片尺寸与校验清单 |
 | 访问统计 | Supabase / PostgreSQL，通过服务端 RPC 记录与聚合 |
 | 部署与域名 | Vercel 构建与 HTTPS，Cloudflare 仅托管 DNS |
 | 工程工具 | npm、ESLint、TypeScript 类型检查、Node.js 测试运行器 |
@@ -82,7 +82,7 @@ npm start
 | `SUPABASE_SECRET_KEY` | 服务端专用的 `sb_secret_...` 密钥；绝不能使用 `NEXT_PUBLIC_` 前缀或提交到 Git。 |
 | `SUPABASE_SERVICE_ROLE_KEY` | 可选的旧版 `service_role` JWT，仅在没有新 secret key 时使用；同样只放服务端。 |
 
-环境变量示例见 [`.env.example`](.env.example)，修改后需重新构建。图片由浏览器直接从 OSS 加载；自行部署可以沿用现有图片，也可以配置自己的图床。
+环境变量示例见 [`.env.example`](.env.example)，修改后需重新构建。头像随网站托管，正文和封面图片由浏览器直接从 OSS 加载。自行部署可以沿用现有图片，也可以配置自己的图床。
 
 ## 访问统计
 
