@@ -1,0 +1,39 @@
+app/sitemap.ts
+  s_c5fb1147f6dca2::t_3c240b570207ff 13
+docs/markdown-examples.md
+  s_c5fb1147f6dca2::t_05aabe66f534ad 163-164,166
+components/sidebar.tsx
+  s_c5fb1147f6dca2::t_3c240b570207ff 18
+README.md
+  s_c5fb1147f6dca2::t_05aabe66f534ad 13
+docs/diary.md
+  s_c5fb1147f6dca2::t_05aabe66f534ad 3
+lib/messages.ts
+  s_c5fb1147f6dca2::t_3c240b570207ff 4,34,62
+THIRD_PARTY_NOTICES.md
+  s_c5fb1147f6dca2::t_05aabe66f534ad 3,5
+tests/i18n.test.ts
+  s_c5fb1147f6dca2::t_761f36f0d10dea 38,75,87-93
+tests/diary-i18n.test.ts
+  s_c5fb1147f6dca2::t_761f36f0d10dea 30
+lib/i18n.ts
+  s_c5fb1147f6dca2::t_3c240b570207ff 33
+lib/metadata.ts
+  s_c5fb1147f6dca2::t_3c240b570207ff 25-27,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "505f20a7cdc59b55ad335c19c8847a897ebe5e67",
+  "prompts": {},
+  "sessions": {
+    "s_c5fb1147f6dca2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29338-dce7-7ee0-8b20-0197d0e110d4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
