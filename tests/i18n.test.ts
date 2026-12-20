@@ -35,7 +35,7 @@ test("language URLs preserve legacy Chinese paths, query values, and anchors", (
   const paths = [
     "/",
     "/posts/hello",
-    "/archives",
+    "/diary",
     "/about",
     "/?category=%E6%8A%80%E6%9C%AF&page=2#results",
     "/posts/hello?from=search&next=%2Fja%2Fabout#reading",
@@ -72,7 +72,7 @@ test("locale detection recognizes only supported complete first path segments", 
 });
 
 test("application alternates keep Chinese canonical paths and exclude removed or unknown pages", () => {
-  for (const path of ["/", "/archives", "/about"]) {
+  for (const path of ["/", "/diary", "/about"]) {
     const expected = {
       zh: path,
       en: localePath(path, "en"),
@@ -84,7 +84,13 @@ test("application alternates keep Chinese canonical paths and exclude removed or
       assert.deepEqual(getLocaleAlternates(`${localized}/`, {}), expected);
     }
   }
-  for (const path of ["/links", "/en/links", "/ja/links", "/zh/about", "/posts/missing", "/en/posts/missing", "/english/about", "/%E0%A4%A"]) {
+  for (const path of ["/links", "/anime", "/archives"]) {
+    for (const locale of locales) {
+      const localized = localePath(path, locale);
+      assert.deepEqual(getLocaleAlternates(localized, {}), {}, localized);
+    }
+  }
+  for (const path of ["/zh/about", "/posts/missing", "/en/posts/missing", "/english/about", "/%E0%A4%A"]) {
     assert.deepEqual(getLocaleAlternates(path, {}), {}, path);
   }
 });

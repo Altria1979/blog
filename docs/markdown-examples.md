@@ -160,10 +160,10 @@ entries:
     avatar: /icon.jpg
     desc: 站点介绍
   - author: Altria
-    sitenick: 归档
-    link: /archives
+    sitenick: 日记
+    link: /diary
     avatar: /icon.jpg
-    desc: 文章归档
+    desc: 图文日记
 ---
 ::
 

@@ -10,15 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestDate = getPosts()[0]?.date || blogConfig.established;
   const absolute = (paths: LocaleAlternates) => Object.fromEntries(Object.entries(paths).map(([lang, path]) => [lang, new URL(path, blogConfig.url).href]));
   return locales.flatMap((locale) => [
-    ...["/", "/archives", "/about"].map((path) => ({
+    ...["/", "/about"].map((path) => ({
       url: new URL(localePath(path, locale), blogConfig.url).href,
       lastModified: latestDate,
       alternates: { languages: metadataAlternates(locale, absolute(Object.fromEntries(locales.map((item) => [item, localePath(path, item)])))).languages },
     })),
-    {
-      url: new URL(localePath("/anime", locale), blogConfig.url).href,
-      alternates: { languages: metadataAlternates(locale, absolute(Object.fromEntries(locales.map((item) => [item, localePath("/anime", item)])))).languages },
-    },
     {
       url: new URL(localePath("/diary", locale), blogConfig.url).href,
       lastModified: getDiaryEntries(undefined, locale)[0]?.date || blogConfig.established,

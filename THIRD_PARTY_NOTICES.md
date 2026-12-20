@@ -1,10 +1,8 @@
 # Third-party notices
 
-## anime-sedai catalog and concept
+## Former anime-sedai catalog
 
-The public anime watchlist is inspired by [anime-sedai](https://github.com/egoist/anime-sedai) by EGOIST ([original site](https://anime-sedai.egoist.dev/)), pinned at [`b31f0641b59ea5840d358e9d465e842e3d124ff6`](https://github.com/egoist/anime-sedai/tree/b31f0641b59ea5840d358e9d465e842e3d124ff6). The original 239 displayed entries (the first twelve per year, or fewer where unavailable) and their three-language titles were adapted from `anime-data.ts`. The upstream English UI credits [h1t](https://mhh0318.github.io/) for translation. Upstream `init-data.ts` references Bangumi as its original title/score source.
-
-The UI, year filtering, read-only author records, stable IDs, locale routing, and theme styles are implemented for this blog in Next.js / React. The yearly display cap is removed. Additional titles are independently checked against Bangumi metadata and official anime/broadcaster announcements; evidence and limitations are recorded in [the historical catalog audit](docs/anime-catalog-audit.md) and [2026 research](docs/anime-2026-research.md). No upstream visitor records, screenshot library, AI integrations, analytics, artwork or synopses are redistributed. The following license covers the upstream software/data file adaptation, not independently owned anime artwork or other media.
+The blog’s former watchlist adapted 239 entries and their three-language titles from `anime-data.ts` in EGOIST’s [anime-sedai](https://github.com/egoist/anime-sedai) ([original site](https://anime-sedai.egoist.dev/), [pinned revision](https://github.com/egoist/anime-sedai/tree/b31f0641b59ea5840d358e9d465e842e3d124ff6)). The upstream project credited [h1t](https://mhh0318.github.io/) for the English translation and [Bangumi](https://bgm.tv/) for titles and scores. The license below covers the software and data adaptation. Artwork and other media retain their own rights.
 
 ### anime-sedai MIT license
 

@@ -2,16 +2,6 @@ import type { Locale } from "./i18n";
 
 type PageMessages = {
   home: { loading: string };
-  archives: {
-    title: string;
-    description: string;
-    summary: (count: number) => string;
-    categories: string;
-    browseCategories: string;
-    byYear: string;
-    postCount: (count: number) => string;
-    empty: string;
-  };
   about: {
     title: string;
     description: (author: string) => string;
@@ -33,16 +23,6 @@ type PageMessages = {
 const messages: Record<Locale, PageMessages> = {
   zh: {
     home: { loading: "文章加载中…" },
-    archives: {
-      title: "文章归档",
-      description: "按时间浏览所有文章，回看代码与生活的记录。",
-      summary: (count) => `${count} 篇文章，慢慢积攒的日常与思考。`,
-      categories: "文章分类",
-      browseCategories: "按分类浏览",
-      byYear: "按年份归档",
-      postCount: (count) => `${count} 篇`,
-      empty: "第一篇文章还在路上。",
-    },
     about: {
       title: "关于",
       description: (author) => `关于 ${author}，以及这个记录代码与生活的小站。`,
@@ -64,17 +44,6 @@ const messages: Record<Locale, PageMessages> = {
   },
   en: {
     home: { loading: "Loading posts…" },
-    archives: {
-      title: "Post archive",
-      description: "Browse every post by date and revisit notes on code and life.",
-      summary: (count) =>
-        `${count} ${count === 1 ? "post" : "posts"}, a growing collection of everyday moments and thoughts.`,
-      categories: "Post categories",
-      browseCategories: "Browse by category",
-      byYear: "Archive by year",
-      postCount: (count) => `${count} ${count === 1 ? "post" : "posts"}`,
-      empty: "The first post is on its way.",
-    },
     about: {
       title: "About",
       description: (author) =>
@@ -97,16 +66,6 @@ const messages: Record<Locale, PageMessages> = {
   },
   ja: {
     home: { loading: "記事を読み込み中…" },
-    archives: {
-      title: "記事アーカイブ",
-      description: "すべての記事を時系列でたどり、コードと日々の暮らしの記録を振り返ります。",
-      summary: (count) => `${count} 件の記事。日常のことや考えたことを、少しずつ書きためています。`,
-      categories: "記事のカテゴリー",
-      browseCategories: "カテゴリーから探す",
-      byYear: "年別アーカイブ",
-      postCount: (count) => `${count} 件`,
-      empty: "最初の記事は、もう少しお待ちください。",
-    },
     about: {
       title: "このブログについて",
       description: (author) =>

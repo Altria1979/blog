@@ -27,7 +27,7 @@ test("diary language switching resets page and fragment without dropping unrelat
 });
 
 test("other language switches preserve the existing query and fragment exactly", () => {
-  for (const path of ["/en", "/ja/archives", "/en/posts/hello", "/en/diary-entry"]) {
+  for (const path of ["/en", "/ja/about", "/en/posts/hello", "/en/diary-entry"]) {
     assert.equal(localeSwitchUrl(path, "?page=3&query=%E6%97%A5", "#section"), `${path}?page=3&query=%E6%97%A5#section`);
   }
 });
