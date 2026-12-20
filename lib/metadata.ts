@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { blogConfig } from "@/blog.config";
-import { locales, localePath, languageTag, type Locale, type LocaleAlternates } from "./i18n";
+import { defaultHomeLocale, locales, localePath, languageTag, type Locale, type LocaleAlternates } from "./i18n";
 import { getPageMessages } from "./page-messages";
 import { imageUrl } from "./image-assets";
 import { getDiaryEntries, getDiaryPage } from "./diary";
@@ -11,12 +11,12 @@ export const siteDescriptions: Record<Locale, string> = {
   en: "Altria’s personal blog about frontend development, technology and the little things in life.",
   ja: "フロントエンド開発、技術の探求、日々の小さな出来事を綴る Altria の個人ブログ。",
 };
-export function metadataAlternates(locale: Locale, paths: LocaleAlternates) {
+export function metadataAlternates(locale: Locale, paths: LocaleAlternates, fallback: Locale = "zh") {
   return {
     canonical: paths[locale],
     languages: {
       ...Object.fromEntries(locales.filter((item) => paths[item]).map((item) => [languageTag(item), paths[item]!])),
-      ...(paths.zh ? { "x-default": paths.zh } : {}),
+      ...(paths[fallback] ? { "x-default": paths[fallback] } : {}),
     },
     types: { "application/rss+xml": localePath("/rss.xml", locale) },
   };
@@ -32,7 +32,11 @@ export function pageMetadata(page: keyof typeof pageTitles.zh, locale: Locale): 
   const description = page === "about" ? t.about.description(blogConfig.author) : siteDescriptions[locale];
   return {
     title: page === "home" ? { absolute: blogConfig.title } : pageTitles[locale][page], description,
-    alternates: metadataAlternates(locale, Object.fromEntries(locales.map((item) => [item, localePath(path, item)]))),
+    alternates: metadataAlternates(
+      locale,
+      Object.fromEntries(locales.map((item) => [item, localePath(path, item)])),
+      page === "home" ? defaultHomeLocale : "zh",
+    ),
     openGraph: {
       type: "website", title: pageTitles[locale][page], description,
       siteName: blogConfig.title, url: localePath(path, locale),

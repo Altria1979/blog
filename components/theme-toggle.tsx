@@ -3,22 +3,19 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Icon } from "./icon";
 import { getMessages } from "@/lib/messages";
+import { applyTheme, defaultTheme, themeChangeEvent, themePreference, type Theme } from "@/lib/theme";
 import { useLocale } from "./locale-provider";
 
-
-type Theme = "light" | "system" | "dark";
-const eventName = "blog-theme-change";
 function subscribe(callback: () => void) {
-  window.addEventListener(eventName, callback);
+  window.addEventListener(themeChangeEvent, callback);
   window.addEventListener("storage", callback);
   return () => {
-    window.removeEventListener(eventName, callback);
+    window.removeEventListener(themeChangeEvent, callback);
     window.removeEventListener("storage", callback);
   };
 }
 function currentTheme(): Theme {
-  const theme = document.documentElement.dataset.preference;
-  return theme === "light" || theme === "dark" ? theme : "system";
+  return themePreference(document.documentElement.dataset.preference);
 }
 
 export function ThemeToggle() {
@@ -34,25 +31,15 @@ export function ThemeToggle() {
   const theme = useSyncExternalStore(
     subscribe,
     currentTheme,
-    () => "system" as Theme,
+    () => defaultTheme,
   );
   function setTheme(value: Theme) {
-    const root = document.documentElement;
-    root.setAttribute("data-preference", value);
-    root.setAttribute(
-      "data-theme",
-      value === "system"
-        ? matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light"
-        : value,
-    );
+    applyTheme(value);
     try {
       localStorage.setItem("blog-theme", value);
     } catch {
       /* Private browsing can disable storage. */
     }
-    window.dispatchEvent(new Event(eventName));
   }
   return (
     <div

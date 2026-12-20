@@ -1,5 +1,6 @@
 export const locales = ["zh", "en", "ja"] as const;
 export type Locale = (typeof locales)[number];
+export const defaultHomeLocale: Locale = "ja";
 export type LocaleAlternates = Partial<Record<Locale, string>>;
 export type TranslationManifest = Record<string, LocaleAlternates>;
 
@@ -11,18 +12,24 @@ export function languageTag(locale: Locale): string {
   return { zh: "zh-CN", en: "en", ja: "ja" }[locale];
 }
 
-export function splitLocalePath(path: string): { locale: Locale; path: string } {
-  const match = path.match(/^\/(en|ja)(?=\/|\?|#|$)/);
-  if (!match) return { locale: "zh", path };
-  const rest = path.slice(match[0].length);
-  return { locale: match[1] as Locale, path: rest.startsWith("/") ? rest : `/${rest}` };
+function isHomePath(path: string) {
+  return /^\/(?:[?#]|$)/.test(path);
 }
 
-/** Keep query values and anchors intact; Chinese URLs remain unprefixed. */
+export function splitLocalePath(path: string): { locale: Locale; path: string } {
+  const match = path.match(/^\/(zh|en|ja)(?=\/|\?|#|$)/);
+  if (!match) return { locale: "zh", path };
+  const rest = path.slice(match[0].length);
+  const base = rest.startsWith("/") ? rest : `/${rest}`;
+  if (match[1] === "zh" && !isHomePath(base)) return { locale: "zh", path };
+  return { locale: match[1] as Locale, path: base };
+}
+
+/** Reserve / for language selection. Only the Chinese homepage needs a prefix. */
 export function localePath(path: string, locale: Locale): string {
   const base = splitLocalePath(path).path;
-  if (locale === "zh") return base;
-  return `/${locale}${base === "/" ? "" : base.startsWith("/?") || base.startsWith("/#") ? base.slice(1) : base}`;
+  if (isHomePath(base)) return `/${locale}${base.slice(1)}`;
+  return locale === "zh" ? base : `/${locale}${base}`;
 }
 
 export function getLocaleAlternates(pathname: string, manifest: TranslationManifest): LocaleAlternates {

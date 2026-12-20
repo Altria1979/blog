@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogConfig } from "@/blog.config";
 import { getPosts, getTranslationManifest } from "@/lib/posts";
-import { locales, localePath, type LocaleAlternates } from "@/lib/i18n";
+import { defaultHomeLocale, locales, localePath, type LocaleAlternates } from "@/lib/i18n";
 import { metadataAlternates } from "@/lib/metadata";
 import { getDiaryEntries } from "@/lib/diary";
 
@@ -13,7 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/", "/about"].map((path) => ({
       url: new URL(localePath(path, locale), blogConfig.url).href,
       lastModified: latestDate,
-      alternates: { languages: metadataAlternates(locale, absolute(Object.fromEntries(locales.map((item) => [item, localePath(path, item)])))).languages },
+      alternates: {
+        languages: metadataAlternates(
+          locale,
+          absolute(Object.fromEntries(locales.map((item) => [item, localePath(path, item)]))),
+          path === "/" ? defaultHomeLocale : "zh",
+        ).languages,
+      },
     })),
     {
       url: new URL(localePath("/diary", locale), blogConfig.url).href,

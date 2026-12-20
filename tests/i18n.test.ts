@@ -31,21 +31,31 @@ function withPosts(files: Record<string, string>, run: (directory: string) => vo
   }
 }
 
-test("language URLs preserve legacy Chinese paths, query values, and anchors", () => {
+test("localized homepages keep language, filters and anchors independent of the entry redirect", () => {
+  for (const suffix of ["", "?category=%E6%8A%80%E6%9C%AF&page=2#results", "#intro"]) {
+    for (const locale of locales) {
+      const expected = `/${locale}${suffix}`;
+      for (const home of ["/", "/zh", "/en", "/ja"]) {
+        assert.equal(localePath(home + suffix, locale), expected);
+      }
+      assert.deepEqual(splitLocalePath(expected), { locale, path: `/${suffix}` });
+    }
+  }
+  assert.equal(localePath("/en/#intro", "zh"), "/zh#intro");
+});
+
+test("language URLs preserve legacy Chinese content paths, query values, and anchors", () => {
   const paths = [
-    "/",
     "/posts/hello",
     "/diary",
     "/about",
-    "/?category=%E6%8A%80%E6%9C%AF&page=2#results",
+    "/rss.xml",
     "/posts/hello?from=search&next=%2Fja%2Fabout#reading",
   ];
   for (const path of paths) {
     assert.equal(localePath(path, "zh"), path);
     for (const locale of ["en", "ja"] as const) {
-      const expected = path === "/" ? `/${locale}`
-        : path.startsWith("/?") ? `/${locale}${path.slice(1)}`
-        : `/${locale}${path}`;
+      const expected = `/${locale}${path}`;
       assert.equal(localePath(path, locale), expected);
       assert.equal(localePath(expected, "zh"), path);
       assert.equal(localePath(expected, locale), expected);
@@ -55,8 +65,6 @@ test("language URLs preserve legacy Chinese paths, query values, and anchors", (
     }
   }
   assert.equal(localePath("/en/posts/hello?tag=CSS#code", "ja"), "/ja/posts/hello?tag=CSS#code");
-  assert.equal(localePath("/ja#intro", "en"), "/en#intro");
-  assert.equal(localePath("/en/#intro", "zh"), "/#intro");
 });
 
 test("locale detection recognizes only supported complete first path segments", () => {
@@ -74,7 +82,7 @@ test("locale detection recognizes only supported complete first path segments", 
 test("application alternates keep Chinese canonical paths and exclude removed or unknown pages", () => {
   for (const path of ["/", "/diary", "/about"]) {
     const expected = {
-      zh: path,
+      zh: path === "/" ? "/zh" : path,
       en: localePath(path, "en"),
       ja: localePath(path, "ja"),
     };

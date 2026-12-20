@@ -5,6 +5,7 @@ import { getHeadings, parseMarkdown, splitContentSlots } from "@/lib/markdown";
 import { MarkdownSlot } from "./markdown";
 import { languageTag, localePath, type Locale } from "@/lib/i18n";
 import { siteDescriptions } from "@/lib/metadata";
+import { darkModeQuery, defaultTheme, themeColors } from "@/lib/theme";
 import { Sidebar } from "./sidebar";
 import { InfoSidebar, SiteFooter } from "./info-sidebar";
 import { ReadingAside } from "./reading-navigation";
@@ -25,18 +26,21 @@ export function siteMetadata(locale: Locale): Metadata {
 }
 export const siteViewport: Viewport = {
   width: "device-width", initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "hsl(220 20% 98%)" },
-    { media: "(prefers-color-scheme: dark)", color: "hsl(220 10% 10%)" },
-  ],
+  themeColor: themeColors[defaultTheme],
 };
-const themeScript = `(function(){var r=document.documentElement;var t='system';try{t=localStorage.getItem('blog-theme')||'system'}catch(e){}r.dataset.preference=t;r.dataset.theme=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){if(r.dataset.preference==='system')r.dataset.theme=e.matches?'dark':'light'})})()`;
+// Apply any saved override before first paint, even when the OS uses a light palette.
+const themeScript = `(function(){try{
+  var t=localStorage.getItem('blog-theme'),r=document.documentElement;
+  if(t!=='light'&&t!=='dark'&&t!=='system')return;
+  r.dataset.preference=t;
+  r.dataset.theme=t==='system'?(matchMedia('${darkModeQuery}').matches?'dark':'light'):t;
+}catch(e){}})()`;
 
 export function SiteLayout({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   const posts = getPosts(undefined, locale);
   const summaries = posts.map(({ slug, title, description, category, tags, locale }) => ({ slug, title, description, category, tags, locale }));
   return (
-    <html lang={languageTag(locale)} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={languageTag(locale)} data-theme={defaultTheme} data-preference={defaultTheme} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <LocaleProvider locale={locale}>
