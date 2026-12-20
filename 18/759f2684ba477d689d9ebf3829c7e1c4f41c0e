@@ -1,0 +1,21 @@
+THIRD_PARTY_NOTICES.md
+  s_c5fb1147f6dca2::t_b9b79fbba0c4e6 40
+tests/post-metadata.test.ts
+  s_c5fb1147f6dca2::t_ac59263cb2d878 196-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "18759f2684ba477d689d9ebf3829c7e1c4f41c0e",
+  "prompts": {},
+  "sessions": {
+    "s_c5fb1147f6dca2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29338-dce7-7ee0-8b20-0197d0e110d4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
