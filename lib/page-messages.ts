@@ -8,14 +8,14 @@ type PageMessages = {
     welcome: string;
     avatar: (author: string) => string;
     profileTitle: string;
-    profileIntro: string;
-    gamesIntro: string;
+    profile: string[];
+    projectsTitle: string;
+    projects: { pokotype: string; violetTalk: string; yomori: string };
+    mirror: string;
+    profiles: { juejin: string; xiaohongshu: string; yuque: string };
     interestsTitle: string;
-    interests: string[];
+    interests: { title: string; description: string }[];
     contactTitle: string;
-    contactBefore: string;
-    subscribe: string;
-    contactAfter: string;
     email: string;
   };
 };
@@ -25,21 +25,43 @@ const messages: Record<Locale, PageMessages> = {
     home: { loading: "文章加载中…" },
     about: {
       title: "关于",
-      description: (author) => `关于 ${author}，以及这个记录代码与生活的小站。`,
-      welcome: "很高兴，你来到了这里。",
+      description: (author) =>
+        `${author} 的个人简介与代表项目，涵盖实时语音交互、智能体编排、数字员工平台及 AI 辅助语言学习。`,
+      welcome: "AI 应用全栈工程师 · 实时语音与智能体系统",
       avatar: (author) => `${author} 的头像`,
-      profileTitle: "关于我",
-      profileIntro:
-        "我是 Altria，2022 年本科毕业，有 3 年后端开发和 1 年全栈开发经验。从后端到全栈，我喜欢把一个想法慢慢做成能用的东西，也希望能参与从设计、开发到上线的完整过程。",
-      gamesIntro:
-        "工作之余也喜欢打游戏，平时会玩《三角洲》《无畏契约》《雀魂麻将》和《明日方舟》。",
-      interestsTitle: "最近关注的方向",
-      interests: ["VRM 模型设计", "全栈开发与 Agent 开发", "日语学习"],
-      contactTitle: "保持联系",
-      contactBefore: "你可以通过 ",
-      subscribe: "RSS 订阅",
-      contactAfter: " 关注新文章。欢迎常来坐坐。",
-      email: "写封邮件",
+      profileTitle: "个人简介",
+      profile: [
+        "2022 年本科毕业后，前 3 年从事 Java 后端开发，主要负责海外 App 的服务端研发。近 1 年从事全栈开发，专注于中后台智能平台建设，参与了 AI 外呼平台、智能体编排系统和数字员工平台的设计与开发。",
+      ],
+      projectsTitle: "个人项目精选",
+      projects: {
+        pokotype: "日语打字训练工具，支持假名输入、整篇文章练习和语音反馈。",
+        violetTalk: "AI 日语口语对练应用，集成语音识别、语音合成和 VRM 虚拟形象，支持实时字幕与口型同步。",
+        yomori: "日语精读工具，支持文档导入、文字识别、逐句翻译及词汇与语法解析。",
+      },
+      mirror: "备用入口",
+      profiles: { juejin: "掘金", xiaohongshu: "小红书", yuque: "语雀" },
+      interestsTitle: "技术研究方向",
+      interests: [
+        {
+          title: "实时语音",
+          description: "对比基于 ASR、LLM 和 TTS 的级联方案与端到端语音模型，结合通话回放评估首音延迟、话轮切换和打断后的对话连贯性。",
+        },
+        {
+          title: "AI Infra 与模型",
+          description: "通过并发压测和链路追踪分析首 Token 延迟（TTFT）与吞吐量，研究 SGLang 推理服务的部署、多模型路由与故障切换策略。",
+        },
+        {
+          title: "Agent 开发",
+          description: "通过 MCP 接入外部工具，使用 A2A 协议在智能体之间分派任务。重点研究长任务的状态持久化，以及人工审批或中断后的上下文恢复。",
+        },
+        {
+          title: "AI 短剧",
+          description: "将剧本拆解为分镜，利用角色三视图和参考音频保持跨镜头的人物形象与音色一致，剪辑时重点检查正反打的视线匹配与动作衔接。",
+        },
+      ],
+      contactTitle: "联系方式",
+      email: "电子邮件",
     },
   },
   en: {
@@ -47,21 +69,42 @@ const messages: Record<Locale, PageMessages> = {
     about: {
       title: "About",
       description: (author) =>
-        `About ${author} and this little home for notes on code and life.`,
-      welcome: "I'm glad you found your way here.",
+        `${author}’s professional background and selected projects in conversational AI, agent orchestration, workflow automation, and language learning.`,
+      welcome: "Full-stack AI engineer · Real-time voice and agent systems",
       avatar: (author) => `${author}'s avatar`,
-      profileTitle: "About me",
-      profileIntro:
-        "I'm Altria. I graduated with a bachelor's degree in 2022 and have 3 years of backend development experience and 1 year of full-stack development experience. Moving from backend to full-stack work, I've found that I enjoy turning an idea into something useful and want to be involved in the whole process, from design and development to launch.",
-      gamesIntro:
-        "Outside of work, I enjoy playing Delta Force, VALORANT, Mahjong Soul, and Arknights.",
-      interestsTitle: "What I'm exploring",
-      interests: ["VRM model design", "Full-stack and agent development", "Learning Japanese"],
-      contactTitle: "Keep in touch",
-      contactBefore: "You can ",
-      subscribe: "subscribe via RSS",
-      contactAfter: " to follow new posts. You're always welcome to stop by.",
-      email: "Send an email",
+      profileTitle: "Professional background",
+      profile: [
+        "After graduating in 2022, I spent three years building Java backend services for mobile apps serving international markets. Over the past year, I’ve worked as a full-stack engineer building AI platforms for internal operations. My projects include an AI outbound calling platform, an agent orchestration system, and a digital workforce platform.",
+      ],
+      projectsTitle: "Selected personal projects",
+      projects: {
+        pokotype: "A Japanese typing trainer with kana exercises, full-length passages, and audio feedback.",
+        violetTalk: "A Japanese conversation app that combines speech recognition and synthesis with real-time captions and a lip-synced VRM avatar.",
+        yomori: "A Japanese reading tool with document import, OCR, sentence-level translation, and vocabulary and grammar analysis.",
+      },
+      mirror: "Mirror",
+      profiles: { juejin: "Juejin", xiaohongshu: "Xiaohongshu", yuque: "Yuque" },
+      interestsTitle: "Research interests",
+      interests: [
+        {
+          title: "Real-time voice",
+          description: "I compare cascaded speech recognition, language model, and speech synthesis pipelines with end-to-end voice models. I review recorded calls to assess time to first audio, turn-taking, and conversational continuity after interruptions.",
+        },
+        {
+          title: "AI infrastructure and models",
+          description: "I use load tests and distributed traces to analyze time to first token (TTFT) and throughput. I also study model serving with SGLang, request routing across models, and failover strategies.",
+        },
+        {
+          title: "Agent development",
+          description: "I use MCP to connect agents to external tools and A2A to delegate tasks between agents. I study how to resume long-running tasks after human approval or an interruption without losing context.",
+        },
+        {
+          title: "AI-generated short dramas",
+          description: "I turn scripts into storyboards and use character turnaround sheets and audio references to keep appearances and voices consistent across shots. During editing, I check eyelines and action continuity in shot–reverse shot sequences.",
+        },
+      ],
+      contactTitle: "Contact",
+      email: "Email",
     },
   },
   ja: {
@@ -69,21 +112,42 @@ const messages: Record<Locale, PageMessages> = {
     about: {
       title: "このブログについて",
       description: (author) =>
-        `${author} と、コードや日々の暮らしを記録するこの小さなブログについて。`,
-      welcome: "ここに来てくださって、うれしいです。",
+        `${author} の経歴と主な開発実績。リアルタイム音声対話、AI エージェントの連携、業務自動化、日本語学習支援ツールを紹介します。`,
+      welcome: "AI アプリケーションのフルスタックエンジニア · 音声対話とエージェントシステム",
       avatar: (author) => `${author} のアバター`,
-      profileTitle: "自己紹介",
-      profileIntro:
-        "Altria です。2022 年に大学を卒業し、バックエンド開発を 3 年、フルスタック開発を 1 年経験しています。バックエンドからフルスタックへと取り組む範囲を広げながら、アイデアを少しずつ使えるものにしていくことを楽しんでいます。設計から開発、公開まで、一通り関われるようになりたいと思っています。",
-      gamesIntro:
-        "仕事の合間にはゲームも楽しんでいます。普段は『Delta Force』『VALORANT』『雀魂』『アークナイツ』を遊んでいます。",
-      interestsTitle: "最近関心のあること",
-      interests: ["VRM モデルのデザイン", "フルスタック開発とエージェント開発", "日本語の学習"],
-      contactTitle: "つながりを大切に",
-      contactBefore: "新しい記事は ",
-      subscribe: "RSS で購読",
-      contactAfter: "できます。また気軽に遊びに来てください。",
-      email: "メールを送る",
+      profileTitle: "プロフィール",
+      profile: [
+        "2022 年に大学を卒業後、3 年間にわたり海外市場向けモバイルアプリのバックエンドを Java で開発しました。この 1 年はフルスタックエンジニアとして、社内業務を支援する AI プラットフォームの構築に取り組み、AI 自動架電システム、エージェントのオーケストレーション基盤、デジタルワーカー基盤の設計・開発に携わっています。",
+      ],
+      projectsTitle: "主な個人開発プロジェクト",
+      projects: {
+        pokotype: "かな入力から文章単位の練習まで、音声で読み方を確認できる日本語タイピング練習ツール。",
+        violetTalk: "音声認識・音声合成と VRM アバターを組み合わせ、リアルタイム字幕とリップシンクに対応した日本語会話練習アプリ。",
+        yomori: "文書の取り込み、文字認識、文ごとの翻訳、語彙・文法解析に対応した日本語精読支援ツール。",
+      },
+      mirror: "ミラーサイト",
+      profiles: { juejin: "掘金", xiaohongshu: "小紅書", yuque: "語雀" },
+      interestsTitle: "技術的な関心領域",
+      interests: [
+        {
+          title: "リアルタイム音声対話",
+          description: "音声認識・言語モデル・音声合成を組み合わせたカスケード型と、エンドツーエンドの音声モデルを比較しています。通話録音をもとに、音声応答が始まるまでの遅延、話者交替のタイミング、割り込み後の会話の自然さを評価します。",
+        },
+        {
+          title: "AI インフラとモデル",
+          description: "負荷試験と分散トレースで、最初のトークンが返るまでの時間（TTFT）とスループットを分析しています。SGLang を使った推論環境の構築、複数モデルへのリクエストの振り分け、障害時の切り替えも研究しています。",
+        },
+        {
+          title: "エージェント開発",
+          description: "MCP で外部ツールに接続し、A2A でエージェント間のタスク委譲を行います。人による承認や処理の中断を挟んでも、文脈を維持したまま長時間タスクを再開できる仕組みを研究しています。",
+        },
+        {
+          title: "AI ショートドラマ",
+          description: "脚本を絵コンテに落とし込み、キャラクターの三面図と音声サンプルを使ってカット間で外見や声質を統一します。編集では、会話の切り返しで視線の向きや動作が自然につながるかを確認します。",
+        },
+      ],
+      contactTitle: "連絡先",
+      email: "メール",
     },
   },
 };

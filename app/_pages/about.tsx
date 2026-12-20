@@ -1,12 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
 import { blogConfig } from "@/blog.config";
 import { Icon } from "@/components/icon";
-import { localePath, tagLabel, type Locale } from "@/lib/i18n";
+import { tagLabel, type Locale } from "@/lib/i18n";
 import { getPageMessages } from "@/lib/page-messages";
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+}
 
 export default function AboutPage({ locale = "zh" }: { locale?: Locale }) {
   const messages = getPageMessages(locale).about;
+  const { projects, profiles, github, email } = blogConfig;
   return (
     <>
       <header>
@@ -34,38 +38,43 @@ export default function AboutPage({ locale = "zh" }: { locale?: Locale }) {
         </div>
         <div className="prose">
           <h2>{messages.profileTitle}</h2>
-          <p>{messages.profileIntro}</p>
-          <p>{messages.gamesIntro}</p>
+          {messages.profile.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <h2>{messages.projectsTitle}</h2>
+          <ul>
+            <li>
+              <ExternalLink href={projects.pokotype}>Pokotype</ExternalLink>
+              {" ("}<ExternalLink href={projects.pokotypeMirror}>{messages.mirror}</ExternalLink>{") "}
+              {messages.projects.pokotype}
+            </li>
+            <li>
+              <ExternalLink href={projects.violetTalk}>Violet Talk</ExternalLink>{" "}
+              {messages.projects.violetTalk}
+            </li>
+            <li>
+              <ExternalLink href={projects.yomori}>Yomori</ExternalLink>{" "}
+              {messages.projects.yomori}
+            </li>
+          </ul>
           <h2>{messages.interestsTitle}</h2>
           <ul>
-            {messages.interests.map((interest) => (
-              <li key={interest}>{interest}</li>
+            {messages.interests.map(({ title, description }) => (
+              <li key={title}>
+                <strong>{title}</strong>
+                <br />
+                {description}
+              </li>
             ))}
           </ul>
           <h2>{messages.contactTitle}</h2>
-          <p>
-            {messages.contactBefore}
-            <Link href={localePath("/rss.xml", locale)}>{messages.subscribe}</Link>
-            {messages.contactAfter}
+          <p className="about-facts">
+            <ExternalLink href={profiles.juejin}>{messages.profiles.juejin}</ExternalLink>
+            <ExternalLink href={profiles.xiaohongshu}>{messages.profiles.xiaohongshu}</ExternalLink>
+            {github && <ExternalLink href={github}><Icon name="github" /> GitHub</ExternalLink>}
+            <ExternalLink href={profiles.yuque}>{messages.profiles.yuque}</ExternalLink>
+            {email && <a href={`mailto:${email}`}><Icon name="mail" /> {messages.email}</a>}
           </p>
-          {(blogConfig.github || blogConfig.email) && (
-            <p className="about-facts">
-              {blogConfig.github && (
-                <a
-                  href={blogConfig.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="github" /> GitHub
-                </a>
-              )}
-              {blogConfig.email && (
-                <a href={`mailto:${blogConfig.email}`}>
-                  <Icon name="mail" /> {messages.email}
-                </a>
-              )}
-            </p>
-          )}
         </div>
       </section>
     </>

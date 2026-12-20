@@ -55,6 +55,8 @@ const labels: Record<string, [string, string]> = {
   前端开发: ["Frontend development", "フロントエンド開発"],
   "VRM 模型设计": ["VRM model design", "VRM モデルのデザイン"],
   全栈开发: ["Full-stack development", "フルスタック開発"],
+  实时语音: ["Real-time voice", "リアルタイム音声対話"],
+  工作流编排: ["Workflow orchestration", "ワークフロー設計"],
   "Agent 开发": ["Agent development", "エージェント開発"],
   日语学习: ["Learning Japanese", "日本語学習"],
   开源: ["Open source", "オープンソース"], 慢慢生活: ["Slow living", "ゆっくり暮らす"],

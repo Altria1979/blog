@@ -17,6 +17,18 @@ export const blogConfig = {
   github: "https://github.com/Altria1979",
   telegram: "https://telegram.me/altria1979",
   email: "hakusai22@qq.com",
+  // 关于页的个人主页和作品入口。
+  profiles: {
+    juejin: "https://juejin.cn/user/4248168663101239",
+    xiaohongshu: "https://www.xiaohongshu.com/user/profile/5dbb05260000000001000467",
+    yuque: "https://www.yuque.com/altria1979",
+  },
+  projects: {
+    pokotype: "https://www.pokotype.tech/",
+    pokotypeMirror: "https://pokotype.vercel.app/ja/",
+    violetTalk: "https://kaiwatalk.tech/",
+    yomori: "https://www.yomori.cn/",
+  },
   technical: {
     // 留空时按构建环境显示 Vercel 或 Node.js。
     buildPlatform: "",
@@ -28,5 +40,5 @@ export const blogConfig = {
     softwareLicense: "MIT",
     contentLicense: "",
   },
-  interests: ["VRM 模型设计", "全栈开发", "Agent 开发", "日语学习", "开源", "摄影", "音乐", "慢慢生活"],
+  interests: ["全栈开发", "实时语音", "Agent 开发", "工作流编排", "开源", "VRM 模型设计", "日语学习"],
 };

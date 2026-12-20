@@ -147,9 +147,6 @@ export function Sidebar({ posts, translations }: { posts: SearchPost[]; translat
               <Icon name="mail" width="17" height="17" />
             </a>
           )}
-          <a href={localePath("/rss.xml", locale)} aria-label={t.rss} title={t.rss}>
-            <Icon name="rss" width="17" height="17" />
-          </a>
           <Link href={localePath("/about", locale)} aria-label={t.aboutSite}>
             <Icon name="coffee" width="17" height="17" />
           </Link>
