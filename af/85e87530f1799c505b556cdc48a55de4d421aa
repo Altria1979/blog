@@ -1,0 +1,23 @@
+components/sidebar.tsx
+  s_9f7e7593a7e563::t_f3be3584651d24 84
+app/globals.css
+  s_9f7e7593a7e563::t_1eaf6f62729c5f 241
+blog.config.ts
+  s_9f7e7593a7e563::t_f3be3584651d24 1,10-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "af85e87530f1799c505b556cdc48a55de4d421aa",
+  "prompts": {},
+  "sessions": {
+    "s_9f7e7593a7e563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b29e-6fc9-7640-8176-b13f13e48607",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
