@@ -87,9 +87,6 @@ export function TrafficStats({ locale }: { locale: Locale }) {
                               </li>
                             ))}
                           </ol>
-                          <small className="traffic-region-credit">
-                            {t.regionCredit} · <a href="https://db-ip.com/" referrerPolicy="no-referrer">DB-IP</a>
-                          </small>
                         </>
                       ) : <p>{t.noRegionData}</p>}
                     </div>
@@ -112,6 +109,11 @@ export function TrafficStats({ locale }: { locale: Locale }) {
             </button>
           )}
         </div>
+        {countries?.some(({ topRegions }) => topRegions?.length) && (
+          <small className="traffic-region-credit">
+            {t.regionCredit} · <a href="https://db-ip.com/" referrerPolicy="no-referrer">DB-IP</a>
+          </small>
+        )}
       </div>
     </section>
   );

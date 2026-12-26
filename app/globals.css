@@ -527,8 +527,15 @@ button {
   padding: 0.15em 0;
   overflow-wrap: anywhere;
 }
-.traffic-region-credit { display: block; margin-top: 0.45em; font-size: 0.9em; }
+.traffic-region-credit {
+  display: block;
+  margin-top: 0.25rem;
+  text-align: center;
+  font-size: 0.625rem;
+  color: light-dark(#6d6d6d, #929292);
+}
 .traffic-region-credit a { text-decoration: underline; text-underline-offset: 0.15em; }
+.traffic-region-credit a:is(:hover, :focus-visible) { color: var(--accent); }
 .traffic-country-empty {
   margin: 0.55rem 0 0.2rem;
   color: var(--secondary);
