@@ -1,0 +1,35 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" width="1840" height="992" viewBox="0 0 920 496" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#213650">
+  <title id="title">Two calls share one inference instance</title>
+  <desc id="desc">A is generating a reply when B submits a long prompt. Chunking lets the scheduler run A between the two parts of B’s input. This is one possible schedule.</desc>
+  <rect width="920" height="496" fill="#f7fafe"/>
+  <text x="38" y="52" font-size="32" font-weight="600">Call B arrives while A waits for its next token</text>
+  <rect x="40" y="83" width="25" height="17" fill="#265fc2" rx="3"/>
+  <text x="78" y="100">A continues (decode)</text>
+  <rect x="398" y="83" width="25" height="17" fill="#117c71" rx="3"/>
+  <text x="436" y="100">B processes new input (prefill)</text>
+  <text x="40" y="165" font-weight="600">Process B’s input in one pass</text>
+  <g text-anchor="middle" fill="white">
+    <rect x="40" y="184" width="129" height="58" rx="7" fill="#265fc2"/>
+    <text x="104" y="221">A</text>
+    <rect x="176" y="184" width="568" height="58" rx="7" fill="#117c71"/>
+    <text x="460" y="221">All 3,380 tokens from B</text>
+    <rect x="751" y="184" width="129" height="58" rx="7" fill="#265fc2"/>
+    <text x="815" y="221">A</text>
+  </g>
+  <text x="40" y="308" font-weight="600">Split B’s input into two chunks</text>
+  <g text-anchor="middle" fill="white">
+    <rect x="40" y="327" width="129" height="58" rx="7" fill="#265fc2"/>
+    <text x="104" y="364">A</text>
+    <rect x="176" y="327" width="261" height="58" rx="7" fill="#117c71"/>
+    <text x="306" y="364">B’s first 2,048 tokens</text>
+    <rect x="444" y="327" width="129" height="58" rx="7" fill="#265fc2"/>
+    <text x="508" y="364">A</text>
+    <rect x="580" y="327" width="164" height="58" rx="7" fill="#117c71"/>
+    <text x="662" y="364">1,332 left</text>
+    <rect x="751" y="327" width="129" height="58" rx="7" fill="#265fc2"/>
+    <text x="815" y="364">A</text>
+  </g>
+  <path d="M508 389V404" stroke="#265fc2" stroke-width="2"/>
+  <text x="508" y="427" text-anchor="middle" fill="#1a54af" font-weight="600">A can resume here</text>
+  <text x="40" y="474" font-size="20" fill="#4b637e">Widths don’t indicate duration. Each decode block can span several steps.</text>
+</svg>

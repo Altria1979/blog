@@ -1,0 +1,74 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 808" width="2000" height="1616" font-family="Arial, Helvetica, sans-serif">
+<title>Starting the LLM during end-of-speech detection</title><desc>Estimated time from silence to first TTS packet, excluding transit and queueing.</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="808" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Starting the LLM during end-of-speech detection</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">Estimated time from silence to first TTS packet, excluding transit and queueing.</text>
+<text x="36" y="150" text-anchor="start" font-size="24" fill="#4b637e" font-weight="480">ms</text>
+<path d="M154 165H962" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" marker-end="url(#gray)"/>
+<path d="M154 165V461" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="154" cy="165" r="4.5" fill="#7991ab"/>
+<text x="154" y="149" text-anchor="middle" font-size="24" fill="#3b536d" font-weight="550">0</text>
+<path d="M256 165V461" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="256" cy="165" r="4.5" fill="#255fe2"/>
+<text x="256" y="149" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="550">150</text>
+<path d="M494 165V461" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="494" cy="165" r="4.5" fill="#7991ab"/>
+<text x="494" y="149" text-anchor="middle" font-size="24" fill="#3b536d" font-weight="550">500</text>
+<path d="M596 165V461" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="596" cy="165" r="4.5" fill="#7991ab"/>
+<text x="596" y="149" text-anchor="middle" font-size="24" fill="#3b536d" font-weight="550">650</text>
+<path d="M698 165V497" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="698" cy="165" r="4.5" fill="#13a06a"/>
+<text x="698" y="149" text-anchor="middle" font-size="24" fill="#08764b" font-weight="550">800</text>
+<path d="M834 165V259" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="834" cy="165" r="4.5" fill="#7991ab"/>
+<text x="834" y="149" text-anchor="middle" font-size="24" fill="#3b536d" font-weight="550">1000</text>
+<path d="M936 165V497" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<circle cx="936" cy="165" r="4.5" fill="#7991ab"/>
+<text x="936" y="149" text-anchor="middle" font-size="24" fill="#3b536d" font-weight="550">1150</text>
+<text x="35" y="235" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="580">Standard</text>
+<rect x="156" y="194" width="336" height="62" fill="#e8faff" stroke="#0c97ad" rx="9" stroke-width="2"/>
+<text x="324" y="234" text-anchor="middle" font-size="26" fill="#05758f" font-weight="560">Detect end of speech</text>
+<rect x="496" y="194" width="336" height="62" fill="#edf4ff" stroke="#255fe2" rx="9" stroke-width="2"/>
+<text x="664" y="234" text-anchor="middle" font-size="26" fill="#194dbc" font-weight="560">LLM generates first part</text>
+<rect x="836" y="194" width="98" height="62" fill="#f3efff" stroke="#8060df" rx="9" stroke-width="2"/>
+<text x="885" y="234" text-anchor="middle" font-size="26" fill="#6744bd" font-weight="560">TTS</text>
+<path d="M36 287H963" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.1" stroke-dasharray="7 7"/>
+<text x="35" y="349" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="580">Early start</text>
+<rect x="156" y="308" width="336" height="62" fill="#e8faff" stroke="#0c97ad" rx="9" stroke-width="2"/>
+<text x="324" y="348" text-anchor="middle" font-size="26" fill="#05758f" font-weight="560">Detect end of speech</text>
+<rect x="509" y="314" width="386" height="46" fill="#f7fafe" stroke="none" rx="11" stroke-width="1.8"/>
+<text x="515" y="347" text-anchor="start" font-size="22" fill="#08764b" font-weight="530">Checks pass. Reuse the request.</text>
+<path d="M494 366V393" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="258" y="395" width="336" height="62" fill="#edf4ff" stroke="#255fe2" rx="9" stroke-width="2"/>
+<text x="426" y="435" text-anchor="middle" font-size="26" fill="#194dbc" font-weight="560">LLM generates first part</text>
+<rect x="598" y="395" width="98" height="62" fill="#f3efff" stroke="#8060df" rx="9" stroke-width="2"/>
+<text x="647" y="435" text-anchor="middle" font-size="26" fill="#6744bd" font-weight="560">TTS</text>
+<path d="M698 494L936 494" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)" marker-start="url(#green)"/>
+<rect x="757.5" y="477" width="119" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="817" y="502" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">≈ 350 ms</text>
+<text x="36" y="511" text-anchor="start" font-size="25" fill="#1e2f45" font-weight="520">Both allow 500 ms to detect the end of speech.</text>
+<text x="36" y="577" text-anchor="start" font-size="28" fill="#1e2f45" font-weight="600">If the customer resumes before the turn ends</text>
+<rect x="35" y="603" width="251" height="100" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="160.5" y="648" text-anchor="middle" font-size="26" fill="#194dbc" font-weight="570">“Yes.”</text>
+<text x="160.5" y="679" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">Start generation</text>
+<path d="M288 653L337 653" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)"/>
+<rect x="340" y="603" width="320" height="100" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="500" y="648" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="570">“But not in the morning.”</text>
+<text x="500" y="679" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">Cancel and drop late results</text>
+<path d="M662 653L711 653" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="714" y="603" width="251" height="100" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="839.5" y="648" text-anchor="middle" font-size="25" fill="#08764b" font-weight="570">Confirm full input</text>
+<text x="839.5" y="679" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">Run with new details</text>
+<rect x="35" y="726" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="758" r="7" fill="#13a06a"/>
+<text x="82" y="766" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">Cache only the candidate text. Send it to TTS once it passes validation.</text>
+</svg>

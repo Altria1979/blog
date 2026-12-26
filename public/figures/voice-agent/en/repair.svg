@@ -1,0 +1,61 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 751" width="2000" height="1502" font-family="Arial, Helvetica, sans-serif">
+<title>Returning to the original question after a quick addition</title><desc>Canvas example with speech merging enabled. Node A was saved before the first request.</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="751" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Returning to the original question after a quick addition</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">Canvas example with speech merging enabled. Node A was saved before the first request.</text>
+<rect x="33" y="124" width="224" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="145" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">Customer</text>
+<path d="M145 185V692" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="141" y="688" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="388" y="124" width="224" height="60" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="500" y="162" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">Voice service</text>
+<path d="M500 185V692" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="496" y="688" width="8" height="8" fill="#0c97ad" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="743" y="124" width="224" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="855" y="162" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">Canvas engine</text>
+<path d="M855 185V692" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="851" y="688" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M855 240L500 240" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="855" cy="240" r="4" fill="#13a06a"/>
+<rect x="594" y="200" width="167" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="225" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">A · Check date</text>
+<path d="M500 294L145 294" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="294" r="4" fill="#0c97ad"/>
+<rect x="199.5" y="254" width="246" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="279" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">Would Saturday work?</text>
+<path d="M145 350L500 350" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="145" cy="350" r="4" fill="#255fe2"/>
+<rect x="292.5" y="310" width="60" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="335" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">Yes.</text>
+<path d="M500 398L855 398" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="398" r="4" fill="#0c97ad"/>
+<rect x="571.5" y="358" width="212" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="383" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">Submit and enter B</text>
+<path d="M145 448L500 448" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="145" cy="448" r="4" fill="#255fe2"/>
+<rect x="199" y="408" width="247" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="433" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">But not in the morning.</text>
+<rect x="35" y="471" width="930" height="50" fill="#fff6e8" stroke="#fac48a" rx="8" stroke-width="1.4"/>
+<text x="500" y="504" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="500">B’s question hasn’t played. Both inputs qualify for merging.</text>
+<path d="M500 573L855 573" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="573" r="4" fill="#0c97ad"/>
+<rect x="560" y="533" width="235" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="558" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">Merged text + node A</text>
+<path d="M855 626L500 626" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)" stroke-dasharray="7 7"/>
+<circle cx="855" cy="626" r="4" fill="#13a06a"/>
+<rect x="583" y="586" width="189" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="611" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">Reassess from A</text>
+<path d="M500 678L145 678" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="678" r="4" fill="#0c97ad"/>
+<rect x="210.5" y="638" width="224" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="663" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">Saturday afternoon?</text>
+<text x="500" y="725" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">Restoring a node changes dialogue routing. External actions already taken stand.</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 1040" width="2000" height="2080" font-family="Arial, Helvetica, sans-serif">
+<title>Early LLM generation in a cascaded pipeline</title><desc>Proposed thresholds for an initial test with tool-free Prompt conversations.</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="1040" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Early LLM generation in a cascaded pipeline</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">Proposed thresholds for an initial test with tool-free Prompt conversations.</text>
+<rect x="336" y="117" width="328" height="58" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="500" y="155" text-anchor="middle" font-size="23" fill="#194dbc" font-weight="590">Live customer audio · PCM</text>
+<path d="M500 176V192" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/>
+<path d="M500 192H367V210" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M500 192H754V210" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<rect x="224" y="212" width="286" height="58" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="367" y="250" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">Streaming ASR</text>
+<rect x="628" y="212" width="252" height="58" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="2.2"/>
+<text x="754" y="250" text-anchor="middle" font-size="27" fill="#05758f" font-weight="590">Local VAD</text>
+<path d="M367 271V330" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="267" y="280" width="200" height="39" fill="#f7fafe" stroke="none" rx="5" stroke-width="1.8"/>
+<text x="367" y="308" text-anchor="middle" font-size="25" fill="#194dbc" font-weight="535">Partial transcript</text>
+<path d="M367 330H240V351" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M367 330H494V351" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M754 271V351" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#cyan)"/>
+<rect x="130" y="353" width="220" height="88" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="240" y="389" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">Stable text</text>
+<text x="240" y="422" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">At least 100 ms</text>
+<rect x="368" y="353" width="252" height="88" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="2.2"/>
+<text x="494" y="389" text-anchor="middle" font-size="27" fill="#6744bd" font-weight="590">Semantic check</text>
+<text x="494" y="422" text-anchor="middle" font-size="19" fill="#1e2f45" font-weight="465">Namo detects completion</text>
+<rect x="639" y="353" width="230" height="88" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="2.2"/>
+<text x="754" y="389" text-anchor="middle" font-size="24" fill="#05758f" font-weight="590">Sustained silence</text>
+<text x="754" y="422" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">At least 150 ms</text>
+<path d="M240 442V460H355V482" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M494 442V482" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#purple)"/>
+<path d="M754 442V460H645V482" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#cyan)"/>
+<rect x="285" y="484" width="430" height="58" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="2.2"/>
+<text x="500" y="522" text-anchor="middle" font-size="27" fill="#6744bd" font-weight="590">Require all three conditions</text>
+<path d="M500 543V575" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#purple)"/>
+<rect x="285" y="577" width="430" height="88" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="2.2"/>
+<text x="500" y="613" text-anchor="middle" font-size="28" fill="#6744bd" font-weight="590">Start LLM early</text>
+<text x="500" y="646" text-anchor="middle" font-size="20" fill="#1e2f45" font-weight="465">Cache text only. Skip playback and history.</text>
+<path d="M223 241H77V453H143V488" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<rect x="29" y="490" width="228" height="129" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2"/>
+<text x="143" y="527" text-anchor="middle" font-size="26" fill="#194dbc" font-weight="595">Final transcript</text>
+<text x="143" y="566" text-anchor="middle" font-size="20" fill="#1e2f45" font-weight="480">Confirm utterance end</text>
+<text x="143" y="597" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">Filter and merge</text>
+<path d="M143 620V751H265" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M881 241H923V453H857V488" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<rect x="743" y="490" width="228" height="129" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="2"/>
+<text x="857" y="527" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="595">Customer resumes</text>
+<text x="857" y="566" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">Cancel candidate</text>
+<text x="857" y="597" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">Drop late results</text>
+<path d="M857 620V643H717" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<path d="M500 666V705" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<text x="520" y="694" text-anchor="start" font-size="22" fill="#6744bd" font-weight="490">No need to wait</text>
+<rect x="267" y="707" width="466" height="88" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="500" y="743" text-anchor="middle" font-size="28" fill="#194dbc" font-weight="590">Final check</text>
+<text x="500" y="776" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">Verify input, version and context</text>
+<path d="M500 796V816H260V837" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#green)"/>
+<path d="M500 816H740V837" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<rect x="52" y="839" width="416" height="88" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="2.2"/>
+<text x="260" y="875" text-anchor="middle" font-size="27" fill="#08764b" font-weight="590">Match · Reuse</text>
+<text x="260" y="908" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">Use pending request or cached text</text>
+<rect x="532" y="839" width="416" height="88" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="740" y="875" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">Missing or different</text>
+<text x="740" y="908" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">Send final input to the LLM</text>
+<path d="M260 928V947H740V928" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/>
+<path d="M500 947V960" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#green)"/>
+<rect x="222" y="962" width="556" height="58" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="2.2"/>
+<text x="500" y="1000" text-anchor="middle" font-size="27" fill="#08764b" font-weight="590">Streaming TTS → Phone playback</text>
+</svg>

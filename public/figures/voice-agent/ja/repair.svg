@@ -1,0 +1,61 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 751" width="2000" height="1502" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif">
+<title>すぐに言い足したときに元の質問に戻る</title><desc>キャンバスの例。発話の結合を有効にし、最初のリクエスト前にノード A を保存済みです。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="751" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">すぐに言い足したときに元の質問に戻る</text>
+<text x="37" y="91" text-anchor="start" font-size="21" fill="#4b637e" font-weight="420">キャンバスの例。発話の結合を有効にし、最初のリクエスト前にノード A を保存済みです。</text>
+<rect x="33" y="124" width="224" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="145" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">ユーザー</text>
+<path d="M145 185V692" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="141" y="688" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="388" y="124" width="224" height="60" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="500" y="162" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">音声サービス</text>
+<path d="M500 185V692" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="496" y="688" width="8" height="8" fill="#0c97ad" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="743" y="124" width="224" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="855" y="162" text-anchor="middle" font-size="22" fill="#08764b" font-weight="570">キャンバスエンジン</text>
+<path d="M855 185V692" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="851" y="688" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M855 240L500 240" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="855" cy="240" r="4" fill="#13a06a"/>
+<rect x="592" y="200" width="171" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="225" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">A・日付を確認</text>
+<path d="M500 294L145 294" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="294" r="4" fill="#0c97ad"/>
+<rect x="212.5" y="254" width="220" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="279" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">土曜でよいですか？</text>
+<path d="M145 350L500 350" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="145" cy="350" r="4" fill="#255fe2"/>
+<rect x="291.5" y="310" width="62" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="335" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">はい</text>
+<path d="M500 398L855 398" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="398" r="4" fill="#0c97ad"/>
+<rect x="585" y="358" width="185" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="383" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">送信し B へ進む</text>
+<path d="M145 448L500 448" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="145" cy="448" r="4" fill="#255fe2"/>
+<rect x="211.5" y="408" width="222" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="433" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">でも午前は無理です</text>
+<rect x="35" y="471" width="930" height="50" fill="#fff6e8" stroke="#fac48a" rx="8" stroke-width="1.4"/>
+<text x="500" y="504" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="500">B の質問は未再生。2 つの入力は結合条件を満たす</text>
+<path d="M500 573L855 573" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="573" r="4" fill="#0c97ad"/>
+<rect x="550" y="533" width="255" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="558" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">結合した文と A を送る</text>
+<path d="M855 626L500 626" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)" stroke-dasharray="7 7"/>
+<circle cx="855" cy="626" r="4" fill="#13a06a"/>
+<rect x="599.5" y="586" width="156" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="611" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">A から再判定</text>
+<path d="M500 678L145 678" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="678" r="4" fill="#0c97ad"/>
+<rect x="234" y="638" width="177" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="663" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">土曜の午後は？</text>
+<text x="500" y="725" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">ノードを戻しても、対話の判定が変わるだけで、実行済みの外部操作は取り消されません。</text>
+</svg>

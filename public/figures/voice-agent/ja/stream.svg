@@ -1,0 +1,58 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 779" width="2000" height="1558" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif">
+<title>ストリーミング音声処理の重なり</title><desc>カスケードの 1 ターンの例。横軸は処理の順序を示し、区間の長さは実測値ではありません。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="779" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">ストリーミング音声処理の重なり</text>
+<text x="37" y="91" text-anchor="start" font-size="21" fill="#4b637e" font-weight="420">カスケードの 1 ターンの例。横軸は処理の順序を示し、区間の長さは実測値ではありません。</text>
+<text x="39" y="177" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">利用者の声</text>
+<path d="M193 169H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="248" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">逐次認識</text>
+<path d="M193 240H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="319" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">文脈の準備</text>
+<path d="M193 311H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="390" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">応答生成</text>
+<path d="M193 382H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="461" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">文の分割</text>
+<path d="M193 453H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="532" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">音声合成</text>
+<path d="M193 524H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="603" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">電話で再生</text>
+<path d="M193 595H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<rect x="204" y="145" width="141" height="48" fill="#e8faff" stroke="#0c97ad" rx="7" stroke-width="1.7"/>
+<text x="274.5" y="177" text-anchor="middle" font-size="21" fill="#05758f" font-weight="500">発話</text>
+<rect x="204" y="216" width="141" height="48" fill="#e8faff" stroke="#0c97ad" rx="7" stroke-width="1.7"/>
+<text x="274.5" y="248" text-anchor="middle" font-size="21" fill="#05758f" font-weight="500">中間結果</text>
+<rect x="354" y="216" width="99" height="48" fill="#e8faff" stroke="#0c97ad" rx="7" stroke-width="1.7"/>
+<text x="403.5" y="248" text-anchor="middle" font-size="19" fill="#05758f" font-weight="500">終端判定</text>
+<rect x="456" y="287" width="94" height="48" fill="#edf4ff" stroke="#255fe2" rx="7" stroke-width="1.7"/>
+<text x="503" y="319" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="500">構成</text>
+<rect x="553" y="358" width="127" height="48" fill="#edf4ff" stroke="#255fe2" rx="7" stroke-width="1.7"/>
+<text x="616.5" y="390" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="500">前半</text>
+<rect x="685" y="358" width="173" height="48" fill="#edf4ff" stroke="#255fe2" rx="7" stroke-width="1.7"/>
+<text x="771.5" y="390" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="500">後半</text>
+<rect x="579" y="429" width="105" height="48" fill="#eafaf1" stroke="#13a06a" rx="7" stroke-width="1.7"/>
+<text x="631.5" y="461" text-anchor="middle" font-size="21" fill="#08764b" font-weight="500">先頭</text>
+<rect x="725" y="429" width="143" height="48" fill="#eafaf1" stroke="#13a06a" rx="7" stroke-width="1.7"/>
+<text x="796.5" y="461" text-anchor="middle" font-size="21" fill="#08764b" font-weight="500">後続</text>
+<rect x="688" y="500" width="125" height="48" fill="#f3efff" stroke="#8060df" rx="7" stroke-width="1.7"/>
+<text x="750.5" y="532" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="500">冒頭</text>
+<rect x="871" y="500" width="90" height="48" fill="#f3efff" stroke="#8060df" rx="7" stroke-width="1.7"/>
+<text x="916" y="532" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="500">後続</text>
+<rect x="765" y="571" width="196" height="48" fill="#fff6e8" stroke="#e78122" rx="7" stroke-width="1.7"/>
+<text x="863" y="603" text-anchor="middle" font-size="21" fill="#ac500c" font-weight="500">音声の送信開始</text>
+<path d="M345 193V660" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<path d="M765 619V660" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<path d="M345 651L765 651" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" marker-start="url(#orange)"/>
+<rect x="421.5" y="632" width="267" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="555" y="657" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="490">初回フレームまでの時間</text>
+<rect x="35" y="690" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="722" r="7" fill="#e78122"/>
+<text x="82" y="730" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">前半の音声を再生しながら、モデルは後半の文を生成できます。</text>
+</svg>

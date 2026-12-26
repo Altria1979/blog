@@ -1,0 +1,86 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 1010" width="2000" height="2020" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif">
+<title>発話の結合とツール実行の確定</title><desc>検証前の設計案。エージェントは「土曜の予約を取り消しますか？」と質問済みです。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="1010" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">発話の結合とツール実行の確定</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">検証前の設計案。エージェントは「土曜の予約を取り消しますか？」と質問済みです。</text>
+<rect x="22" y="124" width="192" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="118" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">ユーザー</text>
+<path d="M118 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="114" y="984" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="275" y="124" width="192" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="371" y="162" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">音声サービス</text>
+<path d="M371 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="367" y="984" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="532" y="124" width="192" height="60" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="628" y="162" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="570">推論サービス</text>
+<path d="M628 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="624" y="984" width="8" height="8" fill="#8060df" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="786" y="124" width="192" height="60" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="882" y="162" text-anchor="middle" font-size="23" fill="#ac500c" font-weight="570">予約取消ツール</text>
+<path d="M882 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="878" y="984" width="8" height="8" fill="#e78122" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M118 239L371 239" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="118" cy="239" r="4" fill="#255fe2"/>
+<rect x="161.5" y="199" width="166" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="224" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="490">取り消します</text>
+<path d="M371 290L628 290" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="290" r="4" fill="#13a06a"/>
+<rect x="447" y="250" width="105" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="275" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">入力 v1</text>
+<rect x="435" y="305" width="386" height="50" fill="#f3efff" stroke="#c0aff4" rx="8" stroke-width="1.4"/>
+<text x="628" y="338" text-anchor="middle" font-size="22" fill="#6744bd" font-weight="500">先に推論し、取消指示を保留</text>
+<rect x="29" y="380" width="942" height="53" fill="#edf4ff" stroke="#91b4ff" rx="9" stroke-width="1.7"/>
+<text x="50" y="415" text-anchor="start" font-size="25" fill="#194dbc" font-weight="600">1　利用者が訂正</text>
+<text x="948" y="415" text-anchor="end" font-size="23" fill="#1e2f45" font-weight="490">指示を破棄し、ツールは呼ばない</text>
+<path d="M118 483L371 483" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="118" cy="483" r="4" fill="#255fe2"/>
+<rect x="124" y="443" width="241" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="468" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="490">やっぱりそのままで</text>
+<path d="M371 534L628 534" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="534" r="4" fill="#13a06a"/>
+<rect x="399" y="494" width="201" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="519" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">v1 を v2 で置換</text>
+<path d="M371 584L628 584" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="584" r="4" fill="#13a06a"/>
+<rect x="434.5" y="544" width="130" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="569" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">v2 を確定</text>
+<path d="M628 634L371 634" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<circle cx="628" cy="634" r="4" fill="#8060df"/>
+<rect x="416.5" y="594" width="166" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="619" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="490">そのまま応答</text>
+<path d="M371 634L118 634" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="634" r="4" fill="#13a06a"/>
+<rect x="174" y="594" width="141" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="619" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">予約を維持</text>
+<rect x="29" y="659" width="942" height="53" fill="#eafaf1" stroke="#79d6a5" rx="9" stroke-width="1.7"/>
+<text x="50" y="694" text-anchor="start" font-size="25" fill="#08764b" font-weight="600">2　追加の発話なし</text>
+<text x="948" y="694" text-anchor="end" font-size="23" fill="#1e2f45" font-weight="490">入力確定後に権限と冪等性を確認</text>
+<path d="M371 763L628 763" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="763" r="4" fill="#13a06a"/>
+<rect x="434.5" y="723" width="130" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="748" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">v1 を確定</text>
+<path d="M628 814L882 814" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)"/>
+<circle cx="628" cy="814" r="4" fill="#8060df"/>
+<rect x="684.5" y="774" width="141" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="755" y="799" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="490">取消を依頼</text>
+<path d="M882 865L628 865" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<circle cx="882" cy="865" r="4" fill="#e78122"/>
+<rect x="697" y="825" width="116" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="755" y="850" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="490">取消成功</text>
+<path d="M628 916L371 916" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<circle cx="628" cy="916" r="4" fill="#8060df"/>
+<rect x="429" y="876" width="141" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="901" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="490">結果を返す</text>
+<path d="M371 962L118 962" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="962" r="4" fill="#13a06a"/>
+<rect x="186.5" y="922" width="116" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="947" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">取消完了</text>
+</svg>

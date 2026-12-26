@@ -1,0 +1,98 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 884" width="2000" height="1768" font-family="Arial, Helvetica, sans-serif">
+<title>Voice agent architecture</title><desc>The scheduler handles batch jobs. Editor tests can dial directly.</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="884" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Voice agent architecture</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">The scheduler handles batch jobs. Editor tests can dial directly.</text>
+<rect x="35" y="125" width="930" height="86" fill="#e8faff" stroke="#0c97ad" rx="13" stroke-width="1.8"/>
+<text x="57" y="176" text-anchor="start" font-size="22" fill="#05758f" font-weight="560">Call platform</text>
+<rect x="213" y="146" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="230" cy="168" r="5" fill="#0c97ad"/>
+<text x="245" y="175" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Cases, lists</text>
+<rect x="395.5" y="146" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="412.5" cy="168" r="5" fill="#0c97ad"/>
+<text x="427.5" y="175" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Flow, prompt</text>
+<rect x="578" y="146" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="595" cy="168" r="5" fill="#0c97ad"/>
+<text x="610" y="175" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Voice engine</text>
+<rect x="760.5" y="146" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="777.5" cy="168" r="5" fill="#0c97ad"/>
+<text x="792.5" y="175" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Publish</text>
+<path d="M155 212L155 262" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<path d="M500 212L500 262" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<path d="M846 212L846 262" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<rect x="35" y="264" width="240" height="284" fill="#edf4ff" stroke="#255fe2" rx="14" stroke-width="1.8"/>
+<text x="155" y="299" text-anchor="middle" font-size="25" fill="#194dbc" font-weight="575">Scheduler</text>
+<rect x="48" y="318" width="214" height="44" fill="white" stroke="#91b4ff" rx="7" stroke-width="1.55"/>
+<circle cx="65" cy="340" r="5" fill="#255fe2"/>
+<text x="80" y="347" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Validate lists</text>
+<rect x="48" y="373" width="214" height="44" fill="white" stroke="#91b4ff" rx="7" stroke-width="1.55"/>
+<circle cx="65" cy="395" r="5" fill="#255fe2"/>
+<text x="80" y="402" text-anchor="start" font-size="20" fill="#1e2f45" font-weight="470">Time, concurrency</text>
+<rect x="48" y="428" width="214" height="44" fill="white" stroke="#91b4ff" rx="7" stroke-width="1.55"/>
+<circle cx="65" cy="450" r="5" fill="#255fe2"/>
+<text x="80" y="457" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Number, gateway</text>
+<rect x="48" y="483" width="214" height="44" fill="white" stroke="#91b4ff" rx="7" stroke-width="1.55"/>
+<circle cx="65" cy="505" r="5" fill="#255fe2"/>
+<text x="80" y="512" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Dial and retry</text>
+<rect x="340" y="264" width="320" height="284" fill="#eafaf1" stroke="#13a06a" rx="14" stroke-width="1.8"/>
+<text x="500" y="299" text-anchor="middle" font-size="25" fill="#08764b" font-weight="575">Call session</text>
+<rect x="353" y="318" width="294" height="44" fill="white" stroke="#79d6a5" rx="7" stroke-width="1.55"/>
+<circle cx="370" cy="340" r="5" fill="#13a06a"/>
+<text x="385" y="347" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">SIP signals, RTP audio</text>
+<rect x="353" y="373" width="294" height="44" fill="white" stroke="#79d6a5" rx="7" stroke-width="1.55"/>
+<circle cx="370" cy="395" r="5" fill="#13a06a"/>
+<text x="385" y="402" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Capture, play and record</text>
+<rect x="353" y="428" width="294" height="44" fill="white" stroke="#79d6a5" rx="7" stroke-width="1.55"/>
+<circle cx="370" cy="450" r="5" fill="#13a06a"/>
+<text x="385" y="457" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Interruptions and silence</text>
+<rect x="353" y="483" width="294" height="44" fill="white" stroke="#79d6a5" rx="7" stroke-width="1.55"/>
+<circle cx="370" cy="505" r="5" fill="#13a06a"/>
+<text x="385" y="512" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Transfer or hang up</text>
+<rect x="725" y="264" width="240" height="127" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="845" y="322.5" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">Cascade (primary)</text>
+<text x="845" y="353.5" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">Canvas or Prompt</text>
+<rect x="725" y="421" width="240" height="127" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="845" y="479.5" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="570">Direct audio</text>
+<text x="845" y="510.5" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">Doubao Realtime API</text>
+<path d="M275 337L338 337" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<path d="M662 327L723 327" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<path d="M662 484L723 484" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" marker-start="url(#purple)"/>
+<path d="M155 548L155 594" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<path d="M500 548L500 594" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="35" y="596" width="240" height="85" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="155" y="633.5" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">Job outcome</text>
+<text x="155" y="664.5" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">Retry or stop</text>
+<rect x="340" y="596" width="320" height="85" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="500" y="633.5" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">Call history</text>
+<text x="500" y="664.5" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">CDRs, recordings, turns</text>
+<path d="M845 394V406H983V638H966" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" marker-start="url(#orange)"/>
+<rect x="725" y="596" width="240" height="85" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="845" y="633.5" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="570">Business tools</text>
+<text x="845" y="664.5" text-anchor="middle" font-size="19" fill="#1e2f45" font-weight="450">Query and action results</text>
+<path d="M155 682L155 727" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<path d="M500 682L500 727" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<path d="M846 682L846 727" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)"/>
+<rect x="35" y="729" width="930" height="86" fill="#e8faff" stroke="#0c97ad" rx="13" stroke-width="1.8"/>
+<text x="57" y="780" text-anchor="start" font-size="24" fill="#05758f" font-weight="560">Outcomes</text>
+<rect x="213" y="750" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="230" cy="772" r="5" fill="#0c97ad"/>
+<text x="245" y="779" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Fetch CDRs</text>
+<rect x="395.5" y="750" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="412.5" cy="772" r="5" fill="#0c97ad"/>
+<text x="427.5" y="779" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Call analysis</text>
+<rect x="578" y="750" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="595" cy="772" r="5" fill="#0c97ad"/>
+<text x="610" y="779" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Callbacks</text>
+<rect x="760.5" y="750" width="170.5" height="44" fill="white" stroke="#6dc8d9" rx="7" stroke-width="1.55"/>
+<circle cx="777.5" cy="772" r="5" fill="#0c97ad"/>
+<text x="792.5" y="779" text-anchor="start" font-size="21" fill="#1e2f45" font-weight="470">Look up logs</text>
+<text x="500" y="855" text-anchor="middle" font-size="22" fill="#4b637e" font-weight="450">The cascade calls the tools. The direct path shows the audio session we support.</text>
+</svg>

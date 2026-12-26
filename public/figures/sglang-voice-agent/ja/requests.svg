@@ -1,0 +1,77 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" width="1840" height="1256" viewBox="0 0 920 628" role="img" aria-labelledby="title desc" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23">
+  <title id="title">成功した 8 件のリクエストの最初のトークンまでの時間と総所要時間</title>
+  <desc id="desc">最初のトークンまでの時間と総所要時間（ミリ秒）。A は 299 と 615、B は 302 と 418、C は 279 と 989、D は 300 と 546、E は 345 と 884、F は 283 と 594、G は 279 と約 1,000、H は 283 と 630。薄い色の区間からは途中の停止は読み取れません。</desc>
+  <rect width="920" height="628" fill="#f7fafe"/>
+  <text x="40" y="52" font-size="32" font-weight="600" fill="#1e2f45">最初のトークンが早ければ、応答も早く終わる？</text>
+  <rect x="42" y="83" width="26" height="17" rx="3" fill="#265fc2"/>
+  <text x="80" y="100" fill="#344b66">TTFT</text>
+  <rect x="180" y="83" width="26" height="17" rx="3" fill="#aeddd8"/>
+  <text x="218" y="100" fill="#344b66">最初のトークンからストリーム終了まで</text>
+  <text x="873" y="100" fill="#344b66" text-anchor="end">合計（ms）</text>
+  <path d="M106 121V541 M276 121V541 M446 121V541 M616 121V541 M786 121V541" stroke="#cfdaea" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <g transform="translate(0 132)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">A</text>
+    <rect x="106" width="418.2" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H309.32 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="207.66" y="24" text-anchor="middle" fill="#fff" font-weight="600">299</text>
+    <text x="538.2" y="24" fill="#1b4950" font-weight="600">615</text>
+  </g>
+  <g transform="translate(0 183)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">B</text>
+    <rect x="106" width="284.24" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H311.36 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="208.68" y="24" text-anchor="middle" fill="#fff" font-weight="600">302</text>
+    <text x="404.24" y="24" fill="#1b4950" font-weight="600">418</text>
+  </g>
+  <g transform="translate(0 234)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">C</text>
+    <rect x="106" width="672.52" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H295.72 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="200.86" y="24" text-anchor="middle" fill="#fff" font-weight="600">279</text>
+    <text x="792.52" y="24" fill="#1b4950" font-weight="600">989</text>
+  </g>
+  <g transform="translate(0 285)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">D</text>
+    <rect x="106" width="371.28" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H310 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="208" y="24" text-anchor="middle" fill="#fff" font-weight="600">300</text>
+    <text x="491.28" y="24" fill="#1b4950" font-weight="600">546</text>
+  </g>
+  <g transform="translate(0 336)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">E</text>
+    <rect x="106" width="601.12" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H340.6 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="223.3" y="24" text-anchor="middle" fill="#fff" font-weight="600">345</text>
+    <text x="721.12" y="24" fill="#1b4950" font-weight="600">884</text>
+  </g>
+  <g transform="translate(0 387)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">F</text>
+    <rect x="106" width="403.92" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H298.44 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="202.22" y="24" text-anchor="middle" fill="#fff" font-weight="600">283</text>
+    <text x="523.92" y="24" fill="#1b4950" font-weight="600">594</text>
+  </g>
+  <g transform="translate(0 438)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">G</text>
+    <rect x="106" width="680" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H295.72 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="200.86" y="24" text-anchor="middle" fill="#fff" font-weight="600">279</text>
+    <text x="800" y="24" fill="#1b4950" font-weight="600">≈ 1000</text>
+  </g>
+  <g transform="translate(0 489)">
+    <text x="56" y="24" fill="#344b66" font-weight="600">H</text>
+    <rect x="106" width="428.4" height="34" rx="6" fill="#aeddd8"/>
+    <path d="M112 0 H298.44 V34 H112 Q106 34 106 28 V6 Q106 0 112 0Z" fill="#265fc2"/>
+    <text x="202.22" y="24" text-anchor="middle" fill="#fff" font-weight="600">283</text>
+    <text x="548.4" y="24" fill="#1b4950" font-weight="600">630</text>
+  </g>
+  <path d="M106 541H786" stroke="#9eb3cf" stroke-width="1.5"/>
+  <g text-anchor="middle" fill="#4b637e" font-size="21">
+    <text x="106" y="570">0</text>
+    <text x="276" y="570">250</text>
+    <text x="446" y="570">500</text>
+    <text x="616" y="570">750</text>
+    <text x="786" y="570">1,000</text>
+  </g>
+  <text x="40" y="607" fill="#4b637e" font-size="20">各行の開始時点を揃えています。ゲートウェイでは G の所要時間は 1 秒でした。</text>
+</svg>

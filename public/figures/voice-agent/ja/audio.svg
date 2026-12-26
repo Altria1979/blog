@@ -1,0 +1,48 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 773" width="2000" height="1546" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif">
+<title>カスケード方式と音声の直接接続</title><desc>同じ電話回線でも、応答後は音声フレームの処理経路が分かれます。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="773" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">カスケード方式と音声の直接接続</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">同じ電話回線でも、応答後は音声フレームの処理経路が分かれます。</text>
+<rect x="170" y="127" width="660" height="78" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="500" y="161" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">電話セッション</text>
+<text x="500" y="192" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">受音・符号化と復号・再生・録音</text>
+<path d="M262 207L262 257" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)" marker-start="url(#blue)"/>
+<rect x="38" y="260" width="448" height="408" fill="#edf4ff" stroke="#255fe2" rx="13" stroke-width="1.8"/>
+<text x="262" y="301" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="600">カスケード（主系）</text>
+<path d="M738 207L738 257" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)" marker-start="url(#green)"/>
+<rect x="514" y="260" width="448" height="408" fill="#eafaf1" stroke="#13a06a" rx="13" stroke-width="1.8"/>
+<text x="738" y="301" text-anchor="middle" font-size="27" fill="#08764b" font-weight="600">外部 API への音声直結</text>
+<rect x="69" y="323" width="386" height="83" fill="white" stroke="#91b4ff" rx="9" stroke-width="1.8"/>
+<text x="262" y="357" text-anchor="middle" font-size="23" fill="#194dbc" font-weight="555">音声認識（ASR）</text>
+<text x="262" y="388" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">発話終了時の認識結果を取得</text>
+<rect x="69" y="444" width="386" height="83" fill="white" stroke="#91b4ff" rx="9" stroke-width="1.8"/>
+<text x="262" y="478" text-anchor="middle" font-size="23" fill="#194dbc" font-weight="555">プラットフォームの対話エンジン</text>
+<text x="262" y="509" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">フロー実行・プロンプトの組み立て</text>
+<rect x="69" y="565" width="386" height="83" fill="white" stroke="#91b4ff" rx="9" stroke-width="1.8"/>
+<text x="262" y="599" text-anchor="middle" font-size="23" fill="#194dbc" font-weight="555">音声合成（TTS）</text>
+<text x="262" y="630" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">分割して合成し、再生キューへ</text>
+<rect x="545" y="323" width="386" height="83" fill="white" stroke="#79d6a5" rx="9" stroke-width="1.8"/>
+<text x="738" y="357" text-anchor="middle" font-size="23" fill="#08764b" font-weight="555">上り音声</text>
+<text x="738" y="388" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">8 kHz → 16 kHz</text>
+<rect x="545" y="444" width="386" height="83" fill="white" stroke="#79d6a5" rx="9" stroke-width="1.8"/>
+<text x="738" y="478" text-anchor="middle" font-size="23" fill="#08764b" font-weight="555">外部の音声モデル API</text>
+<text x="738" y="509" text-anchor="middle" font-size="21" fill="#4b637e" font-weight="450">双方向音声とセッションイベント</text>
+<rect x="545" y="565" width="386" height="83" fill="white" stroke="#79d6a5" rx="9" stroke-width="1.8"/>
+<text x="738" y="599" text-anchor="middle" font-size="23" fill="#08764b" font-weight="555">下り音声</text>
+<text x="738" y="630" text-anchor="middle" font-size="19" fill="#4b637e" font-weight="450">24 kHz → 8 kHz、フレーム単位で再生</text>
+<path d="M262 406L262 443" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<path d="M262 527L262 564" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<path d="M738 406L738 443" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<path d="M738 527L738 564" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="35" y="688" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="720" r="7" fill="#0c97ad"/>
+<text x="82" y="728" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">レートは一例です。直接接続でも再生・割り込み・切断の制御が必要です。</text>
+</svg>

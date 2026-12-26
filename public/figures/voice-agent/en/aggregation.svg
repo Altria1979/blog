@@ -1,0 +1,86 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 1010" width="2000" height="2020" font-family="Arial, Helvetica, sans-serif">
+<title>Merging speech and confirming tool calls</title><desc>Proposed design. The agent has just asked, “Cancel your Saturday appointment?”</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="1010" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Merging speech and confirming tool calls</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">Proposed design. The agent has just asked, “Cancel your Saturday appointment?”</text>
+<rect x="22" y="124" width="192" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="118" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">Customer</text>
+<path d="M118 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="114" y="984" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="275" y="124" width="192" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="371" y="162" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">Voice service</text>
+<path d="M371 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="367" y="984" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="532" y="124" width="192" height="60" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="628" y="162" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="570">Inference</text>
+<path d="M628 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="624" y="984" width="8" height="8" fill="#8060df" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="786" y="124" width="192" height="60" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="882" y="162" text-anchor="middle" font-size="20" fill="#ac500c" font-weight="570">Cancellation tool</text>
+<path d="M882 185V988" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="878" y="984" width="8" height="8" fill="#e78122" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M118 239L371 239" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="118" cy="239" r="4" fill="#255fe2"/>
+<rect x="159.5" y="199" width="170" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="224" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="490">Yes, cancel it.</text>
+<path d="M371 290L628 290" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="290" r="4" fill="#13a06a"/>
+<rect x="447" y="250" width="105" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="275" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">Input v1</text>
+<rect x="435" y="305" width="386" height="50" fill="#f3efff" stroke="#c0aff4" rx="8" stroke-width="1.4"/>
+<text x="628" y="338" text-anchor="middle" font-size="20" fill="#6744bd" font-weight="500">Infer early and hold the cancel request</text>
+<rect x="29" y="380" width="942" height="53" fill="#edf4ff" stroke="#91b4ff" rx="9" stroke-width="1.7"/>
+<text x="50" y="415" text-anchor="start" font-size="21" fill="#194dbc" font-weight="600">1 · Customer changes their mind</text>
+<text x="948" y="415" text-anchor="end" font-size="23" fill="#1e2f45" font-weight="490">Discard the request and skip the tool</text>
+<path d="M118 483L371 483" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="118" cy="483" r="4" fill="#255fe2"/>
+<rect x="146.5" y="443" width="196" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="468" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="490">Actually, keep it.</text>
+<path d="M371 534L628 534" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="534" r="4" fill="#13a06a"/>
+<rect x="411" y="494" width="177" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="519" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">v2 replaces v1</text>
+<path d="M371 584L628 584" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="584" r="4" fill="#13a06a"/>
+<rect x="431" y="544" width="137" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="569" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">Confirm v2</text>
+<path d="M628 634L371 634" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<circle cx="628" cy="634" r="4" fill="#8060df"/>
+<rect x="416.5" y="594" width="166" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="619" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="490">Reply directly</text>
+<path d="M371 634L118 634" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="634" r="4" fill="#13a06a"/>
+<rect x="164" y="594" width="161" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="619" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">Booking kept</text>
+<rect x="29" y="659" width="942" height="53" fill="#eafaf1" stroke="#79d6a5" rx="9" stroke-width="1.7"/>
+<text x="50" y="694" text-anchor="start" font-size="25" fill="#08764b" font-weight="600">2 · No further input</text>
+<text x="948" y="694" text-anchor="end" font-size="21" fill="#1e2f45" font-weight="490">Confirm input, check authorization and idempotency</text>
+<path d="M371 763L628 763" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="763" r="4" fill="#13a06a"/>
+<rect x="431" y="723" width="137" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="748" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">Confirm v1</text>
+<path d="M628 814L882 814" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)"/>
+<circle cx="628" cy="814" r="4" fill="#8060df"/>
+<rect x="638.5" y="774" width="233" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="755" y="799" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="490">Submit cancellation</text>
+<path d="M882 865L628 865" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<circle cx="882" cy="865" r="4" fill="#e78122"/>
+<rect x="694" y="825" width="122" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="755" y="850" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="490">Canceled</text>
+<path d="M628 916L371 916" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<circle cx="628" cy="916" r="4" fill="#8060df"/>
+<rect x="420" y="876" width="159" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="901" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="490">Return result</text>
+<path d="M371 962L118 962" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="962" r="4" fill="#13a06a"/>
+<rect x="137.5" y="922" width="214" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="947" text-anchor="middle" font-size="24" fill="#08764b" font-weight="490">Booking canceled</text>
+</svg>

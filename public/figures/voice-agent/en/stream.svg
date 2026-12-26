@@ -1,0 +1,58 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 779" width="2000" height="1558" font-family="Arial, Helvetica, sans-serif">
+<title>How streaming speech stages overlap</title><desc>One turn in the cascade. The timeline shows order only. Durations are illustrative.</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="779" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">How streaming speech stages overlap</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">One turn in the cascade. The timeline shows order only. Durations are illustrative.</text>
+<text x="39" y="177" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Customer</text>
+<path d="M193 169H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="248" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Live ASR</text>
+<path d="M193 240H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="319" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Context</text>
+<path d="M193 311H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="390" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Generation</text>
+<path d="M193 382H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="461" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Chunking</text>
+<path d="M193 453H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="532" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Synthesis</text>
+<path d="M193 524H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="39" y="603" text-anchor="start" font-size="24" fill="#1e2f45" font-weight="515">Playback</text>
+<path d="M193 595H956" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke-dasharray="7 7"/>
+<rect x="204" y="145" width="141" height="48" fill="#e8faff" stroke="#0c97ad" rx="7" stroke-width="1.7"/>
+<text x="274.5" y="177" text-anchor="middle" font-size="21" fill="#05758f" font-weight="500">Speaking</text>
+<rect x="204" y="216" width="141" height="48" fill="#e8faff" stroke="#0c97ad" rx="7" stroke-width="1.7"/>
+<text x="274.5" y="248" text-anchor="middle" font-size="21" fill="#05758f" font-weight="500">Partial text</text>
+<rect x="354" y="216" width="99" height="48" fill="#e8faff" stroke="#0c97ad" rx="7" stroke-width="1.7"/>
+<text x="403.5" y="248" text-anchor="middle" font-size="20" fill="#05758f" font-weight="500">End turn</text>
+<rect x="456" y="287" width="94" height="48" fill="#edf4ff" stroke="#255fe2" rx="7" stroke-width="1.7"/>
+<text x="503" y="319" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="500">Build</text>
+<rect x="553" y="358" width="127" height="48" fill="#edf4ff" stroke="#255fe2" rx="7" stroke-width="1.7"/>
+<text x="616.5" y="390" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="500">First half</text>
+<rect x="685" y="358" width="173" height="48" fill="#edf4ff" stroke="#255fe2" rx="7" stroke-width="1.7"/>
+<text x="771.5" y="390" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="500">Second half</text>
+<rect x="579" y="429" width="105" height="48" fill="#eafaf1" stroke="#13a06a" rx="7" stroke-width="1.7"/>
+<text x="631.5" y="461" text-anchor="middle" font-size="21" fill="#08764b" font-weight="500">First</text>
+<rect x="725" y="429" width="143" height="48" fill="#eafaf1" stroke="#13a06a" rx="7" stroke-width="1.7"/>
+<text x="796.5" y="461" text-anchor="middle" font-size="20" fill="#08764b" font-weight="500">Later chunks</text>
+<rect x="688" y="500" width="125" height="48" fill="#f3efff" stroke="#8060df" rx="7" stroke-width="1.7"/>
+<text x="750.5" y="532" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="500">First part</text>
+<rect x="871" y="500" width="90" height="48" fill="#f3efff" stroke="#8060df" rx="7" stroke-width="1.7"/>
+<text x="916" y="532" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="500">Rest</text>
+<rect x="765" y="571" width="196" height="48" fill="#fff6e8" stroke="#e78122" rx="7" stroke-width="1.7"/>
+<text x="863" y="603" text-anchor="middle" font-size="19" fill="#ac500c" font-weight="500">Start sending audio</text>
+<path d="M345 193V660" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<path d="M765 619V660" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<path d="M345 651L765 651" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" marker-start="url(#orange)"/>
+<rect x="455" y="632" width="200" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="555" y="657" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="490">Time to first frame</text>
+<rect x="35" y="690" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="722" r="7" fill="#e78122"/>
+<text x="82" y="730" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">The model can generate the second half while the first is already playing.</text>
+</svg>

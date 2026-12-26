@@ -1,0 +1,41 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 696" width="2000" height="1392" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif">
+<title>プロンプト方式のメッセージ構成</title><desc>固定の指示と今回の入力を分け、短い返事がどの質問に対応するかを残します。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="696" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">プロンプト方式のメッセージ構成</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">固定の指示と今回の入力を分け、短い返事がどの質問に対応するかを残します。</text>
+<rect x="36" y="129" width="207" height="95" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="139.5" y="184.5" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">system</text>
+<path d="M243 176L292 176" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<rect x="294" y="129" width="670" height="95" fill="#edf4ff" stroke="#255fe2" rx="11" stroke-width="1.8"/>
+<text x="320" y="165" text-anchor="start" font-size="24" fill="#194dbc" font-weight="560">役割・タスク・ツールの規約</text>
+<text x="320" y="202" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="445">許可する操作を絞り、今回のターンの時刻を加えます。</text>
+<rect x="36" y="251" width="207" height="95" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="139.5" y="306.5" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">user</text>
+<path d="M243 298L292 298" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<rect x="294" y="251" width="670" height="95" fill="#e8faff" stroke="#0c97ad" rx="11" stroke-width="1.8"/>
+<text x="320" y="287" text-anchor="start" font-size="24" fill="#05758f" font-weight="560">業務データと背景情報</text>
+<text x="320" y="324" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="445">元の予約は土曜の午前。過去の会話や検索結果も含めます。</text>
+<rect x="36" y="373" width="207" height="95" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="139.5" y="428.5" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">assistant</text>
+<path d="M243 420L292 420" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="294" y="373" width="670" height="95" fill="#eafaf1" stroke="#13a06a" rx="11" stroke-width="1.8"/>
+<text x="320" y="409" text-anchor="start" font-size="24" fill="#08764b" font-weight="560">直前のエージェントの質問</text>
+<text x="320" y="446" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="445">「土曜の午後 2 時に伺ってもよろしいですか？」</text>
+<rect x="36" y="495" width="207" height="95" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="139.5" y="550.5" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="570">user</text>
+<path d="M243 542L292 542" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)"/>
+<rect x="294" y="495" width="670" height="95" fill="#f3efff" stroke="#8060df" rx="11" stroke-width="1.8"/>
+<text x="320" y="531" text-anchor="start" font-size="24" fill="#6744bd" font-weight="560">今回の利用者の返事</text>
+<text x="320" y="568" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="445">「はい。」</text>
+<rect x="35" y="613" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="645" r="7" fill="#255fe2"/>
+<text x="82" y="653" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">直前の質問があると、「はい」が照会への同意か、変更への同意かを判別できます。</text>
+</svg>

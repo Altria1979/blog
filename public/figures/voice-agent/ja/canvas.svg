@@ -1,0 +1,59 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 808" width="2000" height="1616" font-family="Hiragino Kaku Gothic ProN, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif">
+<title>キャンバスでの予約変更と空き枠照会</title><desc>元の予約を維持する、日時を変更する、途中で料金を尋ねる、の 3 通りがあります。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="808" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">キャンバスでの予約変更と空き枠照会</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">元の予約を維持する、日時を変更する、途中で料金を尋ねる、の 3 通りがあります。</text>
+<rect x="357" y="125" width="286" height="72" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="500" y="169" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">元の訪問日時を確認</text>
+<rect x="35" y="267" width="237" height="85" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="153.5" y="317.5" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">元の予約を維持</text>
+<rect x="357" y="267" width="286" height="85" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="500" y="317.5" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">変更の希望を聞く</text>
+<rect x="728" y="267" width="237" height="85" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="846.5" y="317.5" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="570">出張費を説明</text>
+<path d="M399 197V225H154V266" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="168" y="206" width="126" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="231" y="231" text-anchor="middle" font-size="21" fill="#08764b" font-weight="490">日時に同意</text>
+<path d="M500 197L500 266" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<rect x="448" y="212" width="104" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="500" y="237" text-anchor="middle" font-size="21" fill="#194dbc" font-weight="490">日時変更</text>
+<path d="M602 197V225H846V266" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)"/>
+<rect x="701" y="206" width="126" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="764" y="231" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="490">料金の質問</text>
+<path d="M889 267V157H644" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<rect x="697.5" y="134" width="169" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="782" y="159" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="490">元の質問を保持</text>
+<rect x="357" y="416" width="286" height="74" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="500" y="461" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="570">空き枠を照会</text>
+<path d="M500 353L500 415" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<path d="M500 490V530H154V578" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<rect x="177" y="511" width="104" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="229" y="536" text-anchor="middle" font-size="21" fill="#08764b" font-weight="490">空きあり</text>
+<path d="M500 490L500 578" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)"/>
+<path d="M500 530H846V578" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#gray)"/>
+<rect x="448" y="514" width="104" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="500" y="539" text-anchor="middle" font-size="21" fill="#ac500c" font-weight="490">空きなし</text>
+<rect x="721" y="511" width="104" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="773" y="536" text-anchor="middle" font-size="21" fill="#3b536d" font-weight="490">照会失敗</text>
+<rect x="35" y="579" width="237" height="96" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="153.5" y="622" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">候補を提示</text>
+<text x="153.5" y="653" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">選択を待つ</text>
+<rect x="357" y="579" width="286" height="96" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="500" y="622" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="570">別の希望を聞く</text>
+<text x="500" y="653" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">日付や時間帯を追加</text>
+<rect x="728" y="579" width="237" height="96" fill="#f2f6fb" stroke="#7991ab" rx="12" stroke-width="1.9"/>
+<text x="846.5" y="622" text-anchor="middle" font-size="24" fill="#3b536d" font-weight="570">失敗を伝える</text>
+<text x="846.5" y="653" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">元の予約を維持</text>
+<path d="M357 625H309V310H356" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<rect x="35" y="711" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="743" r="7" fill="#13a06a"/>
+<text x="82" y="751" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">照会で得られるのは候補だけです。日時を確定してから、別途変更を申請します。</text>
+</svg>

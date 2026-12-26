@@ -1,0 +1,71 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 804" width="2000" height="1608" font-family="Arial, Helvetica, sans-serif">
+<title>Two model calls for a synchronous lookup</title><desc>Stream the holding phrase. Run the tool after validation and a normal end to generation.</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="804" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Two model calls for a synchronous lookup</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">Stream the holding phrase. Run the tool after validation and a normal end to generation.</text>
+<rect x="22" y="124" width="192" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="118" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">Voice service</text>
+<path d="M118 185V714" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="114" y="710" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="275" y="124" width="192" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="371" y="162" text-anchor="middle" font-size="19" fill="#08764b" font-weight="570">Response service</text>
+<path d="M371 185V714" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="367" y="710" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="532" y="124" width="192" height="60" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="628" y="162" text-anchor="middle" font-size="20" fill="#6744bd" font-weight="570">Language model</text>
+<path d="M628 185V714" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="624" y="710" width="8" height="8" fill="#8060df" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="786" y="124" width="192" height="60" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="882" y="162" text-anchor="middle" font-size="23" fill="#ac500c" font-weight="570">Business tools</text>
+<path d="M882 185V714" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="878" y="710" width="8" height="8" fill="#e78122" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M118 237L371 237" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="118" cy="237" r="4" fill="#255fe2"/>
+<rect x="132.5" y="197" width="224" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="222" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">Saturday afternoon?</text>
+<path d="M371 289L628 289" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="289" r="4" fill="#13a06a"/>
+<rect x="378.5" y="249" width="242" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="274" text-anchor="middle" font-size="21" fill="#08764b" font-weight="490">Context and tool specs</text>
+<path d="M628 340L371 340" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)"/>
+<circle cx="628" cy="340" r="4" fill="#8060df"/>
+<rect x="379.5" y="300" width="240" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="325" text-anchor="middle" font-size="22" fill="#6744bd" font-weight="490">Args + holding phrase</text>
+<path d="M371 385L118 385" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="385" r="4" fill="#13a06a"/>
+<rect x="151" y="345" width="187" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="370" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">I’ll check for you.</text>
+<rect x="230" y="408" width="688" height="50" fill="#eafaf1" stroke="#79d6a5" rx="8" stroke-width="1.4"/>
+<text x="574" y="441" text-anchor="middle" font-size="22" fill="#08764b" font-weight="500">First call ends normally. Validate the full tool request.</text>
+<path d="M371 509L882 509" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="509" r="4" fill="#13a06a"/>
+<rect x="485.5" y="469" width="282" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="626.5" y="494" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">Check Saturday afternoon</text>
+<path d="M882 558L371 558" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<circle cx="882" cy="558" r="4" fill="#e78122"/>
+<rect x="481" y="518" width="291" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="626.5" y="543" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="490">2 p.m. and 4 p.m. available</text>
+<path d="M371 606L628 606" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="606" r="4" fill="#13a06a"/>
+<rect x="378.5" y="566" width="242" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="591" text-anchor="middle" font-size="20" fill="#08764b" font-weight="490">Result + holding phrase</text>
+<path d="M628 653L371 653" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<circle cx="628" cy="653" r="4" fill="#8060df"/>
+<rect x="378.5" y="613" width="242" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="638" text-anchor="middle" font-size="21" fill="#6744bd" font-weight="490">Generate spoken reply</text>
+<path d="M371 700L118 700" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="700" r="4" fill="#13a06a"/>
+<rect x="172.5" y="660" width="144" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="685" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">Two or four?</text>
+<rect x="35" y="721" width="930" height="64" fill="white" stroke="#cbd9ea" rx="10" stroke-width="1.4"/>
+<circle cx="61" cy="753" r="7" fill="#e78122"/>
+<text x="82" y="761" text-anchor="start" font-size="22" fill="#1e2f45" font-weight="440">A holding phrase fills the silence. The second model call turns the result into a reply.</text>
+</svg>
