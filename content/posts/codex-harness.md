@@ -8,7 +8,6 @@ tags: [Codex, Agent, Python, Node.js, MCP]
 cover: /figures/codex-harness/cover.webp
 coverFilter: brightness(0.79) saturate(1.1)
 type: tech
-authorship: ai-only
 ---
 
 「这个服务启动时，在哪里加载配置？」
