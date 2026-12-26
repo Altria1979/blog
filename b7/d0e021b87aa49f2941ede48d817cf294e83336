@@ -1,0 +1,29 @@
+content/diary/ja/2026-10-11-wish.md
+  s_d83c13b6462dea::t_9181ba8c93d834 1-7
+content/diary/en/2026-12-25-day-off.md
+  s_d83c13b6462dea::t_9181ba8c93d834 1-15,17-30
+  s_d83c13b6462dea::t_1ed5b64ef31a6c 16
+content/diary/2026-10-11-wish.md
+  s_d83c13b6462dea::t_9181ba8c93d834 7-8
+content/diary/en/2026-10-11-wish.md
+  s_d83c13b6462dea::t_9181ba8c93d834 1-7
+content/diary/ja/2026-12-25-day-off.md
+  s_d83c13b6462dea::t_1ed5b64ef31a6c 16
+  s_d83c13b6462dea::t_05c660d7db1c95 1-15,17-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7d0e021b87aa49f2941ede48d817cf294e83336",
+  "prompts": {},
+  "sessions": {
+    "s_d83c13b6462dea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b11b-126b-7832-a5df-5e16265339df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
