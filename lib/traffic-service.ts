@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
-import { isCountryCode, isRegionCode, parseTrafficStats } from "./traffic-ranking";
+import { countryLimit, isCountryCode, isRegionCode, parseTrafficStats } from "./traffic-ranking";
 
 const siteOrigin = "https://altria.ink";
 const visitorCookie = "altria_visitor_id";
@@ -123,7 +123,7 @@ export async function handleTrafficRequest(
   try {
     const upstream = await fetcher(service.url, {
       method: "POST", headers: service.headers,
-      body: JSON.stringify({ p_visitor_id: visitorId, ...visitorLocation(request.headers) }),
+      body: JSON.stringify({ p_visitor_id: visitorId, ...visitorLocation(request.headers), p_country_limit: countryLimit }),
       cache: "no-store", redirect: "error", signal: controller.signal,
     });
     upstreamStatus = upstream.status;

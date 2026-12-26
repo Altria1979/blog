@@ -7,7 +7,8 @@ export type TrafficStats = {
   topCountries?: Country[];
 };
 
-const rankingLimit = 5;
+export const countryLimit = 10;
+const regionLimit = 5;
 
 export function isCountryCode(value: unknown): value is string {
   return typeof value === "string" && /^[A-Z]{2}$/.test(value) && value !== "XX" && value !== "ZZ";
@@ -22,7 +23,7 @@ function isCount(value: unknown): value is number {
 }
 
 function parseTopRegions(payload: unknown): Region[] | undefined {
-  if (!Array.isArray(payload) || payload.length > rankingLimit) return undefined;
+  if (!Array.isArray(payload) || payload.length > regionLimit) return undefined;
   const regions: Region[] = [];
   const seen = new Set<string>();
   for (const entry of payload) {
@@ -36,7 +37,7 @@ function parseTopRegions(payload: unknown): Region[] | undefined {
 }
 
 function parseTopCountries(payload: unknown): Country[] | undefined {
-  if (!Array.isArray(payload) || payload.length > rankingLimit) return undefined;
+  if (!Array.isArray(payload) || payload.length > countryLimit) return undefined;
   const countries: Country[] = [];
   const seen = new Set<string>();
   for (const entry of payload) {

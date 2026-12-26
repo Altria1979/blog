@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { languageTag, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { regionName } from "@/lib/traffic-regions";
 import { getServerTrafficStats, getTrafficStats, subscribeTrafficStats, trackPageView } from "@/lib/traffic-stats";
 import { Icon } from "./icon";
+
+const collapsedCount = 5;
 
 export function TrafficTracker({ enabled }: { enabled: boolean }) {
   const pathname = usePathname();
@@ -21,6 +23,9 @@ export function TrafficTracker({ enabled }: { enabled: boolean }) {
 export function TrafficStats({ locale }: { locale: Locale }) {
   const t = getMessages(locale);
   const stats = useSyncExternalStore(subscribeTrafficStats, getTrafficStats, getServerTrafficStats);
+  const [expanded, setExpanded] = useState(false);
+  const countries = stats?.topCountries;
+  const toggleLabel = expanded ? t.collapseCountries : t.expandCountries;
   const formatter = new Intl.NumberFormat(languageTag(locale), { notation: "compact", maximumFractionDigits: 1 });
   const countryNames = typeof Intl.DisplayNames === "function"
     ? new Intl.DisplayNames(languageTag(locale), { type: "region" })
@@ -49,13 +54,13 @@ export function TrafficStats({ locale }: { locale: Locale }) {
             <h3 title={t.topCountriesDescription}>{t.topCountries}</h3>
             <span title={t.pageViewsDescription}>PV</span>
           </div>
-          {stats?.topCountries === undefined ? (
+          {countries === undefined ? (
             <p className="traffic-country-empty">—</p>
-          ) : stats.topCountries.length === 0 ? (
+          ) : countries.length === 0 ? (
             <p className="traffic-country-empty">{t.noCountryData}</p>
           ) : (
-            <ol className="traffic-country-list" role="list">
-              {stats.topCountries.map(({ countryCode, pageViews, topRegions }, index) => (
+            <ol id="traffic-country-list" className="traffic-country-list" role="list">
+              {countries.slice(0, expanded ? countries.length : collapsedCount).map(({ countryCode, pageViews, topRegions }, index) => (
                 <li key={countryCode}>
                   <details>
                     <summary>
@@ -92,6 +97,19 @@ export function TrafficStats({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
+          )}
+          {countries && countries.length > collapsedCount && (
+            <button
+              type="button"
+              className="traffic-country-toggle"
+              aria-controls="traffic-country-list"
+              aria-expanded={expanded}
+              aria-label={toggleLabel}
+              title={toggleLabel}
+              onClick={() => setExpanded(!expanded)}
+            >
+              <Icon name="chevron" width="18" height="18" />
+            </button>
           )}
         </div>
       </div>

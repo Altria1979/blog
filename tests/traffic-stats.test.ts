@@ -189,20 +189,24 @@ test("malformed, negative, fractional and unsafe counters are unavailable, never
   assert.deepEqual(traffic.getTrafficStats(), { pageViews: Number.MAX_SAFE_INTEGER, visitors: 0 });
 });
 
-test("one request accepts empty, legacy and nested top five rankings", async (t) => {
+test("one request accepts empty, legacy, five-country and ten-country rankings", async (t) => {
   const { traffic, requests, respond } = await browserFixture(t);
-  const rankings = [[], [{ countryCode: "CN", pageViews: 12 }], [
+  const topFive = [
     { countryCode: "CN", pageViews: 10, topRegions: ["GD", "JS", "SD", "SH", "ZJ"].map((regionCode) => ({ regionCode, pageViews: 2 })) },
     { countryCode: "JP", pageViews: 4, topRegions: [{ regionCode: "01", pageViews: 2 }] },
     { countryCode: "US", pageViews: 3, topRegions: [{ regionCode: "CA", pageViews: 1 }] },
     { countryCode: "FR", pageViews: 2, topRegions: [{ regionCode: "01", pageViews: 1 }] },
     { countryCode: "GB", pageViews: 1, topRegions: [] },
-  ]];
+  ];
+  const topTen = [...topFive, ...["IT", "KR", "MY", "NZ", "SG"].map((countryCode) => ({
+    countryCode, pageViews: 1, topRegions: [{ regionCode: "01", pageViews: 1 }],
+  }))];
+  const rankings = [[], [{ countryCode: "CN", pageViews: 12 }], topFive, topTen];
   for (const [index, topCountries] of rankings.entries()) {
     traffic.trackPageView(`/rankings-${index}`, true);
     await flush();
-    await respond(index, { pageViews: 20, visitors: 5, topCountries });
-    assert.deepEqual(traffic.getTrafficStats(), { pageViews: 20, visitors: 5, topCountries });
+    await respond(index, { pageViews: 25, visitors: 5, topCountries });
+    assert.deepEqual(traffic.getTrafficStats(), { pageViews: 25, visitors: 5, topCountries });
     assert.equal(requests.length, index + 1);
   }
 });
@@ -212,7 +216,7 @@ test("missing or malformed country rankings preserve valid totals and omit the r
   const valid = { countryCode: "CN", pageViews: 1 };
   const rankings = [undefined, null, {}, "bad", [null], [[]], [{}],
     [valid, valid],
-    ["CN", "JP", "US", "DE", "FR", "GB"].map((countryCode) => ({ countryCode, pageViews: 1 })),
+    ["CN", "JP", "US", "DE", "FR", "GB", "IT", "KR", "MY", "NZ", "SG"].map((countryCode) => ({ countryCode, pageViews: 1 })),
     ...["cn", "C", "CHN", "XX", "ZZ", " CN", 1, null].map((countryCode) => [{ countryCode, pageViews: 1 }]),
     ...[0, -1, 0.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, "42", null].map((pageViews) => [{ countryCode: "CN", pageViews }]),
   ];
