@@ -4,7 +4,7 @@ description: 工作三年后的复盘：项目迭代、技术成长、系统架�
 date: 2024-12-07
 category: 年终总结
 tags: 年终总结, 生活, 工作, 学习
-cover: /images/posts/2024-year-in-review/cover-mahjong-9437fcbf.jpg
+cover: /images/posts/2024-year-in-review/wallhaven-1ppmzv.jpg
 coverPosition: top
 type: tech
 featured: true

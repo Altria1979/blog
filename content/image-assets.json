@@ -272,6 +272,13 @@
     "sha256": "5efcb025a2cad5f9a8e35047f02f899adf1f496c9e896a70c316f2dfa1ff2597",
     "contentType": "image/webp"
   },
+  "/images/posts/2024-year-in-review/wallhaven-1ppmzv.jpg": {
+    "width": 3500,
+    "height": 1994,
+    "bytes": 1341227,
+    "sha256": "274995a487afbe0024099bc70a2bd2707013933c2231b70efec03bbd85aba93c",
+    "contentType": "image/jpeg"
+  },
   "/images/posts/2025-year-in-review/01.webp": {
     "width": 3096,
     "height": 1868,
