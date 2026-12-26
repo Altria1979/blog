@@ -1,0 +1,51 @@
+content/posts/en/codex-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/codex-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/en/pi-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/ja/deepseek-harness.md
+  s_e06cf93fab083c::t_15f8c69e300ab3 9
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/deepseek-harness.md
+  s_e06cf93fab083c::t_15f8c69e300ab3 9
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+app/_pages/home.tsx
+  s_e06cf93fab083c::t_88ccc0ab6250d0 22
+content/posts/en/alma-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+  s_e06cf93fab083c::t_15f8c69e300ab3 9
+content/posts/en/deepseek-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+  s_e06cf93fab083c::t_15f8c69e300ab3 9
+content/posts/ja/codex-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/pi-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/alma-harness.md
+  s_e06cf93fab083c::t_15f8c69e300ab3 9
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/posts/ja/alma-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+  s_e06cf93fab083c::t_15f8c69e300ab3 9
+content/posts/ja/pi-harness.md
+  s_e06cf93fab083c::t_38a4010323a1b9 8
+content/image-assets.json
+  s_e06cf93fab083c::t_d1376df95df42f 611-631,639-645
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4e2db8730e365c5ad9fdcf79c6fce7c59eaf3794",
+  "prompts": {},
+  "sessions": {
+    "s_e06cf93fab083c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b361-cc37-71d2-994c-0ba29233ee25",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
