@@ -6,7 +6,7 @@ const imageOrigin = imageBaseUrl();
 export const blogConfig = {
   title: "Altria",
   author: "Altria",
-  tagline: "总会有人去做的，不是吗？",
+  tagline: "总要有人去做的，不是吗？",
   description: "Altria 的个人博客，分享前端开发、技术探索和生活里的小事。",
   url: new URL(siteUrl).origin,
   established: "2026-09-30",
