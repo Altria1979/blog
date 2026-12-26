@@ -189,12 +189,14 @@ test("malformed, negative, fractional and unsafe counters are unavailable, never
   assert.deepEqual(traffic.getTrafficStats(), { pageViews: Number.MAX_SAFE_INTEGER, visitors: 0 });
 });
 
-test("country rankings accept no data, one country and the top three without another request", async (t) => {
+test("one request accepts empty, legacy and nested top five rankings", async (t) => {
   const { traffic, requests, respond } = await browserFixture(t);
   const rankings = [[], [{ countryCode: "CN", pageViews: 12 }], [
-    { countryCode: "CN", pageViews: 12 },
-    { countryCode: "JP", pageViews: 4 },
-    { countryCode: "US", pageViews: 4 },
+    { countryCode: "CN", pageViews: 10, topRegions: ["GD", "JS", "SD", "SH", "ZJ"].map((regionCode) => ({ regionCode, pageViews: 2 })) },
+    { countryCode: "JP", pageViews: 4, topRegions: [{ regionCode: "01", pageViews: 2 }] },
+    { countryCode: "US", pageViews: 3, topRegions: [{ regionCode: "CA", pageViews: 1 }] },
+    { countryCode: "FR", pageViews: 2, topRegions: [{ regionCode: "01", pageViews: 1 }] },
+    { countryCode: "GB", pageViews: 1, topRegions: [] },
   ]];
   for (const [index, topCountries] of rankings.entries()) {
     traffic.trackPageView(`/rankings-${index}`, true);
@@ -210,7 +212,7 @@ test("missing or malformed country rankings preserve valid totals and omit the r
   const valid = { countryCode: "CN", pageViews: 1 };
   const rankings = [undefined, null, {}, "bad", [null], [[]], [{}],
     [valid, valid],
-    ["CN", "JP", "US", "DE"].map((countryCode) => ({ countryCode, pageViews: 1 })),
+    ["CN", "JP", "US", "DE", "FR", "GB"].map((countryCode) => ({ countryCode, pageViews: 1 })),
     ...["cn", "C", "CHN", "XX", "ZZ", " CN", 1, null].map((countryCode) => [{ countryCode, pageViews: 1 }]),
     ...[0, -1, 0.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, "42", null].map((pageViews) => [{ countryCode: "CN", pageViews }]),
   ];
@@ -223,7 +225,7 @@ test("missing or malformed country rankings preserve valid totals and omit the r
   }
 });
 
-test("country rankings expose only aggregate country codes and page views", async (t) => {
+test("regional rankings are validated per country and only retain aggregate codes and page views", async (t) => {
   const { traffic, respond } = await browserFixture(t);
   traffic.trackPageView("/country-privacy", true);
   await flush();
@@ -232,12 +234,21 @@ test("country rankings expose only aggregate country codes and page views", asyn
     visitors: 5,
     ip: "203.0.113.1",
     visitorId: "private-visitor-id",
-    topCountries: [{ countryCode: "CN", pageViews: 12, ip: "203.0.113.1", visitorId: "private-visitor-id", visitors: 4 }],
+    topCountries: [
+      { countryCode: "CN", pageViews: 12, ip: "203.0.113.1", visitorId: "private-visitor-id", visitors: 4,
+        topRegions: [{ regionCode: "GD", pageViews: 6, ip: "203.0.113.1", visitorId: "private-visitor-id" }] },
+      { countryCode: "US", pageViews: 3, topRegions: [{ regionCode: "CA", pageViews: 2 }, { regionCode: "CA", pageViews: 1 }] },
+      { countryCode: "JP", pageViews: 1, topRegions: [{ regionCode: "JP-13", pageViews: 1 }] },
+    ],
   });
   assert.deepEqual(traffic.getTrafficStats(), {
     pageViews: 20,
     visitors: 5,
-    topCountries: [{ countryCode: "CN", pageViews: 12 }],
+    topCountries: [
+      { countryCode: "CN", pageViews: 12, topRegions: [{ regionCode: "GD", pageViews: 6 }] },
+      { countryCode: "US", pageViews: 3 },
+      { countryCode: "JP", pageViews: 1 },
+    ],
   });
 });
 

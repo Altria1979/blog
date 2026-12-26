@@ -4,7 +4,9 @@ import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { languageTag, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
+import { regionName } from "@/lib/traffic-regions";
 import { getServerTrafficStats, getTrafficStats, subscribeTrafficStats, trackPageView } from "@/lib/traffic-stats";
+import { Icon } from "./icon";
 
 export function TrafficTracker({ enabled }: { enabled: boolean }) {
   const pathname = usePathname();
@@ -53,13 +55,40 @@ export function TrafficStats({ locale }: { locale: Locale }) {
             <p className="traffic-country-empty">{t.noCountryData}</p>
           ) : (
             <ol className="traffic-country-list" role="list">
-              {stats.topCountries.map(({ countryCode, pageViews }, index) => (
+              {stats.topCountries.map(({ countryCode, pageViews, topRegions }, index) => (
                 <li key={countryCode}>
-                  <span className="traffic-country-rank" aria-hidden="true">{index + 1}</span>
-                  <span className="traffic-country-name">{countryNames?.of(countryCode) ?? countryCode}</span>
-                  <span className="traffic-country-views" title={pageViews.toLocaleString(languageTag(locale))}>
-                    {formatter.format(pageViews)}
-                  </span>
+                  <details>
+                    <summary>
+                      <span className="traffic-country-rank" aria-hidden="true">{index + 1}</span>
+                      <span className="traffic-country-name">
+                        {countryNames?.of(countryCode) ?? countryCode}
+                        <Icon name="chevron" width="1em" height="1em" />
+                      </span>
+                      <span className="traffic-country-views" title={pageViews.toLocaleString(languageTag(locale))}>
+                        {formatter.format(pageViews)}
+                      </span>
+                    </summary>
+                    <div className="traffic-regions">
+                      {topRegions?.length ? (
+                        <>
+                          <h4>{t.topRegions}</h4>
+                          <ol role="list">
+                            {topRegions.map(({ regionCode, pageViews: views }) => (
+                              <li key={regionCode}>
+                                <span>{regionName(countryCode, regionCode, locale)}</span>
+                                <span className="traffic-country-views" title={views.toLocaleString(languageTag(locale))}>
+                                  {formatter.format(views)}
+                                </span>
+                              </li>
+                            ))}
+                          </ol>
+                          <small className="traffic-region-credit">
+                            {t.regionCredit} · <a href="https://db-ip.com/" referrerPolicy="no-referrer">DB-IP</a>
+                          </small>
+                        </>
+                      ) : <p>{t.noRegionData}</p>}
+                    </div>
+                  </details>
                 </li>
               ))}
             </ol>

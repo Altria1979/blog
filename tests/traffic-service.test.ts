@@ -50,9 +50,10 @@ test("one authorized visit sends one uncached RPC using only server-owned header
       accept: "application/json", apikey: configuration.secretKey, "content-type": "application/json",
     });
     const payload = JSON.parse(String(init?.body));
-    assert.deepEqual(Object.keys(payload), ["p_visitor_id", "p_ip_address", "p_country_code"]);
+    assert.deepEqual(Object.keys(payload), ["p_visitor_id", "p_ip_address", "p_country_code", "p_region_code"]);
     assert.equal(payload.p_ip_address, null);
     assert.equal(payload.p_country_code, null);
+    assert.equal(payload.p_region_code, null);
     assert.match(payload.p_visitor_id, uuidPattern);
     recordedId = payload.p_visitor_id;
     const upstream = counterResponse({ pageViews: 123, visitors: 45, privateValue: "ignored" });
@@ -69,7 +70,7 @@ test("one authorized visit sends one uncached RPC using only server-owned header
 
 test("a valid existing UUID is reused and renewed without exposing it in response JSON", async () => {
   const response = await handle(visit("/", { Cookie: `secret=private; altria_visitor_id=${existingId.toUpperCase()}; another=hidden` }), async (_input, init) => {
-    assert.deepEqual(JSON.parse(String(init?.body)), { p_visitor_id: existingId, p_ip_address: null, p_country_code: null });
+    assert.deepEqual(JSON.parse(String(init?.body)), { p_visitor_id: existingId, p_ip_address: null, p_country_code: null, p_region_code: null });
     assert.equal(new Headers(init?.headers).get("cookie"), null);
     return counterResponse();
   });
@@ -77,24 +78,28 @@ test("a valid existing UUID is reused and renewed without exposing it in respons
   assert.deepEqual(await response.json(), { pageViews: 123, visitors: 45 });
 });
 
-test("Vercel IPv4 and IPv6 addresses and normalized country codes reach only the server RPC", async () => {
-  for (const [ip, country, expectedCountry] of [
-    ["192.0.2.1", "US", "US"],
-    ["2001:db8::1234", " jp ", "JP"],
-    ["::ffff:192.0.2.1", "cn", "CN"],
+test("Vercel IPs and normalized country and region codes reach only the server RPC", async () => {
+  for (const [ip, country, expectedCountry, region, expectedRegion] of [
+    ["192.0.2.1", "US", "US", " ca ", "CA"],
+    ["2001:db8::1234", " jp ", "JP", "01", "01"],
+    ["::ffff:192.0.2.1", "cn", "CN", "GD", "GD"],
+    ["192.0.2.2", "GB", "GB", "eng", "ENG"],
+    ["192.0.2.3", "ES", "ES", "M", "M"],
   ]) {
     const response = await handle(visit("/", {
       Cookie: `altria_visitor_id=${existingId}`,
       "X-Vercel-Forwarded-For": ip,
       "X-Vercel-IP-Country": country,
+      "X-Vercel-IP-Country-Region": region,
     }), async (_input, init) => {
       assert.deepEqual(JSON.parse(String(init?.body)), {
-        p_visitor_id: existingId, p_ip_address: ip, p_country_code: expectedCountry,
+        p_visitor_id: existingId, p_ip_address: ip, p_country_code: expectedCountry, p_region_code: expectedRegion,
       });
       const headers = new Headers(init?.headers);
       assert.equal(headers.get("x-vercel-forwarded-for"), null);
       assert.equal(headers.get("x-vercel-ip-country"), null);
-      return counterResponse({ pageViews: 123, visitors: 45, ip, country, visitorId: existingId });
+      assert.equal(headers.get("x-vercel-ip-country-region"), null);
+      return counterResponse({ pageViews: 123, visitors: 45, ip, country, region, visitorId: existingId });
     });
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { pageViews: 123, visitors: 45 });
@@ -109,7 +114,7 @@ test("visitor identity remains cookie-based when the same browser changes IP and
       "X-Vercel-IP-Country": country,
     }), async (_input, init) => {
       assert.deepEqual(JSON.parse(String(init?.body)), {
-        p_visitor_id: existingId, p_ip_address: ip, p_country_code: country,
+        p_visitor_id: existingId, p_ip_address: ip, p_country_code: country, p_region_code: null,
       });
       return counterResponse();
     });
@@ -123,19 +128,20 @@ test("client body location fields and generic proxy headers cannot replace Verce
       Origin: "https://altria.ink", "Content-Type": "application/json",
       Cookie: `altria_visitor_id=${existingId}`,
       "X-Forwarded-For": "203.0.113.99", "X-Real-IP": "203.0.113.99",
-      "CF-Connecting-IP": "203.0.113.99", "CF-IPCountry": "RU",
+      "CF-Connecting-IP": "203.0.113.99", "CF-IPCountry": "RU", "X-Region-Code": "MOW",
       Forwarded: "for=203.0.113.99",
     });
     if (trusted) {
       headers.set("X-Vercel-Forwarded-For", "192.0.2.1");
       headers.set("X-Vercel-IP-Country", "JP");
+      headers.set("X-Vercel-IP-Country-Region", "13");
     }
     const request = new Request("https://altria.ink/api/traffic", {
       method: "POST", headers,
       body: JSON.stringify({
         pathname: "/", ip: "203.0.113.99", country: "RU",
-        ip_address: "203.0.113.99", country_code: "RU",
-        p_ip_address: "203.0.113.99", p_country_code: "RU",
+        ip_address: "203.0.113.99", country_code: "RU", region_code: "MOW",
+        p_ip_address: "203.0.113.99", p_country_code: "RU", p_region_code: "MOW",
       }),
     });
     const response = await handle(request, async (_input, init) => {
@@ -143,6 +149,7 @@ test("client body location fields and generic proxy headers cannot replace Verce
         p_visitor_id: existingId,
         p_ip_address: trusted ? "192.0.2.1" : null,
         p_country_code: trusted ? "JP" : null,
+        p_region_code: trusted ? "13" : null,
       });
       return counterResponse();
     });
@@ -153,19 +160,35 @@ test("client body location fields and generic proxy headers cannot replace Verce
 test("missing or invalid location metadata is null without preventing a page view", async () => {
   const invalidIps = ["", "unknown", "192.0.2.999", "192.168.001.1", "192.0.2.1, 198.51.100.1", "192.0.2.1:443", "192.0.2.1/24", "[2001:db8::1]", "[2001:db8::1]:443", "2001:db8::1/64", "fe80::1%eth0", "fe80::1%25eth0"];
   const invalidCountries = ["", "US,JP", "USA", "U1", "1", "XX", "xx", "ZZ", "zz", "T1", "US-CA"];
-  for (const headers of [
+  const invalidLocations: Record<string, string>[] = [
     {},
     ...invalidIps.map((ip) => ({ "X-Vercel-Forwarded-For": ip })),
-    ...invalidCountries.map((country) => ({ "X-Vercel-IP-Country": country })),
-  ]) {
+    { "X-Vercel-IP-Country-Region": "CA" },
+    ...invalidCountries.map((country) => ({ "X-Vercel-IP-Country": country, "X-Vercel-IP-Country-Region": "CA" })),
+  ];
+  for (const headers of invalidLocations) {
     const response = await handle(visit("/", { ...headers, Cookie: `altria_visitor_id=${existingId}` }), async (_input, init) => {
       assert.deepEqual(JSON.parse(String(init?.body)), {
-        p_visitor_id: existingId, p_ip_address: null, p_country_code: null,
+        p_visitor_id: existingId, p_ip_address: null, p_country_code: null, p_region_code: null,
       });
       return counterResponse();
     });
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { pageViews: 123, visitors: 45 });
+  }
+});
+
+test("malformed region metadata does not remove a known country or prevent counting", async () => {
+  for (const region of ["", "US-CA", "CA,TX", "N Y", "ABCD", "1!", "CA/"]) {
+    const response = await handle(visit("/", {
+      "X-Vercel-IP-Country": "US", "X-Vercel-IP-Country-Region": region,
+    }), async (_input, init) => {
+      const body = JSON.parse(String(init?.body));
+      assert.equal(body.p_country_code, "US");
+      assert.equal(body.p_region_code, null);
+      return counterResponse();
+    });
+    assert.equal(response.status, 200);
   }
 });
 
@@ -413,15 +436,22 @@ test("diagnostics reject arbitrary error names and stay silent for successful or
   assert.ok(!JSON.stringify(warn.mock.calls.map((call) => call.arguments)).includes("PRIVATE"));
 });
 
-test("the same counting response exposes only the top country aggregates", async () => {
+test("the same counting response exposes only the top five country and region aggregates", async () => {
   for (const topCountries of [[], [{ countryCode: "US", pageViews: 20 }], [
-    { countryCode: "CN", pageViews: 30 }, { countryCode: "JP", pageViews: 20 }, { countryCode: "US", pageViews: 10 },
+    { countryCode: "CN", pageViews: 30, topRegions: ["GD", "ZJ", "BJ", "SH", "JS"].map((regionCode) => ({ regionCode, pageViews: 6 })) },
+    { countryCode: "JP", pageViews: 20, topRegions: [{ regionCode: "01", pageViews: 15 }] },
+    { countryCode: "US", pageViews: 10, topRegions: [] },
+    { countryCode: "DE", pageViews: 5 }, { countryCode: "GB", pageViews: 1 },
   ]]) {
     let calls = 0;
+    const privateData = { ip_address: "192.0.2.1", visitor_id: existingId };
     const response = await handle(visit(), async () => {
       calls++;
       return counterResponse({ pageViews: 123, visitors: 45,
-        topCountries: topCountries.map((country) => ({ ...country, ip_address: "192.0.2.1", visitor_id: existingId })),
+        topCountries: topCountries.map((country) => ({
+          ...country, ...privateData,
+          topRegions: country.topRegions?.map((region) => ({ ...region, ...privateData })),
+        })),
       });
     });
     assert.equal(calls, 1);
@@ -432,12 +462,28 @@ test("the same counting response exposes only the top country aggregates", async
 test("unavailable or invalid country rankings cannot hide valid site totals", async () => {
   const country = { countryCode: "US", pageViews: 10 };
   for (const topCountries of [undefined, null, {}, "bad", [null], [country, country],
-    [country, { countryCode: "CN", pageViews: 9 }, { countryCode: "JP", pageViews: 8 }, { countryCode: "GB", pageViews: 7 }],
+    ["US", "CN", "JP", "GB", "FR", "DE"].map((countryCode) => ({ countryCode, pageViews: 1 })),
     ...["", "us", "USA", "XX", "ZZ", "<script>"].map((countryCode) => [{ ...country, countryCode }]),
     ...[0, -1, 1.5, "10", null, Number.MAX_SAFE_INTEGER + 1].map((pageViews) => [{ ...country, pageViews }]),
   ]) {
     const response = await handle(visit(), async () => counterResponse({ pageViews: 123, visitors: 45, topCountries }));
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { pageViews: 123, visitors: 45 });
+  }
+});
+
+test("malformed regional rankings only drop that country's breakdown", async () => {
+  const country = { countryCode: "US", pageViews: 10 };
+  const region = { regionCode: "CA", pageViews: 4 };
+  const other = { countryCode: "JP", pageViews: 8, topRegions: [{ regionCode: "13", pageViews: 2 }] };
+  for (const topRegions of [null, {}, "bad", [null], [region, region],
+    ["CA", "NY", "TX", "VA", "AZ", "IL"].map((regionCode) => ({ regionCode, pageViews: 1 })),
+    ...["", "ca", "ABCD", "US-CA", "<x>", " CA", "1!", 1, null].map((regionCode) => [{ ...region, regionCode }]),
+    ...[0, -1, 1.5, "4", null, Number.MAX_SAFE_INTEGER + 1].map((pageViews) => [{ ...region, pageViews }]),
+  ]) {
+    const response = await handle(visit(), async () => counterResponse({
+      pageViews: 123, visitors: 45, topCountries: [{ ...country, topRegions }, other],
+    }));
+    assert.deepEqual(await response.json(), { pageViews: 123, visitors: 45, topCountries: [country, other] });
   }
 });

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { isIP } from "node:net";
+import { isCountryCode, isRegionCode, parseTrafficStats } from "./traffic-ranking";
 
 const siteOrigin = "https://altria.ink";
 const visitorCookie = "altria_visitor_id";
@@ -45,10 +46,13 @@ function readCookie(header: string, name: string): string | undefined {
 function visitorLocation(headers: Headers) {
   // Vercel overwrites these headers. Never trust client body values or generic proxy headers.
   const ip = headers.get("x-vercel-forwarded-for")?.trim() ?? "";
-  const country = headers.get("x-vercel-ip-country")?.trim().toUpperCase() ?? "";
+  const country = headers.get("x-vercel-ip-country")?.trim().toUpperCase();
+  const region = headers.get("x-vercel-ip-country-region")?.trim().toUpperCase();
+  const countryCode = isCountryCode(country) ? country : null;
   return {
     p_ip_address: !ip.includes("%") && isIP(ip) ? ip : null,
-    p_country_code: /^[A-Z]{2}$/.test(country) && country !== "XX" && country !== "ZZ" ? country : null,
+    p_country_code: countryCode,
+    p_region_code: countryCode && isRegionCode(region) ? region : null,
   };
 }
 
@@ -61,37 +65,6 @@ function validPathname(value: unknown): value is string {
       && !Array.from(decoded).some((character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127);
   } catch {
     return false;
-  }
-}
-
-function parseTopCountries(value: unknown) {
-  if (!Array.isArray(value) || value.length > 3) return undefined;
-  const countries = new Set<string>();
-  const result: { countryCode: string; pageViews: number }[] = [];
-  for (const entry of value) {
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return undefined;
-    const { countryCode, pageViews } = entry as Record<string, unknown>;
-    if (typeof countryCode !== "string" || !/^[A-Z]{2}$/.test(countryCode)
-      || countryCode === "XX" || countryCode === "ZZ" || countries.has(countryCode)
-      || typeof pageViews !== "number" || !Number.isSafeInteger(pageViews) || pageViews <= 0) return undefined;
-    countries.add(countryCode);
-    result.push({ countryCode, pageViews });
-  }
-  return result;
-}
-
-function parseCounter(text: string) {
-  try {
-    const value: unknown = JSON.parse(text);
-    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-    const { pageViews, visitors } = value as Record<string, unknown>;
-    if (typeof pageViews !== "number" || typeof visitors !== "number") return null;
-    if (!Number.isSafeInteger(pageViews) || pageViews < 0
-      || !Number.isSafeInteger(visitors) || visitors < 0) return null;
-    const topCountries = parseTopCountries((value as Record<string, unknown>).topCountries);
-    return { pageViews, visitors, ...(topCountries === undefined ? {} : { topCountries }) };
-  } catch {
-    return null;
   }
 }
 
@@ -161,7 +134,7 @@ export async function handleTrafficRequest(
     stage = "body";
     const text = await upstream.text();
     stage = "parse";
-    const stats = parseCounter(text);
+    const stats = parseTrafficStats(JSON.parse(text));
     return stats ? Response.json(stats, { headers: responseHeaders }) : upstreamFailure(502);
   } catch (error) {
     return upstreamFailure(controller.signal.aborted ? 504 : 502, error);

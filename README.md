@@ -14,7 +14,7 @@ Altria 的个人博客，用来记录前端开发、技术实践、年度总结�
 - Markdown 富内容文章，支持代码高亮、公式、图表、乐谱和图片灯箱。
 - 中文、英文、日文界面与独立文章译文，浅色、深色和跟随系统主题。
 - 分语言 RSS、站点地图及文章 SEO。
-- 全站累计浏览量（PV）、访客数（UV）和国家访问排行，由 Supabase 存储与统计。
+- 全站累计浏览量（PV）、访客数（UV）、国家和省州访问排行，由 Supabase 存储与统计。
 
 ## 技术栈
 
@@ -93,11 +93,13 @@ npm start
 
 访客使用服务器生成的随机 UUID，以 `altria_visitor_id` Cookie 保存一年并随访问续期，设置 `Secure`、`HttpOnly`、`SameSite=Lax`。页面跳转按顺序上报，保证首次身份设置后再处理下一次访问；失败响应也保留身份，以覆盖数据库已提交、响应却丢失的情况。清除 Cookie、换浏览器、Cookie 过期或首次多标签并发可能计为新访客，UV 不等于精确自然人数。
 
-首次接入时，在目标 Supabase 项目按顺序执行 [`blog_traffic` 迁移](supabase/migrations/20261002063828_blog_traffic.sql)、[`blog_traffic_geography` 迁移](supabase/migrations/20261002065835_blog_traffic_geography.sql)及 [`blog_traffic_country_top3` 迁移](supabase/migrations/20261002071102_blog_traffic_country_top3.sql)，将服务端环境变量加入 Vercel Production，再部署代码。已有项目先应用新增迁移，再发布代码；新增 RPC 参数带默认值，兼容升级过程中的旧部署。可在隔离数据库执行 [累计值检查](supabase/tests/traffic.sql)、[国家统计检查](supabase/tests/traffic-geography.sql)及 [Top 3 检查](supabase/tests/traffic-country-top3.sql)验证事务、去重及权限；检查会回滚全部测试访问，不应在有并发真实访问的生产库运行。不要把密钥放进浏览器代码或公开表策略。
+首次接入时，按文件名顺序执行 [Supabase 迁移](supabase/migrations)，将服务端环境变量加入 Vercel Production，再部署代码。已有 Top 3 的项目先应用 [省州 Top 5 迁移](supabase/migrations/20261226084702_blog_traffic_region_top5.sql)。旧部署继续调用三参数函数。新部署显式传入四个参数，即使省州未知也要传 `p_region_code: null`。在隔离数据库运行 [SQL 检查](supabase/tests) 验证计数、排名与权限，部分用例会在事务中清空测试数据。不要在生产库运行这些测试。
 
-`public.blog_traffic_page_views` 从国家统计接入后开始逐次记录 `visitor_id`、`ip_address`（IPv4/IPv6）、`country_code`、`visited_at`。IP 和国家仅从 [Vercel 平台请求头](https://vercel.com/docs/headers/request-headers) `x-vercel-forwarded-for`、`x-vercel-ip-country` 获取，校验失败或缺失存 NULL，不使用浏览器正文或其他代理头补值。当前 Cloudflare 必须保持 DNS-only；增加反向代理后要重新检查来源。VPN/代理可能使国家成为出口所在地，国家不代表国籍或真实居住地。IP 不参与 UV 去重，也不会出现在网页响应或应用诊断日志中。明细目前持续保留、未设置自动清理；数据量增长后需要评估存储和保留期限。
+`public.blog_traffic_page_views` 从国家统计接入后开始记录每次浏览的访客 ID、IP、国家和时间。新版从 [Vercel 请求头](https://vercel.com/docs/headers/request-headers#x-vercel-ip-country-region) 读取 `x-vercel-forwarded-for`、`x-vercel-ip-country` 和 `x-vercel-ip-country-region`。省州存为国家内的一级行政区代码 `region_code`，保留前导零，例如日本北海道的 `01`。缺失、无效或缺少国家时不填省州，不从请求正文或其他代理头补值。Cloudflare 当前仅托管 DNS。VPN 或代理可能改变出口所在地。明细未设置自动清理，IP 不参与 UV 去重，也不会出现在网页响应或应用诊断日志中。
 
-「访问统计」卡片在累计 PV/UV 下方显示国家访问 Top 3，按各国 PV 降序、同分按国家代码升序排列；未知国家不参与排行，不足三国只显示已有记录。国家名称随中、英、日语言切换。国家数据来自同一次计数 RPC，不增加额外请求或 PV；只返回 `countryCode` 和 `pageViews`，没有 IP 或访客 ID。排行缺失或格式异常时显示 `—`，总计仍可正常显示；空排行显示「暂无国家数据」。
+「访问统计」默认显示国家 Top 5，点击国家或用键盘展开其省州 Top 5。两级都按累计 PV 降序，同分按代码升序，不足五项时只显示已有记录。未识别国家的浏览仍计入总数，未识别省州的浏览仍计入该国。地区名随站点语言切换，[名称表](lib/traffic-regions.ts) 未收录的地区显示完整代码。两级数据随同一次计数 RPC 返回，展开和收起不发请求。仅返回总数、地区代码和 PV。单个国家的省州数据异常不影响其他排名。
+
+历史省州采用 [DB-IP City Lite](https://db-ip.com/db/download/ip-to-city-lite) 离线估算。仅对已有 IP、国家一致、地区名能唯一匹配的历史明细补写 `region_code` 和 `region_inferred = true`。来源不一致或缺少明细的访问保持未知。历史估算可以按该标记筛选，与新请求的 Vercel 定位分开核对。回填直接更新原记录，不能重放计数 RPC。数据库迁移不包含访客数据。
 
 在 Supabase 的 SQL Editor 可查询完整国家排行及各国 UV：
 
@@ -107,7 +109,7 @@ from public.blog_traffic_country_rankings
 order by page_views desc, visitors desc, country_code;
 ```
 
-`page_views` 为各国 PV，`visitors` 为各国内按匿名访客 ID 去重的 UV；同一浏览器从不同国家访问会分别计入各国 UV，所以各国 UV 之和可能超过全站 UV。`ZZ` 表示未知，排行只使用新增明细，不补猜接入前的国家。排行视图使用 `security_invoker` 且不含 IP 或访客 ID，匿名及普通登录角色没有读取权限；完整视图仅在 Supabase 后台或受信任服务端查看，网页通过本站接口获得精简后的 Top 3 聚合数据。可对明细的 `visited_at` 加时间范围筛选，再按 `country_code` 分组生成日榜或月榜。新建的访客外键索引在尚无查询命中时可能出现 [unused_index INFO](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index)，保留它用于按访客查询及外键检查。
+`page_views` 为各国 PV，`visitors` 为各国内按匿名访客 ID 去重的 UV；同一浏览器从不同国家访问会分别计入各国 UV，所以各国 UV 之和可能超过全站 UV。`ZZ` 表示未知，排行只使用新增明细，不补猜接入前的国家。排行视图使用 `security_invoker` 且不含 IP 或访客 ID，匿名及普通登录角色没有读取权限；完整视图仅在 Supabase 后台或受信任服务端查看，网页通过本站接口获得两级 Top 5 聚合数据。可对明细的 `visited_at` 加时间范围筛选，再按 `country_code` 分组生成日榜或月榜。新建的访客外键索引在尚无查询命中时可能出现 [unused_index INFO](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index)，保留它用于按访客查询及外键检查。
 
 计数持久保存在数据库，网站重启或重新部署不会重置；更换数据库或删除统计表会影响历史数据。不蒜子的历史数字和未采集访问不会补入新表。加载或存储不可用时显示 `—`，实际零值显示为 `0`。当前每次访问会聚合访客表，适合个人博客；访客量显著增长时可单独评估汇总表。更换正式域名时需同步修改采集器与接口的域名限制。
 

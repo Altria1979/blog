@@ -1,8 +1,6 @@
-export type TrafficStats = {
-  pageViews: number;
-  visitors: number;
-  topCountries?: Array<{ countryCode: string; pageViews: number }>;
-};
+import { parseTrafficStats, type TrafficStats } from "./traffic-ranking";
+
+export type { TrafficStats };
 
 let stats: TrafficStats | null = null;
 let lastPathname: string | undefined;
@@ -29,31 +27,6 @@ function publish(value: TrafficStats | null) {
   listeners.forEach((listener) => listener());
 }
 
-function parseStats(payload: unknown): TrafficStats | null {
-  if (!payload || typeof payload !== "object") return null;
-  const { pageViews, visitors, topCountries } = payload as Record<string, unknown>;
-  if (typeof pageViews !== "number" || !Number.isSafeInteger(pageViews) || pageViews < 0
-    || typeof visitors !== "number" || !Number.isSafeInteger(visitors) || visitors < 0) return null;
-  const countries = parseTopCountries(topCountries);
-  return countries ? { pageViews, visitors, topCountries: countries } : { pageViews, visitors };
-}
-
-function parseTopCountries(payload: unknown): TrafficStats["topCountries"] {
-  if (!Array.isArray(payload) || payload.length > 3) return undefined;
-  const countries: NonNullable<TrafficStats["topCountries"]> = [];
-  const seen = new Set<string>();
-  for (const entry of payload) {
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return undefined;
-    const { countryCode, pageViews } = entry as Record<string, unknown>;
-    if (typeof countryCode !== "string" || !/^[A-Z]{2}$/.test(countryCode)
-      || countryCode === "XX" || countryCode === "ZZ" || seen.has(countryCode)
-      || typeof pageViews !== "number" || !Number.isSafeInteger(pageViews) || pageViews <= 0) return undefined;
-    seen.add(countryCode);
-    countries.push({ countryCode, pageViews });
-  }
-  return countries;
-}
-
 async function sendPageView(pathname: string, request: number): Promise<void> {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 15_000);
@@ -66,7 +39,7 @@ async function sendPageView(pathname: string, request: number): Promise<void> {
       credentials: "same-origin",
       signal: controller.signal,
     });
-    if (response.ok) value = parseStats(await response.json());
+    if (response.ok) value = parseTrafficStats(await response.json());
   } catch {
     // Analytics failures must not interrupt reading or block later page views.
   } finally {
