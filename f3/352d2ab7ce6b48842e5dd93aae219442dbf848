@@ -1,0 +1,50 @@
+lib/messages.ts
+  s_22c4bafc673513::t_981a0c3f3b45fa 18,49,78
+  s_22c4bafc673513::t_e34a2647de6054 19,50,79
+lib/traffic-ranking.ts
+  s_22c4bafc673513::t_63f8054c035e4e 1-60
+lib/traffic-regions.ts
+  s_22c4bafc673513::t_e34a2647de6054 6-11,14-17,48,55,60,62-64,67,102,131,169,173,175,182,212
+  s_22c4bafc673513::t_d8b196cc069336 1-5,12-13,18-47,49-54,56-59,61,65-66,68-101,103-130,132-168,170-172,174,176-181,183-211,213-219
+THIRD_PARTY_NOTICES.md
+  s_22c4bafc673513::t_e34a2647de6054 355-404
+tests/traffic-regions.test.ts
+  s_22c4bafc673513::t_e34a2647de6054 1-15
+lib/traffic-service.ts
+  s_22c4bafc673513::t_243a6a89ea83e3 3,49-51,54-55,137
+tests/traffic-stats.test.ts
+  s_22c4bafc673513::t_bdf3338652328c 192,195-199,215,228,237-242,247-251
+lib/traffic-stats.ts
+  s_22c4bafc673513::t_243a6a89ea83e3 1-3,42
+README.md
+  s_22c4bafc673513::t_95b8f38cba9024 17,96,98,100-102,112
+tests/traffic-service.test.ts
+  s_22c4bafc673513::t_e788ceb45aec46 163,168-169
+  s_22c4bafc673513::t_011d1d54c375e1 53,56,73,81-87,93,96,101-102,117,131,137,143-144,152,166-167,172,181-194,439,441-444,447,451-454,465,474-489
+supabase/tests/traffic-region-top5.sql
+  s_22c4bafc673513::t_ac2091642df19d 1-73
+components/traffic-stats.tsx
+  s_22c4bafc673513::t_61af652df7dab2 85-87
+  s_22c4bafc673513::t_981a0c3f3b45fa 7,9,58,60-84,88-91
+app/globals.css
+  s_22c4bafc673513::t_981a0c3f3b45fa 474-475,481-483,485-488,490-491,493-508
+  s_22c4bafc673513::t_61af652df7dab2 509-510
+supabase/migrations/20261226084702_blog_traffic_region_top5.sql
+  s_22c4bafc673513::t_fafb0440917b05 1-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f3352d2ab7ce6b48842e5dd93aae219442dbf848",
+  "prompts": {},
+  "sessions": {
+    "s_22c4bafc673513": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b17b-f61d-7c21-993a-d82312cbd089",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
