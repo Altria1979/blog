@@ -1,0 +1,122 @@
+lib/i18n.ts
+  s_52b64b458d7f5c::t_1e3267b42ad3f9 66-68
+content/posts/ja/voice-agent.md
+  s_52b64b458d7f5c::t_9bcc414b5a2008 29,88,110
+  s_52b64b458d7f5c::t_3e0577c1716635 155-329,331-357,397-398,406-407
+  s_52b64b458d7f5c::t_e5855460942a00 1-28,30-57,59-87,89-109,111-154
+  s_3a7d56c31d1c37::t_122fd1e6c0cbc8 560-601,603-613,615-616,618-626,628-630,632-726
+  s_52b64b458d7f5c::t_1f69041f679915 371,543,727-749,751-789,791,793,795,797-845
+  s_52b64b458d7f5c::t_e79760869e00a5 58,330,429-536,750,790,792,794,796
+  s_52b64b458d7f5c::t_d8e3b58afe310e 358-370,372-396,399-405,408-428,537-542,544-559,602,614,617,627,631
+content/posts/ja/sglang-voice-agent.md
+  s_52b64b458d7f5c::t_388b820c1d4042 48,102,148
+  s_52b64b458d7f5c::t_8eff3fdb43a8db 104
+  s_52b64b458d7f5c::t_68806af7084ad3 1-47,49-101,103,105-147,149-212
+content/posts/en/sglang-voice-agent.md
+  s_52b64b458d7f5c::t_388b820c1d4042 3,88
+  s_52b64b458d7f5c::t_35d0e19612f512 1,5-87,89-103,105-147,149-173,175-212
+  s_52b64b458d7f5c::t_83fa4f5de744ff 2,4,104,148,174
+content/posts/en/voice-agent.md
+  s_52b64b458d7f5c::t_c4bda246182e04 1-28,30-87,89-95,97-109,111-160,162-218
+  s_52b64b458d7f5c::t_1cc1c3416f0470 219-458
+  s_52b64b458d7f5c::t_528470f2868f0c 459-605,607-619,622-630,632-642,644-647,649-650,652-682
+  s_52b64b458d7f5c::t_95a1f1d3f71657 606,620-621,631,643,648,651
+  s_52b64b458d7f5c::t_b74820b7601fcd 683-692,694-820,822-849
+  s_52b64b458d7f5c::t_148f7b77ac2cd5 29,88,96,110,161,693,821
+public/figures/sglang-voice-agent/en/architecture.svg
+  s_52b64b458d7f5c::t_ab572b0c420857 1-63
+public/figures/sglang-voice-agent/en/prefill.svg
+  s_52b64b458d7f5c::t_6bd552839ff15e 1-35
+public/figures/sglang-voice-agent/en/requests.svg
+  s_52b64b458d7f5c::t_6f6b75b4240536 1-77
+public/figures/sglang-voice-agent/ja/architecture.svg
+  s_52b64b458d7f5c::t_3218a22986698b 1-63
+public/figures/sglang-voice-agent/ja/prefill.svg
+  s_52b64b458d7f5c::t_fddd3b08fda7db 1-35
+public/figures/sglang-voice-agent/ja/requests.svg
+  s_52b64b458d7f5c::t_15d0c6246175d6 1-77
+public/figures/voice-agent/en/aggregation.svg
+  s_52b64b458d7f5c::t_279be29401f733 1-86
+public/figures/voice-agent/en/architecture.svg
+  s_52b64b458d7f5c::t_36539625301c30 1-98
+public/figures/voice-agent/en/audio.svg
+  s_52b64b458d7f5c::t_fb1586c74f6c24 1-48
+public/figures/voice-agent/en/call.svg
+  s_52b64b458d7f5c::t_3e37c15e13a396 1-68
+public/figures/voice-agent/en/canvas.svg
+  s_52b64b458d7f5c::t_5e4258d8ef02d0 1-59
+public/figures/voice-agent/en/context.svg
+  s_52b64b458d7f5c::t_30a3978ca83827 1-41
+public/figures/voice-agent/en/delegation.svg
+  s_52b64b458d7f5c::t_6a93d3b10afbb1 1-67
+public/figures/voice-agent/en/interrupt.svg
+  s_52b64b458d7f5c::t_63716be3f49078 1-58
+public/figures/voice-agent/en/merged-history.svg
+  s_52b64b458d7f5c::t_5fa4f296760a7e 1-62
+public/figures/voice-agent/en/preemptive-architecture.svg
+  s_52b64b458d7f5c::t_49db059b4d6025 1-76
+public/figures/voice-agent/en/preemptive.svg
+  s_52b64b458d7f5c::t_06bc6a4486979d 1-74
+public/figures/voice-agent/en/repair.svg
+  s_52b64b458d7f5c::t_2315eab22eadad 1-61
+public/figures/voice-agent/en/stream.svg
+  s_52b64b458d7f5c::t_f1830880937391 1-58
+public/figures/voice-agent/en/timeout.svg
+  s_52b64b458d7f5c::t_9ca06aa4fa1456 1-38
+public/figures/voice-agent/en/tools.svg
+  s_52b64b458d7f5c::t_9226a73c4e6972 1-71
+public/figures/voice-agent/ja/aggregation.svg
+  s_52b64b458d7f5c::t_72fed9f1f8cf40 1-86
+public/figures/voice-agent/ja/architecture.svg
+  s_52b64b458d7f5c::t_949b4ce088e005 1-98
+public/figures/voice-agent/ja/audio.svg
+  s_52b64b458d7f5c::t_78a179304c9c03 1-48
+public/figures/voice-agent/ja/call.svg
+  s_52b64b458d7f5c::t_56996e3764a9a4 1-68
+public/figures/voice-agent/ja/canvas.svg
+  s_52b64b458d7f5c::t_3eaaf6a2862fc3 1-59
+public/figures/voice-agent/ja/context.svg
+  s_52b64b458d7f5c::t_1d2f9f3ceb8403 1-41
+public/figures/voice-agent/ja/delegation.svg
+  s_52b64b458d7f5c::t_cd72eae83cea75 1-67
+public/figures/voice-agent/ja/interrupt.svg
+  s_52b64b458d7f5c::t_b50b2715635cd1 1-58
+public/figures/voice-agent/ja/merged-history.svg
+  s_52b64b458d7f5c::t_9bf9a4243246d6 1-62
+public/figures/voice-agent/ja/preemptive-architecture.svg
+  s_52b64b458d7f5c::t_2a391334b0dd27 1-76
+public/figures/voice-agent/ja/preemptive.svg
+  s_52b64b458d7f5c::t_35f5834a24e9d2 1-74
+public/figures/voice-agent/ja/repair.svg
+  s_52b64b458d7f5c::t_4464704218db4c 1-61
+public/figures/voice-agent/ja/stream.svg
+  s_52b64b458d7f5c::t_fa1ffebb136354 1-58
+public/figures/voice-agent/ja/timeout.svg
+  s_52b64b458d7f5c::t_cd32548f190d8c 1-38
+public/figures/voice-agent/ja/tools.svg
+  s_52b64b458d7f5c::t_c8aff8869c2e17 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cc6b01eb8521586f50a50bacc7f2e266da43f0a1",
+  "prompts": {},
+  "sessions": {
+    "s_3a7d56c31d1c37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b3ba-bd2c-7bc3-a34d-f9b2d380d03f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    },
+    "s_52b64b458d7f5c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b438-25f8-7841-8134-bfe3cf3600cf",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
