@@ -1,0 +1,45 @@
+content/posts/ja/pi-harness.md
+  s_43b963d7f44551::t_c52bbef1f6055f 369
+  s_43b963d7f44551::t_731643666e0d8c 1-368,370-393
+lib/i18n.ts
+  s_43b963d7f44551::t_b8ce93cc5365e3 68
+content/posts/ja/deepseek-harness.md
+  s_43b963d7f44551::t_f7d42b88c62515 1-201,203-478
+  s_43b963d7f44551::t_c52bbef1f6055f 202
+content/posts/en/deepseek-harness.md
+  s_43b963d7f44551::t_c52bbef1f6055f 202
+  s_43b963d7f44551::t_64a43546a06e7c 1-201,203-478
+content/posts/ja/alma-harness.md
+  s_43b963d7f44551::t_7a520623ecc23c 1-339,341-404
+  s_43b963d7f44551::t_66a52484499935 340
+content/posts/en/pi-harness.md
+  s_43b963d7f44551::t_c52bbef1f6055f 369
+  s_43b963d7f44551::t_21f7cd66e4f601 1-368,370-393
+content/posts/en/alma-harness.md
+  s_43b963d7f44551::t_f2994d2e03d6af 1-35,37-401,403-404
+  s_43b963d7f44551::t_66a52484499935 36,402
+content/posts/ja/codex-harness.md
+  s_43b963d7f44551::t_1824e168b51607 67,178,180,218,243,442
+  s_43b963d7f44551::t_3083659d0df321 1-66,68-177,179,181-187,189-217,219-242,244-294,296-441,443-448
+  s_43b963d7f44551::t_c52bbef1f6055f 188,295
+content/posts/en/codex-harness.md
+  s_43b963d7f44551::t_c52bbef1f6055f 295
+  s_43b963d7f44551::t_1824e168b51607 163,198,440
+  s_43b963d7f44551::t_38359a6382d9c5 1-162,164-197,199-294,296-439,441-448
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aac1b56ee4a4356c7fc7ee1a901d4ccf9533ad9a",
+  "prompts": {},
+  "sessions": {
+    "s_43b963d7f44551": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b16a-7381-7ec2-b208-e50d51c08606",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
