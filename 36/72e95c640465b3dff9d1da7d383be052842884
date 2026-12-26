@@ -1,0 +1,26 @@
+components/diary.css
+  s_d83c13b6462dea::t_1062578906568d 26-27,30
+  s_d83c13b6462dea::t_187deada3b97e1 23-25,28-29
+content/diary/2026-12-25-day-off.md
+  s_d83c13b6462dea::t_1062578906568d 1-5,8-22
+  s_d83c13b6462dea::t_77ed003ebbff4b 23-30
+  s_d83c13b6462dea::t_eac1e263f3943c 6-7
+content/image-assets.json
+  s_d83c13b6462dea::t_d56e70296cd28b 30-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3672e95c640465b3dff9d1da7d383be052842884",
+  "prompts": {},
+  "sessions": {
+    "s_d83c13b6462dea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b11b-126b-7832-a5df-5e16265339df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
