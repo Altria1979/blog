@@ -67,6 +67,7 @@ const labels: Record<string, [string, string]> = {
   "语音 Agent": ["Voice agents", "音声エージェント"],
   系统架构: ["System architecture", "システムアーキテクチャ"],
   工作流编排: ["Workflow orchestration", "ワークフロー設計"],
+  流程编排: ["Flow orchestration", "フロー設計"],
   "Agent 开发": ["Agent development", "エージェント開発"],
   多智能体: ["Multi-agent systems", "マルチエージェント"],
   日语学习: ["Learning Japanese", "日本語学習"],

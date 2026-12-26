@@ -1,0 +1,81 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" width="1516" height="1052" viewBox="0 0 758 526" role="img" aria-labelledby="title desc">
+  <title id="title">Agent strategy canvas for in-store appointments</title>
+  <desc id="desc">Three cards share one scenario. Check availability uses a Skill to find open slots. Reschedule contains a subflow. Clarify intent has one message. Each card has its own entry settings. There are no edges between cards.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #1c293f }
+      .title { font-size: 22px; font-weight: 650 }
+      .muted { font-size: 17px; fill: #566881 }
+      .tag { font-size: 16px; font-weight: 600; fill: #335ba5; text-anchor: middle }
+      .condition { font-size: 18px; font-weight: 550; fill: #254f99 }
+      .summary { font-size: 18px; font-weight: 500; fill: #374963 }
+      .icon { fill: none; stroke: white; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+    </style>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="#d6e0ed"/>
+    </pattern>
+    <g id="edit">
+      <rect width="28" height="28" rx="7" fill="#f5f8ff" stroke="#d1dff7"/>
+      <path d="m7 21 1-5L18 6a1.5 1.5 0 0 1 2 0l2 2a1.5 1.5 0 0 1 0 2L12 20Zm9-13 4 4m-4 9h6" fill="none" stroke="#3567c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="card">
+      <rect width="340" height="188" rx="10" fill="white" stroke="#cdd9ea"/>
+      <path d="M0 10Q0 0 10 0H330Q340 0 340 10Q338 3 330 3H10Q2 3 0 10" fill="#4075de"/>
+      <rect x="16" y="14" width="30" height="30" rx="8" fill="#396fd8"/>
+      <rect x="14" y="80" width="312" height="36" rx="7" fill="#edf4ff"/>
+      <rect x="14" y="126" width="312" height="50" rx="7" stroke="#dde5ef" fill="#fbfcfe"/>
+      <use href="#edit" x="288" y="137"/>
+    </g>
+  </defs>
+  <rect width="758" height="526" fill="#fff"/>
+  <rect width="758" height="526" fill="url(#dots)"/>
+  <g transform="translate(18 18)">
+    <rect width="722" height="490" rx="14" fill="#f3f7fd" stroke="#b0c6eb" stroke-width="1.5"/>
+    <rect x="18" y="12" width="32" height="32" rx="9" fill="#396fd8"/>
+    <g transform="translate(18 12)" class="icon">
+      <rect x="6.5" y="10" width="19" height="14" rx="4"/>
+      <path d="M16 10V6h-3M4 15v4m24-4v4m-16-3v3m8-3v3"/>
+    </g>
+    <text x="60" y="36" font-size="24" font-weight="700">In-store service</text>
+    <rect x="588" y="13" width="116" height="30" rx="8" fill="#e2ecfc"/>
+    <text class="tag" x="646" y="34">3 strategies</text>
+    <text class="muted" x="18" y="65">Check available time slots or reschedule an appointment.</text>
+
+    <g transform="translate(14 82)">
+      <use href="#card"/>
+      <path class="icon" transform="translate(16 14)" d="M6 8h6a3.2 3.2 0 1 1 6 0h5v6a3.2 3.2 0 1 1 0 6v4h-6a3.2 3.2 0 1 0-6 0H6v-6a3.2 3.2 0 1 0 0-6Z"/>
+      <text class="title" x="56" y="36">A  Check availability</text>
+      <rect x="16" y="49" width="108" height="24" rx="12" fill="#edf4ff"/>
+      <text class="tag" x="70" y="67">Skill card</text>
+      <text class="condition" x="25" y="105">Any appointment request</text>
+      <text class="summary" x="25" y="147">Skill · Find available slots</text>
+      <text class="muted" x="25" y="168">Filter by date and duration</text>
+    </g>
+
+    <g transform="translate(368 82)">
+      <use href="#card"/>
+      <g class="icon" transform="translate(16 14)">
+        <circle cx="8" cy="22" r="3"/><circle cx="22" cy="8" r="3"/>
+        <path d="M8 19V5m0 14c0-8 14-1 14-8m-3 10h6m-3-3v6"/>
+      </g>
+      <text class="title" x="56" y="36">B  Reschedule</text>
+      <rect x="16" y="49" width="170" height="24" rx="12" fill="#edf4ff"/>
+      <text class="tag" x="101" y="67">Conditional flow</text>
+      <text class="condition" x="25" y="105">Request to reschedule</text>
+      <text class="summary" x="25" y="157">Subflow with 4 nodes</text>
+    </g>
+
+    <g transform="translate(14 284)">
+      <use href="#card"/>
+      <g class="icon" transform="translate(16 14)">
+        <path d="M14 9V5h-3m-5 9H4v4h2m18-4h2v4h-2M12 14v2m6-2v2"/>
+        <path d="M10 9h10q4 0 4 4v5q0 4-4 4h-6l-5 4v-4q-3 0-3-4v-5q0-4 4-4Z"/>
+      </g>
+      <text class="title" x="56" y="36">C  Clarify intent</text>
+      <rect x="16" y="49" width="170" height="24" rx="12" fill="#edf4ff"/>
+      <text class="tag" x="101" y="67">Conditional dialog</text>
+      <text class="condition" x="25" y="105">No entry condition</text>
+      <text class="summary" x="25" y="157">1 message</text>
+    </g>
+  </g>
+</svg>

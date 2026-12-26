@@ -1,0 +1,26 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" width="1760" height="772" viewBox="0 0 880 386" role="img" aria-labelledby="label desc">
+<title id="label">変更通知が届く前に保存する場合</title><desc id="desc">接続線を変更してから 80 ミリ秒後に保存すると、最新のグラフを直接読み取る。変更通知が届くのは 300 ミリ秒後。</desc>
+<rect width="880" height="386" fill="#fff"/>
+<text x="210" y="54" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23" text-anchor="middle" font-weight="560" fill="#63718a">0 ms</text>
+<path d="M210 71V340" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="363" y="54" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23" text-anchor="middle" font-weight="560" fill="#63718a">80 ms</text>
+<path d="M363 71V340" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="785" y="54" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23" text-anchor="middle" font-weight="560" fill="#63718a">300 ms</text>
+<path d="M785 71V340" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<text x="42" y="120" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23" text-anchor="start" font-weight="560" fill="#1c2637">キャンバス</text>
+<path d="M175 113H834" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="217" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23" text-anchor="start" font-weight="560" fill="#1c2637">手動保存</text>
+<path d="M175 210H834" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="313" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="23" text-anchor="start" font-weight="560" fill="#1c2637">変更通知</text>
+<path d="M175 306H834" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210 113H831" fill="none" stroke="#346ee2" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210" cy="113" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<text x="230" y="102" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="21" text-anchor="start" font-weight="500" fill="#346ee2">接続線を更新</text>
+<path d="M363 113V210H634" fill="none" stroke="#346ee2" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="363" cy="210" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<text x="381" y="190" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="22" text-anchor="start" font-weight="570" fill="#346ee2">save() で最新のグラフを取得</text>
+<path d="M210 306H785" fill="none" stroke="#94a3b8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<circle cx="785" cy="306" r="6" fill="#63718a" stroke="none" stroke-width="2"/>
+<text x="785" y="288" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="21" text-anchor="end" font-weight="550" fill="#63718a">onChange</text>
+<text x="563" y="349" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="21" text-anchor="middle" font-weight="500" fill="#63718a">300 ミリ秒待機</text>
+</svg>

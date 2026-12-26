@@ -615,6 +615,41 @@
     "sha256": "df804e87c6a9436d56b73764b3a37f0fc00d0e3ee1f5527dc05a4d2d722519ff",
     "contentType": "image/webp"
   },
+  "/images/posts/ai-canvas-2026/coze-selection.webp": {
+    "width": 2069,
+    "height": 486,
+    "bytes": 20896,
+    "sha256": "c3a8631e6d11b530b2ce9d2650f59619cae38fa8e8f36071ed26bf69d1569689",
+    "contentType": "image/webp"
+  },
+  "/images/posts/ai-canvas-2026/coze-subflow.webp": {
+    "width": 1243,
+    "height": 413,
+    "bytes": 12870,
+    "sha256": "eec1b8711db31f143128a020fcf304aa2b3cd16a20b87cdeeca819eb7dcb359c",
+    "contentType": "image/webp"
+  },
+  "/images/posts/ai-canvas-2026/dify-if-else.png": {
+    "width": 2386,
+    "height": 1274,
+    "bytes": 199483,
+    "sha256": "b19f619c19532cc9948727a729f3fcccacc7d94f13cbbe78f3f560155fae4afa",
+    "contentType": "image/png"
+  },
+  "/images/posts/ai-canvas-2026/n8n-add-node.png": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 109980,
+    "sha256": "6f14ff32a58db989ccb508632b4d09f458ea305ecfdb40988a0e4b4af5292f6f",
+    "contentType": "image/png"
+  },
+  "/images/posts/ai-canvas-2026/wallhaven-je3jvp.png": {
+    "width": 3840,
+    "height": 2160,
+    "bytes": 5626780,
+    "sha256": "b6de43604922c557ea447aba6555e21a26cc2899f0a47aa92a84b0f3c6b03086",
+    "contentType": "image/png"
+  },
   "/images/posts/alma-harness/cover-6d9cc9a2.webp": {
     "width": 1920,
     "height": 1174,

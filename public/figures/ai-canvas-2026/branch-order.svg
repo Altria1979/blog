@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1044" viewBox="0 0 850 522" role="img" aria-labelledby="label desc">
+<title id="label">行号变了，出口的目标仍然相同</title><desc id="desc">交换两行，P 跟随已登录，Q 跟随未登录。蓝色连线始终从 P 指向主页入口。</desc>
+<rect width="850" height="522" fill="#fff"/>
+<path d="M413,198 C499,198 499,193 585,193" stroke="#94a3b8" fill="none" stroke-width="2.4"/>
+<path d="M413,148 C499,148 499,77 585,77" stroke="#fff" fill="none" stroke-width="8"/>
+<path d="M413,148 C499,148 499,77 585,77" stroke="#346ee2" fill="none" stroke-width="2.8"/>
+<path d="M413,400 C499,400 499,445 585,445" stroke="#94a3b8" fill="none" stroke-width="2.4"/>
+<path d="M413,450 C499,450 499,329 585,329" stroke="#fff" fill="none" stroke-width="8"/>
+<path d="M413,450 C499,450 499,329 585,329" stroke="#346ee2" fill="none" stroke-width="2.8"/>
+<text x="31" y="142" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" font-weight="580" fill="#63718a">换序前</text>
+<rect x="149" y="47" width="264" height="176" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<g transform="translate(166 72)">
+<path d="M4 12H8Q12 12 12 8V6Q12 4 15 4H20M8 12Q12 12 12 16V18Q12 20 15 20H20" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="3" cy="12" r="2.8" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+<circle cx="21" cy="4" r="2.8" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+<circle cx="21" cy="20" r="2.8" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+</g>
+<text x="203" y="77" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" text-anchor="start" font-weight="600" fill="#1c2637">登录状态</text>
+<text x="203" y="108" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.5" text-anchor="start" font-weight="500" fill="#63718a">判断节点 · A</text>
+<circle cx="149" cy="135" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M150 123h262" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="154" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" text-anchor="start" font-weight="550" fill="#63718a">CASE 1</text>
+<text x="238" y="155" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" text-anchor="start" font-weight="500" fill="#1c2637">已登录</text>
+<text x="396" y="155" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="550" fill="#346ee2">P</text>
+<circle cx="413" cy="148" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M150 173h262" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="204" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" text-anchor="start" font-weight="550" fill="#63718a">CASE 2</text>
+<text x="238" y="205" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" text-anchor="start" font-weight="500" fill="#1c2637">未登录</text>
+<text x="396" y="205" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="550" fill="#346ee2">Q</text>
+<circle cx="413" cy="198" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<rect x="585" y="39" width="226" height="76" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<g transform="translate(602 64)">
+<path d="M5 2H19Q23 2 23 6V14Q23 18 19 18H11L5 22V18Q1 18 1 14V6Q1 2 5 2Z" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 8H17M7 12H13" fill="none" stroke="#346ee2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="639" y="69" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" text-anchor="start" font-weight="600" fill="#1c2637">提供主页入口</text>
+<text x="639" y="100" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.5" text-anchor="start" font-weight="500" fill="#63718a">对话节点 · B</text>
+<circle cx="585" cy="77" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<circle cx="811" cy="77" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<rect x="585" y="155" width="226" height="76" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<g transform="translate(602 180)">
+<path d="M5 2H19Q23 2 23 6V14Q23 18 19 18H11L5 22V18Q1 18 1 14V6Q1 2 5 2Z" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 8H17M7 12H13" fill="none" stroke="#346ee2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="639" y="185" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" text-anchor="start" font-weight="600" fill="#1c2637">提示登录</text>
+<text x="639" y="216" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.5" text-anchor="start" font-weight="500" fill="#63718a">对话节点 · D</text>
+<circle cx="585" cy="193" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<circle cx="811" cy="193" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<text x="31" y="394" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" text-anchor="start" font-weight="580" fill="#63718a">换序后</text>
+<rect x="149" y="299" width="264" height="176" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<g transform="translate(166 324)">
+<path d="M4 12H8Q12 12 12 8V6Q12 4 15 4H20M8 12Q12 12 12 16V18Q12 20 15 20H20" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="3" cy="12" r="2.8" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+<circle cx="21" cy="4" r="2.8" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+<circle cx="21" cy="20" r="2.8" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+</g>
+<text x="203" y="329" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" text-anchor="start" font-weight="600" fill="#1c2637">登录状态</text>
+<text x="203" y="360" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.5" text-anchor="start" font-weight="500" fill="#63718a">判断节点 · A</text>
+<circle cx="149" cy="387" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M150 375h262" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="406" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" text-anchor="start" font-weight="550" fill="#63718a">CASE 1</text>
+<text x="238" y="407" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" text-anchor="start" font-weight="500" fill="#1c2637">未登录</text>
+<text x="396" y="407" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="550" fill="#346ee2">Q</text>
+<circle cx="413" cy="400" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M150 425h262" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="164" y="456" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" text-anchor="start" font-weight="550" fill="#63718a">CASE 2</text>
+<text x="238" y="457" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" text-anchor="start" font-weight="500" fill="#1c2637">已登录</text>
+<text x="396" y="457" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="550" fill="#346ee2">P</text>
+<circle cx="413" cy="450" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<rect x="585" y="291" width="226" height="76" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<g transform="translate(602 316)">
+<path d="M5 2H19Q23 2 23 6V14Q23 18 19 18H11L5 22V18Q1 18 1 14V6Q1 2 5 2Z" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 8H17M7 12H13" fill="none" stroke="#346ee2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="639" y="321" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" text-anchor="start" font-weight="600" fill="#1c2637">提供主页入口</text>
+<text x="639" y="352" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.5" text-anchor="start" font-weight="500" fill="#63718a">对话节点 · B</text>
+<circle cx="585" cy="329" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<circle cx="811" cy="329" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<rect x="585" y="407" width="226" height="76" rx="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<g transform="translate(602 432)">
+<path d="M5 2H19Q23 2 23 6V14Q23 18 19 18H11L5 22V18Q1 18 1 14V6Q1 2 5 2Z" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 8H17M7 12H13" fill="none" stroke="#346ee2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="639" y="437" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" text-anchor="start" font-weight="600" fill="#1c2637">提示登录</text>
+<text x="639" y="468" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.5" text-anchor="start" font-weight="500" fill="#63718a">对话节点 · D</text>
+<circle cx="585" cy="445" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<circle cx="811" cy="445" r="6.3" fill="#346ee2" stroke="#ffffff" stroke-width="2.1"/>
+<path d="M32 261H818" fill="none" stroke="#e4eaf1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

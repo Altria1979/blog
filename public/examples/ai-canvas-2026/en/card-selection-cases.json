@@ -1,0 +1,55 @@
+{
+  "description": "Rule-based card selection for appointments. All conditions in a group must hold. Missing fields count as empty strings. The matched array lists only the highest-priority matches, in configured order.",
+  "cards": {
+    "A": { "name": "Check availability", "type": "skill", "conditionsFrom": "aConditions" },
+    "B": { "name": "Reschedule", "type": "conditional-process", "conditions": [["topic", "equals", "appointment"], ["action", "equals", "reschedule"]] },
+    "C": { "name": "Clarify intent", "type": "conditional-dialog", "conditions": [] }
+  },
+  "inputs": {
+    "query": { "topic": "appointment", "action": "check availability" },
+    "change": { "topic": "appointment", "action": "reschedule" },
+    "missing": { "topic": "appointment" }
+  },
+  "variants": [
+    {
+      "name": "Match the topic alone",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","appointment"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "A", "matched": ["A","B"], "conflict": true },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "Swap the card order",
+      "order": ["B","A","C"],
+      "aConditions": [["topic","equals","appointment"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B","A"], "conflict": true },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "Exclude rescheduling",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","appointment"],["action","not_equals","reschedule"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B"], "conflict": false },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "Match availability checks only",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","appointment"],["action","equals","check availability"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B"], "conflict": false },
+        "missing": { "selected": "C", "matched": ["C"], "conflict": false }
+      }
+    }
+  ]
+}

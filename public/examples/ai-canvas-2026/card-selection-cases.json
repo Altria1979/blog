@@ -1,0 +1,55 @@
+{
+  "description": "预约场景选卡实验。每组条件按 AND 计算，缺失字段按空字符串比较。matched 只列出最高命中优先级的卡，按配置顺序排列。示例只覆盖规则选择。",
+  "cards": {
+    "A": { "name": "查余位", "type": "skill", "conditionsFrom": "aConditions" },
+    "B": { "name": "办理改期", "type": "conditional-process", "conditions": [["topic", "equals", "预约"], ["action", "equals", "改期"]] },
+    "C": { "name": "追问意图", "type": "conditional-dialog", "conditions": [] }
+  },
+  "inputs": {
+    "query": { "topic": "预约", "action": "查询" },
+    "change": { "topic": "预约", "action": "改期" },
+    "missing": { "topic": "预约" }
+  },
+  "variants": [
+    {
+      "name": "只看主题",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","预约"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "A", "matched": ["A","B"], "conflict": true },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "交换顺序",
+      "order": ["B","A","C"],
+      "aConditions": [["topic","equals","预约"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B","A"], "conflict": true },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "排除改期",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","预约"],["action","not_equals","改期"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B"], "conflict": false },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "限定查询",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","预约"],["action","equals","查询"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B"], "conflict": false },
+        "missing": { "selected": "C", "matched": ["C"], "conflict": false }
+      }
+    }
+  ]
+}

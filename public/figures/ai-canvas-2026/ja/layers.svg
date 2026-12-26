@@ -1,0 +1,37 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" width="1760" height="1016" viewBox="0 0 880 508" role="img" aria-labelledby="label desc">
+<title id="label">2 種類のキャンバスで編集機能を共有する仕組み</title><desc id="desc">ホストページは 2 つのコンテナに文書とリソースを渡す。フローと戦略カードはそれぞれのデータ構造を持ち、設定や編集の機能を共有する。</desc>
+<rect width="880" height="508" fill="#fff"/>
+<rect x="42" y="30" width="796" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<text x="440" y="70" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="25" text-anchor="middle" font-weight="600" fill="#1c2637">ホストページ</text>
+<text x="440" y="103" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="20" text-anchor="middle" font-weight="500" fill="#63718a">初期データとリソースを渡し、コンポーネントの API で編集結果を取得</text>
+<rect x="42" y="174" width="377" height="96" rx="12" fill="#f1f6ff" stroke="#b9d0fb" stroke-width="1.7"/>
+<g transform="translate(124 193)">
+<rect x="1" y="1" width="10" height="8" rx="2" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+<path d="M6 9V18H13" fill="none" stroke="#346ee2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="13" y="14" width="10" height="8" rx="2" fill="#ffffff" stroke="#346ee2" stroke-width="2"/>
+</g>
+<text x="247.5" y="214" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="25" text-anchor="middle" font-weight="600" fill="#245ac3">フローコンテナ</text>
+<text x="230.5" y="247" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="19" text-anchor="middle" font-weight="500" fill="#63718a">ノードと分岐で次の遷移先を決定</text>
+<rect x="461" y="174" width="377" height="96" rx="12" fill="#f1f6ff" stroke="#b9d0fb" stroke-width="1.7"/>
+<g transform="translate(556 193)">
+<rect x="1" y="1" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#346ee2" stroke-width="1.8"/>
+<rect x="1" y="14" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#346ee2" stroke-width="1.8"/>
+<rect x="14" y="1" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#346ee2" stroke-width="1.8"/>
+<rect x="14" y="14" width="9" height="9" rx="1.5" fill="#ffffff" stroke="#346ee2" stroke-width="1.8"/>
+</g>
+<text x="666.5" y="214" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="25" text-anchor="middle" font-weight="600" fill="#245ac3">戦略コンテナ</text>
+<text x="649.5" y="247" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="19" text-anchor="middle" font-weight="500" fill="#63718a">シーンと条件で候補を絞り込む</text>
+<rect x="42" y="320" width="796" height="96" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+<text x="440" y="360" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="25" text-anchor="middle" font-weight="600" fill="#1c2637">共通の編集機能</text>
+<text x="440" y="393" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="20" text-anchor="middle" font-weight="500" fill="#63718a">ノードの設定、変数参照、リッチテキスト、サブフロー</text>
+<rect x="42" y="432" width="796" height="49" rx="9" fill="#f6f8fb" stroke="none" stroke-width="1.7"/>
+<text x="440" y="464" font-family="Hiragino Sans, Yu Gothic, Meiryo, Noto Sans CJK JP, sans-serif" font-size="20" text-anchor="middle" font-weight="520" fill="#1c2637">React Flow  ·  ノードのサイズ計測、グラフ操作、ビューポート管理</text>
+<path d="M230 126V171" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 163l6 7 6 -7" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230 270V316" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224 309l6 7 6 -7" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 126V171" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 163l6 7 6 -7" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M650 270V316" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 309l6 7 6 -7" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

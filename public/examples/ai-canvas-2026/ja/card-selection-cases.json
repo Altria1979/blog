@@ -1,0 +1,55 @@
+{
+  "description": "来店予約のシーンでルールによるカード選択を検証します。各グループの条件は AND で評価し、欠けた項目は空文字列として比較します。matched には一致したカードのうち、最も優先度の高いものだけを設定順に並べます。",
+  "cards": {
+    "A": { "name": "空き状況の確認", "type": "skill", "conditionsFrom": "aConditions" },
+    "B": { "name": "予約変更", "type": "conditional-process", "conditions": [["topic", "equals", "予約"], ["action", "equals", "予約変更"]] },
+    "C": { "name": "用件の確認", "type": "conditional-dialog", "conditions": [] }
+  },
+  "inputs": {
+    "query": { "topic": "予約", "action": "空き状況の確認" },
+    "change": { "topic": "予約", "action": "予約変更" },
+    "missing": { "topic": "予約" }
+  },
+  "variants": [
+    {
+      "name": "トピックだけで判定",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","予約"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "A", "matched": ["A","B"], "conflict": true },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "順序を入れ替える",
+      "order": ["B","A","C"],
+      "aConditions": [["topic","equals","予約"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B","A"], "conflict": true },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "予約変更を除外",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","予約"],["action","not_equals","予約変更"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B"], "conflict": false },
+        "missing": { "selected": "A", "matched": ["A"], "conflict": false }
+      }
+    },
+    {
+      "name": "空き状況の確認に限定",
+      "order": ["A","B","C"],
+      "aConditions": [["topic","equals","予約"],["action","equals","空き状況の確認"]],
+      "expected": {
+        "query": { "selected": "A", "matched": ["A"], "conflict": false },
+        "change": { "selected": "B", "matched": ["B"], "conflict": false },
+        "missing": { "selected": "C", "matched": ["C"], "conflict": false }
+      }
+    }
+  ]
+}
