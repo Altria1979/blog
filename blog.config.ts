@@ -38,7 +38,7 @@ export const blogConfig = {
     analytics: "Supabase",
     // 填写本站实际采用的许可；留空时显示「未声明」。
     softwareLicense: "MIT",
-    contentLicense: "",
+    contentLicense: "CC BY-NC-SA 4.0",
   },
   interests: ["全栈开发", "实时语音", "Agent 开发", "工作流编排", "开源", "VRM 模型设计", "日语学习"],
 };
