@@ -1,0 +1,21 @@
+components/traffic-stats.tsx
+  s_22c4bafc673513::t_a98fed525db164 112-116
+app/globals.css
+  s_22c4bafc673513::t_a98fed525db164 530-536,538
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d56213b5649c0e0ea2effdc0101d1b1db79de324",
+  "prompts": {},
+  "sessions": {
+    "s_22c4bafc673513": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b17b-f61d-7c21-993a-d82312cbd089",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
