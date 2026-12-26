@@ -1,7 +1,7 @@
 ---
-title: Codex Harness 架构与实战
-seoTitle: Codex Harness 架构与实战，如何用 Python 和 Node.js 接入 Codex App Server
-description: 从一次代码搜索看 Codex Harness 的架构。App Server 怎么管理会话，Codex Core 怎么调用模型和工具，Python 和 Node.js 后端又该如何接收进度、处理审批？
+title: Codex Harness 功能与架构
+seoTitle: Codex Harness 功能与架构，Agent Loop、子智能体与 App Server 接入
+description: 配置文件里写着 5 秒，服务启动时为什么仍然显示 30 秒？跟着 Codex 查一次配置，看看它怎样读代码、调用工具、分派子任务和恢复会话。文末用 Python 和 Node.js 接入 App Server。
 date: 2026-12-25
 category: 技术
 tags: [Codex, Agent, Python, Node.js, MCP]
@@ -10,109 +10,233 @@ coverFilter: brightness(0.79) saturate(1.1)
 type: tech
 ---
 
-「这个服务启动时，在哪里加载配置？」
+[Codex](https://github.com/openai/codex) 是 OpenAI 的编程智能体。你可以在终端、编辑器或桌面应用里打开一个项目，让它解释代码、修改文件、跑测试，也可以在提交之前请它审查一遍改动。
 
-在项目根目录打开 OpenAI 的编程助手 Codex，问完这句话，就能看到它搜索文件、阅读代码，顺着函数调用找答案。
+比如，配置文件里的请求超时已经从 30 秒改成了 5 秒，重启服务，日志里打印的还是 30 秒。
 
-把 Codex 接进自己的开发平台后，有些原本由终端处理的交互就落到了后端。比如，Codex 查到一半，用户补了一句「只看生产环境」，怎么把这句话送进正在执行的任务？用户关掉页面，第二天再回来，又能从哪里接着聊？
+把这个问题发给模型，它可能会列出几个常见原因。把项目也交给 Codex，它就能从打印日志的那一行往回找，读启动脚本，查配置加载顺序，再跑一次测试，看看哪种情况下能复现这 30 秒。
 
-[文末的两个项目](#两个项目里的接入取舍)都用 **Codex App Server** 处理这些交互。一个是用 Python 和 FastAPI 开发的工作台，另一个是基于 Node.js 和 NestJS 的智能体平台。
+模型根据线索决定下一步查什么。[Codex Harness](https://openai.com/index/unlocking-the-codex-harness/) 负责执行。它在项目里运行搜索命令，把找到的代码交回模型，记下查过哪些文件。遇到需要授权的操作，它还会先等你确认。装好 Codex，就有了这套运行环境。
 
-## Codex App Server 是什么
+如果想把这套能力放进自己的产品，Codex 还提供了一个后台程序 **App Server**。文末有 Python 和 Node.js 两份接入示例，以及两个项目处理会话和审批的做法。
 
-在终端运行 `codex`，你可以直接提问、查看进度、确认操作。换成 `codex app-server`，就能把这些交互放进自己的编辑器或网站。
+## Codex Harness 能做什么
 
-**Codex App Server 是 Codex 自带的后台程序。** 本机接入时不用开端口。后端启动一个子进程，往它的标准输入写消息，从标准输出读回复，这种通信方式叫 [stdio](https://learn.chatgpt.com/docs/app-server#protocol)。每条消息占一行，双方用 JSON-RPC 约定调用哪个方法、传什么参数、回复对应哪次请求。
+| 想做的事 | 可以怎样用 Codex |
+| --- | --- |
+| 熟悉一个项目 | 从启动入口追到具体实现，列出调用顺序和对应的文件、行号 |
+| 排查问题 | 搜索代码，运行能复现问题的命令，根据输出继续缩小范围 |
+| 修改和验证 | 在允许写入的工作区里改代码、补测试，测试失败后继续修正 |
+| 审查改动 | 检查尚未提交的修改，或对照目标分支找可能引入的回归 |
+| 延续一项工作 | 重新打开昨天的对话，沿用已有结论，或从同一段历史分出两种方案 |
+| 复用团队经验 | 加载项目约定，按团队写好的步骤排查问题，调用外部系统提供的工具 |
+| 并行调查 | 让几个子智能体分别检查不同模块，由主智能体汇总发现 |
 
-那 **Codex Harness** 又是什么？比如模型想搜一下 `load_settings`。谁来执行搜索，谁把匹配的代码交回模型，谁还记得上一步查过哪些文件？这些工作都由 Harness 负责。
+### 在自己的项目里试一下
 
-模型和这套[运行机制](https://developers.openai.com/blog/codex-as-a-platform)配合起来，就构成了能连续完成多步工作的智能体（Agent）。装好 Codex 就有了这套能力，App Server 让其他应用也能用上它。
-
-## Codex Harness 架构
-
-在一个 Web 项目里，用户选好仓库，点下「发送」。网站后端先确认用户有权访问这个仓库，再把问题交给 App Server。这里的网站就是**宿主应用**。它管理用户、工作区和界面，真正跑任务的是 App Server 进程里的执行引擎 **Codex Core**。
-
-![宿主后端通过 stdio 双向收发 JSON-RPC 消息。Codex Core 运行在 App Server 进程内。](/figures/codex-harness/architecture.webp)
-
-### 一个进程怎样管理多条会话
-
-假设你新建了两段对话，左边查配置，右边读测试。按 [OpenAI 公布的架构](https://openai.com/index/unlocking-the-codex-harness/)，**一个 App Server 进程就能同时托管这两段对话**，Core 分别维护它们的运行状态。
-
-浏览器和网站后端之间可以照常用 HTTP。后端把请求写入子进程的标准输入后，App Server 逐行读取消息，交给消息处理器。
-
-- **新建对话时**，消息处理器调用 Core 的会话管理器（Thread Manager），为两个窗口分别创建会话，返回各自的会话编号。
-- **发送问题时**，消息处理器根据编号找到对应的会话。Core 在这条会话里调用模型、调度工具、保存历史。
-- **命令开始执行时**，消息处理器把 Core 发出的内部事件转成 JSON-RPC 通知，通过标准输出发回后端。后端根据会话编号把进度推给对应的窗口。
-
-两段对话各有各的历史，却可能操作同一份代码。如果两边都要改文件，可以给每段对话各分配一份独立的工作副本。
-
-### Agent Loop 里的一次搜索
-
-回到左边的窗口。用户只问了一句「在哪里加载配置」，页面上却已经先后出现了好几条命令。
-
-![Core 组装上下文、调用模型，按策略执行工具，再把结果或错误交回模型。](/figures/codex-harness/agent-loop.webp)
-
-Core 把用户的问题、对话历史、项目规则和可用工具整理成**上下文**，发给模型。假设模型请求执行 `rg -n load_settings`，在权限允许的情况下，Core 就会在项目目录里运行这条搜索命令。
-
-**页面收到的是执行进度。** 搜索刚开始，App Server 就能通知宿主显示这条命令。搜索结束，宿主再更新它的状态。
-
-**模型拿到的是搜索结果。** 比如搜到了 `main.py` 里的 `settings = load_settings()`。Core 把这行代码连同文件名和行号放进下一次模型请求，模型就可以接着找函数定义，看看配置文件和环境变量谁先加载。
-
-搜索、读文件、再根据结果决定下一步，这个循环叫 [Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/)。即使搜索结果为空，模型也可以换个关键词继续找。
-
-App Server 用三个概念记录这段过程。左边的整段对话是一个 **Thread（会话）**，这次提问到执行结束占一个 **Turn（轮次）**，其中的提问、搜索命令和助手回复各是一个 **Item（条目）**。所以一条命令旁边已经打了勾，整轮问答可能还在继续。
-
-### 哪些操作需要用户批准
-
-假设仓库里的代码已经说明了配置加载顺序，但要知道生产环境用了哪份配置，还得查外部系统。这时就要看 Codex 能用哪些工具，以及这些工具各有什么权限。
-
-![Skill 说明工作步骤，MCP 接入外部工具，沙箱限制本地执行范围，审批策略决定何时需要确认。](/figures/codex-harness/capabilities.webp)
-
-团队可以把「先找声明，再看加载顺序，最后列出覆盖规则」写进 `SKILL.md`，整理成一个 [Skill](https://learn.chatgpt.com/docs/build-skills)。如果需要向配置中心查询，可以通过 [MCP（模型上下文协议）](https://learn.chatgpt.com/docs/extend/mcp) 接入查询工具，只返回配置来源和覆盖规则，密钥值留在原系统里。
-
-对本地命令，[沙箱](https://openai.com/index/inside-the-codex-sandbox/)限制它能读写哪些文件、能否访问网络。[审批策略](https://learn.chatgpt.com/docs/agent-approvals-security)决定什么时候需要确认。
-
-比如，当前环境允许读取仓库，限制访问网络。搜索代码可以直接执行。如果下一条命令要联网，且当前策略要求用户确认，App Server 会把审批请求发回宿主，这条命令就得等用户决定。策略明确禁止的操作会被拦下。
-
-用户拒绝联网后，Codex 仍可以根据本地代码回答加载顺序，同时说明无法确认生产环境的实际取值。**拒绝一条命令和停止整轮任务，是两个不同的操作。**
-
-远程 MCP 工具用的是服务端自己的权限。即使本地命令只能读文件，远程工具仍可能写入数据，所以工具服务也要核对用户和工作区。
-
-## 从终端开始用 Codex
-
-下面的示例采用 [Codex 0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)。这是预发布版，适合装在单独的目录里，避免替换平常用的版本。在装有 Node.js 和 npm 的 macOS 或 Linux 环境里，运行这两行就能用上 Codex 命令行工具（CLI）。
+日常使用可以按[安装指南](https://learn.chatgpt.com/docs/codex/cli)安装稳定版。本文的命令和协议以 [0.181.0-alpha.22](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22) 为准。要用这个预发布版，在装有 npm 的 macOS 或 Linux 上可以单独装到一个目录里，下面的路径设置只在当前终端生效。
 
 ```bash wrap
 npm install --prefix "$HOME/.local/share/codex-alpha22" @openai/codex@0.181.0-alpha.22
 export PATH="$HOME/.local/share/codex-alpha22/node_modules/.bin:$PATH"
+codex login
 ```
 
-上面的 `PATH` 设置在当前终端生效。如果只用 Python，也可以从发布页下载对应平台的原生程序，解压后将可执行文件命名为 `codex`，放进 `PATH`。
+使用 OpenAI 模型时，按提示通过 ChatGPT 账号或 API 密钥[登录](https://learn.chatgpt.com/docs/auth)。使用其他模型服务时，可以跳过最后一行，按后文的[模型配置](#换成千问或-deepseek)设置。只想用原生程序，也可以从发布页下载对应平台的可执行文件。
 
-使用 OpenAI 模型时，运行 `codex login`，按提示用 ChatGPT 账号或 API 密钥[登录](https://learn.chatgpt.com/docs/auth)。用千问或 DeepSeek 时，先配置[对应的模型服务](#换成千问或-deepseek)。
+在一个可以交给模型分析的 Git 仓库里打开终端，运行 `codex`，就可以直接对话。以开头的超时问题为例，可以先问这样一句。
 
-进入仓库根目录，运行 `codex` 就可以直接提问。需要在脚本里调用时，可以把问题作为参数传给 [`codex exec`](https://learn.chatgpt.com/docs/non-interactive-mode)。
+> 找到服务启动时打印超时时间的位置，沿着这个值往回查。列出文件、行号和配置的优先级。先不要改代码。
+
+想把本地命令限制为只读，可以用 `codex --sandbox read-only --ask-for-approval never` 启动。这里的 `never` 表示不申请额外权限。即使命令都在本机执行，相关代码和命令输出仍可能发给模型服务。
+
+要审查同事的修复方案，切到对应分支，运行 `codex review --base main` 就能对照 `main` 做一次审查。改动还在自己的工作区里时，用 `codex review --uncommitted`。
+
+## 系统架构
+
+Codex 查到一半，界面上会出现正在执行的命令。有时命令还没运行，界面先弹出一个窗口，问你是否允许。这两种消息从哪里来？
+
+在终端里用 Codex，和在自己的网站接入 Codex，背后用的是同一套执行逻辑。网站多了一件事，要把浏览器里的提问送到执行机上，再把那边发生的事显示给用户。下面这张图画的是后一种接法。
+
+![网站后端把请求交给 App Server。Codex Core 在同一进程里运行，负责调用模型、执行工具和保存会话历史。](/figures/codex-harness/architecture.webp)
+
+**宿主应用负责用户和项目。** 图里的宿主就是这个网站。后端先查用户有没有权限访问项目，再找到项目在执行机上的工作目录。浏览器里显示的项目名、对话列表和审批按钮，都由网站管理。
+
+**App Server 负责接收请求、协调会话和回传事件。** 它可以作为一个长时间运行的进程，同时托管多条 Codex 会话。收到问题后，它把输入送到对应的会话。命令开始执行，它把进度发回网站。需要用户批准时，它还会主动向网站发出请求，等网站答复。
+
+**Codex Core 负责执行。** 它是运行在 App Server 进程里的智能体引擎。Core 里的会话管理器（Thread Manager）为各条会话维护独立的运行状态。Core 根据各自的对话历史准备下一次模型请求，调度工具，并把新的执行记录写回对应的会话。[OpenAI 的架构说明](https://openai.com/index/unlocking-the-codex-harness/)里可以看到这些组件如何协作。
+
+图里的 `stdio` 指子进程的标准输入和标准输出，`JSON-RPC` 规定双方怎么发请求、回结果。它们连接的是网站后端和 App Server。Core 调用模型走另一条连接，所以即使模型服务部署在云端，搜索代码的命令依然可以在执行机上运行。
+
+## Agent Loop 如何排查一次问题
+
+回到开头那 30 秒。假设启动日志由 `main.py` 打印，模型第一次搜索后找到了这一行。
+
+```python [main.py · 日志片段]
+print("request timeout:", settings["timeout_seconds"])
+```
+
+这里没有 30，也没有 5。下一步得看 `settings` 是怎么来的。模型请求读取初始化代码，发现 `settings` 来自 `load_settings()`，于是继续查这个函数的定义。
+
+![Core 把问题和项目规则发给模型。模型提出工具调用，Core 按策略执行，再把结果或错误放进下一次请求。](/figures/codex-harness/agent-loop.webp)
+
+这个过程叫 [Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/)，也就是智能体的执行循环。每次调用模型前，Core 都要准备一份**上下文**，里面有当前问题、相关的历史消息、项目规则和可用的工具。模型可以直接作答，也可以提出一次或多次工具调用。
+
+比如模型想在仓库里执行 `rg -n 'def load_settings'`。Core 按当前权限运行搜索。此时有两份用途不同的输出。
+
+- 在界面上，你会看到这条命令开始运行，随后出现搜索结果和退出状态。
+- 在下一次模型请求里，模型会看到这次工具调用和对应的结果。它可以沿着文件名继续读，也可以在搜索无结果时换个关键词。
+
+最后，配置加载函数里有这么一行。
+
+```python [settings.py · 取值逻辑] wrap
+timeout = int(os.environ.get("REQUEST_TIMEOUT", config["timeout_seconds"]))
+```
+
+只要进程里设置了 `REQUEST_TIMEOUT`，代码就优先使用它。配置文件里的 5 秒是后备值。
+
+**现在能确定的是覆盖顺序。要解释线上为什么恰好是 30 秒，还差一条证据。** 部署时有没有给这个进程设置 `REQUEST_TIMEOUT=30`？如果 Codex 只能读仓库，它可以指出下一步该查哪里。直接在开发机上打印环境变量，得到的是开发机的值。
+
+::folding{title="用几行 Python 复现 5 秒和 30 秒的区别"}
+把下面三个文件放进同一个空目录。只需要 Python 3，不依赖 Codex 或模型服务。
+
+```json [config.json]
+{"timeout_seconds": 5}
+```
+
+```python [settings.py] wrap
+import json
+import os
+from pathlib import Path
+
+
+def load_settings():
+    path = Path(__file__).with_name("config.json")
+    config = json.loads(path.read_text(encoding="utf-8"))
+    timeout = int(os.environ.get("REQUEST_TIMEOUT", config["timeout_seconds"]))
+    return {"timeout_seconds": timeout}
+```
+
+```python [main.py]
+from settings import load_settings
+
+settings = load_settings()
+print("request timeout:", settings["timeout_seconds"])
+```
+
+在 macOS 或 Linux 终端里，第一条命令会打印 5，第二条会打印 30。两次运行读的是同一份配置文件。
+
+```bash
+env -u REQUEST_TIMEOUT python3 main.py
+REQUEST_TIMEOUT=30 python3 main.py
+```
+::
+
+一次提问里，模型可能已经被调用了好几次。用户中途补充的条件、工具返回的错误、某次操作被拒绝的原因，都有可能改变接下来的调查方向。
+
+## 项目规则、技能和工具
+
+如果团队经常排查同一类问题，总要重复交代「先看启动入口、别打印敏感值、生产配置去哪里查」，这些信息可以分别放在三个地方。
+
+![Skill 描述工作步骤，MCP 接入外部工具。沙箱限制本地执行范围，审批策略决定何时需要确认。](/figures/codex-harness/capabilities.webp)
+
+### 每次都要遵守的约定放进 AGENTS.md
+
+项目用什么命令跑测试，哪些目录是自动生成的，检查配置时应该避开哪些文件，都适合写在仓库的 [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) 里。Codex 启动时会沿着仓库根目录到当前工作目录读取适用的说明，子目录可以补充自己的约定。
+
+比如一个仓库同时放着前端和后端，根目录写「不要把凭据放进输出」，后端目录再写「修改配置加载逻辑后，运行配置优先级测试」。从后端目录启动 Codex，就能同时读到这两层说明。
+
+### 只在排查配置时用的步骤写成 Skill
+
+[Skill](https://learn.chatgpt.com/docs/build-skills) 是一份可以按需使用的操作说明，还可以附带脚本和参考资料。下面这份放在项目的 `.agents/skills/trace-config/SKILL.md` 里。
+
+```markdown [SKILL.md] wrap
+---
+name: trace-config
+description: 追踪一个配置项的来源，区分代码默认值和部署时的覆盖值。
+---
+
+1. 从实际使用配置的那一行往回查，列出覆盖顺序。
+2. 用两组输入验证优先级，标注文件名和行号。
+3. 单独列出还需要从部署环境确认的信息，不输出凭据。
+```
+
+下次在 Codex 的对话框里输入「`$trace-config` 帮我查一下请求超时」，Codex 选中这项技能后就会读取完整步骤。团队调整排查方法时，改这一份文件就够了。
+
+### 需要查外部系统时接入 MCP
+
+[MCP（模型上下文协议）](https://learn.chatgpt.com/docs/extend/mcp) 让 Codex 可以调用外部服务提供的工具。假设部署平台提供了一个只读查询，输入服务名、部署版本和配置项，就能查到该版本有没有覆盖这个值。
+
+让工具只返回「生产版本设置了 `REQUEST_TIMEOUT=30`，来源为部署变量」，就能补齐前面缺的证据。整个环境变量列表可以留在部署平台里。对涉及凭据的配置项，工具甚至可以只返回来源和是否存在。
+
+### 谁决定一条命令能不能执行
+
+[沙箱](https://openai.com/index/inside-the-codex-sandbox/)约束本地命令能读写哪些目录、能否访问网络。[审批策略](https://learn.chatgpt.com/docs/agent-approvals-security)决定某个操作是否可以申请额外权限，以及由谁来确认。
+
+假设沙箱允许搜索仓库，但限制联网。前面用的是 `never`，联网受限时不会弹出申请窗口。换成按需审批（`on-request`），Codex 可以在需要下载测试依赖时请求授权。即使用户拒绝了这条命令，Codex 也可以继续分析本地代码，并在回答里注明哪些测试没能运行。
+
+这里还有一处容易忽略的区别。即使本地命令只能读文件，远程 MCP 服务仍然可能有写权限。部署平台需要自己校验用户、项目和允许执行的操作。`AGENTS.md` 里写的约定也代替不了这道权限检查。
+
+## 会话里保存了什么
+
+第一天查清了超时配置，第二天接着问「能补个测试，把这个优先级固定下来吗？」Codex 怎么知道「这个优先级」指的是什么？
+
+![同一条 Thread 里可以有多轮 Turn。每一轮中的提问、命令、文件变更和回答都能单独记录。](/figures/codex-harness/state.webp)
+
+在 Codex 里，整段对话叫 **Thread（会话）**。第一天的排查和第二天的补测试各占一个 **Turn（轮次）**。一轮里面的提问、命令、文件变更和回答分别叫 **Item（条目）**。
+
+这也是为什么界面上一条命令旁边已经打了勾，Codex 还在工作。结束的是一次搜索，下一步可能还要读文件、改测试，再跑一次命令。
+
+### 恢复会话与分叉
+
+本地运行时，Core 会把普通会话的历史保存在 [Codex 的数据目录](https://learn.chatgpt.com/docs/config-file/config-advanced)里，默认是 `~/.codex`，可以用 `CODEX_HOME` 指定其他位置。再次运行 `codex resume`，选中昨天的会话，就能接着问。
+
+如果团队还在讨论应该保留环境变量的优先级，还是统一改用配置文件，可以用 `codex fork` 从原对话分出一条新会话。两条会话都保留昨天的调查结果，后续的讨论分别保存。
+
+**分叉会话并不会复制工作目录。** 两个方案如果都要改代码，可以分别用 Git worktree 检出两份工作副本。否则一边改完，另一边读到的文件也会变。
+
+### 历史很长时，模型能读到多少
+
+模型一次能处理的内容有上限，这个上限叫上下文窗口。排查过程中读过的文件、测试输出和讨论都会占用它。随着会话变长，Core 可以压缩较早的内容，保留摘要，为后续工作腾出空间。
+
+因此，页面上能翻到昨天完整的测试输出，模型这次拿到的可能只有「环境变量优先」这条结论。要判断今天的版本有没有修好，最可靠的做法还是让 Codex 重新读当前文件，运行对应的测试。
+
+## 多个智能体怎么分工
+
+查一个配置项，沿着一条调用链读下去通常更快。假如同一个参数在服务端、部署脚本和测试里各写了一遍，这三处就可以分头看。
+
+在支持[子智能体](https://learn.chatgpt.com/docs/agent-configuration/subagents)的会话里，可以直接这样提要求。
+
+> 请并行启动两个子智能体。一个从启动入口查超时配置的读取顺序，另一个看部署模板和测试，找出哪些地方假设默认值是 30 秒。都只读文件。等两边回来，按证据列出一致和冲突的地方。
+
+主智能体把任务分别交出去，子智能体在各自的上下文里搜索和阅读，完成后把结论交回来。主智能体要做的，是判断两边说的是不是同一件事。
+
+比如，一边找到「配置文件默认 5 秒」，另一边找到「部署模板写了 30 秒」。结合前面读到的加载顺序，两个结果可以同时成立。接下来只要确认线上运行的版本是否采用了这份模板。
+
+这样分工，主会话只需收集两边的调查结论。代价是每个子智能体都要调用模型，也可能重复读到相同的文件。让两个智能体同时修改同一份配置时，还得提前分好各自能动的文件，或者隔离工作目录。
+
+## 从哪里接入 Codex
+
+![人在终端里直接使用 Codex。自动化任务可选 exec 或 SDK，自建交互界面也可以直接接入 App Server。](/figures/codex-harness/entry.webp)
+
+如果团队只想在每次提交时检查配置变更，可以从 [`codex exec`](https://learn.chatgpt.com/docs/non-interactive-mode) 开始。在仓库根目录运行下面的命令，Codex 做完这一项工作就退出。加上 `--json`，脚本还能逐行读取执行事件。
 
 ```bash wrap
 codex --ask-for-approval never exec --sandbox read-only \
   '项目启动时从哪里加载配置？请列出入口文件和调用顺序，不要读取密钥或修改文件。'
 ```
 
-这里用 `read-only` 限制本地命令写入文件。`never` 表示不向用户申请额外权限，原来的限制依然生效。命令虽在本机运行，模型仍可能收到相关代码和命令输出。
+在后端程序里创建会话、连续追问、读取流式结果，可以用官方的 [Python 或 TypeScript SDK](https://learn.chatgpt.com/docs/codex-sdk)。SDK 把连接和消息收发封装成语言里的方法。
 
-![人直接用 CLI，程序可选 SDK 或 exec，需要接管事件与审批时直连 App Server。](/figures/codex-harness/entry.webp)
+如果工作台要显示每条命令的状态，还允许用户在执行中补充要求、预览修改、批准或拒绝操作，可以直接接入 [App Server 协议](https://learn.chatgpt.com/docs/app-server)。后面的两个项目都用了这种方式。
 
-如果脚本只等一份结果，用 `exec` 就够了。想在程序里管理多轮对话，可以用官方的 [Python 或 TypeScript SDK](https://learn.chatgpt.com/docs/codex-sdk)。
+### 换成千问或 DeepSeek
 
-两个项目都选择直连 App Server，主要是因为用户会在任务执行到一半时介入。后端可以沿同一条连接收进度、追加指令，也可以在用户看过变更预览后，把审批决定发回去。
+换模型时，网站后端仍然用同一套协议和 App Server 通信。要改的是 Codex 请求模型服务时用的地址、模型名和凭据。
 
-## 换成千问或 DeepSeek
+这里的「兼容 OpenAI」要具体到接口。这个版本的 Codex 使用 [Responses API](https://learn.chatgpt.com/docs/config-file/config-reference)，只提供 `/chat/completions` 的服务不能直接用。要让前面的搜索循环跑完，模型和网关还得能处理[流式回复、工具调用和工具结果回传](https://learn.chatgpt.com/docs/enterprise/gateway-compatibility)。
 
-换模型要改哪一层？应用一直通过 JSON-RPC 和 App Server 通信。**真正向模型发请求的是 Codex**，在运行 Codex 的机器上改服务商配置就行，下面的 Python 和 Node.js 示例都可以照用。
-
-服务商标注「兼容 OpenAI」时，要留意它支持的具体接口。这个版本的 Codex 使用 [`wire_api = "responses"`](https://learn.chatgpt.com/docs/config-file/config-reference)。仅提供 `/chat/completions` 的服务无法直接接入。自建网关还需要支持[流式响应、工具调用和工具结果回传](https://learn.chatgpt.com/docs/enterprise/gateway-compatibility)。
-
-配置文件默认在 `~/.codex/config.toml`。以百炼为例，写下 `model_provider = "bailian"`，Codex 就会去读 `[model_providers.bailian]`，从中找到服务地址和存放密钥的环境变量名。`model` 用来选具体模型。`base_url` 填基础地址即可，Codex 会自己拼上 `/responses`。
+下面两种配置任选一种，写进执行机上的 `~/.codex/config.toml`。后端服务如果用独立账号运行，配置和环境变量也要放在这个账号能读到的地方。
 
 ::folding{title="千问 · 阿里云百炼配置"}
 下面使用北京地域的按量计费接口。把 `{WorkspaceId}` 换成百炼业务空间 ID，并设置 `DASHSCOPE_API_KEY` 环境变量。
@@ -147,26 +271,30 @@ wire_api = "responses"
 ```
 ::
 
-如果后端由独立的系统账号启动，`~` 指的是服务账号的主目录。只有在这个进程的环境里也设置了对应的密钥，网页发起的调用才能用上这份配置。
+## App Server 实战，用 Python 和 Node.js 接入
 
-## Python 和 Node.js 怎么接入
+后端运行 `codex app-server --listen stdio://`，就能启动一个双向收发消息的子进程。本机用这种方式连接，无需开放端口。下面两份客户端都在代码里启动它。
 
-![Python 通过 asyncio 启动子进程，Node.js 通过 spawn 启动子进程。两边共用 stdio 上的 JSON-RPC 协议。](/figures/codex-harness/clients.webp)
+![Python 用 asyncio，Node.js 用 spawn 启动子进程。后端往标准输入写请求，从标准输出读答复和事件。](/figures/codex-harness/clients.webp)
 
-[下载示例客户端](/examples/codex-harness/clients.zip)。Python 3.10+ 或 Node.js 18+ 任选一种。两份示例都只用标准库，直接启动 `codex app-server`。
+### 在自己的仓库里跑一轮
 
-要直接运行示例，在解压后的 `clients` 目录打开终端，先记下脚本的位置，再切换到目标仓库。
+[下载 Python 和 Node.js 示例客户端](/examples/codex-harness/clients.zip)，解压后进入 `clients` 目录。两份示例只用标准库，任选 Python 3.10+ 或 Node.js 18+。运行前先按前面的步骤装好 Codex、配置模型。
 
 ```bash
 CLIENTS="$PWD"
 cd "/你的项目绝对路径"
+
+# 任选一条
+python3 "$CLIENTS/demo.py"
+node "$CLIENTS/demo.mjs"
 ```
 
-用 Python 运行 `python3 "$CLIENTS/demo.py"`，用 Node.js 运行 `node "$CLIENTS/demo.mjs"`。脚本留在下载目录，Codex 读的是当前仓库。
+两个入口问的都是「项目启动时从哪里加载配置」。脚本留在下载目录，Codex 读取的是你刚切换到的项目。终端最后会打印一份答复。
 
-### 把调用放进项目
+### 把第一次提问和追问放进同一条会话
 
-下载包里的 `demo.py` 和 `demo.mjs` 分别展示了两种调用方式。移到自己项目时，把 `client.py` 或 `client.mjs` 放在调用它的代码旁边。`run_turn` 和 `runTurn` 是示例封装的函数，负责启动子进程、收发协议消息，并在这一轮结束后关闭进程。
+要接入自己的项目，把下载包里的 `client.py` 或 `client.mjs` 放到调用它的文件旁边。下面在第一次答复后多问了一句。
 
 ::tab
 ---
@@ -174,180 +302,145 @@ tabs: [Python, Node.js]
 active: 1
 ---
 #tab1
-```python [demo.py] wrap
+```python [ask.py] wrap
 import asyncio
 from pathlib import Path
 from client import run_turn
 
 
 async def main():
-    result = await run_turn(
+    workspace = Path.cwd()
+    first = await run_turn(
         "项目启动时从哪里加载配置？请列出入口文件和调用顺序，不要读取密钥或修改文件。",
-        cwd=Path.cwd(),
+        cwd=workspace,
     )
-    print(result["text"])
+    print(first["text"])
+
+    reply = await run_turn(
+        "如果环境变量和配置文件都设置了请求超时，哪个优先？请给出代码位置。",
+        cwd=workspace,
+        thread_id=first["threadId"],
+    )
+    print(reply["text"])
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-在 FastAPI 的异步路由里直接 `await run_turn(...)` 就行。只有像这里这样单独跑脚本，才需要最外层的 `asyncio.run`。
+在 FastAPI 的异步路由里，直接 `await run_turn(...)` 即可。这里的 `asyncio.run` 用来单独运行脚本。
 
 #tab2
-```javascript [demo.mjs] wrap
+```javascript [ask.mjs] wrap
 import { runTurn } from "./client.mjs";
 
-const result = await runTurn({
+const workspace = process.cwd();
+const first = await runTurn({
   prompt: "项目启动时从哪里加载配置？请列出入口文件和调用顺序，不要读取密钥或修改文件。",
-  cwd: process.cwd(),
+  cwd: workspace,
 });
-console.log(result.text);
-```
+console.log(first.text);
 
-在 NestJS 里可以把这段调用放到服务方法中。如果项目用 CommonJS，可以在异步方法里用 `await import("./client.mjs")` 加载客户端。
-::
-
-`cwd` 决定 Codex 在哪里工作。命令行里刚切换到目标仓库，用当前目录正合适。换成 Web 服务，`process.cwd()` 或 `Path.cwd()` 很可能指向后端自己的目录。此时应该由后端根据用户选择的项目核对访问权限，找到仓库在执行机上的绝对路径，传给 `cwd`。
-
-### 再追问一句
-
-找到了配置入口，接下来还想知道环境变量和文件里的配置谁优先。这个问题可以在原来的会话里另开一轮。
-
-示例函数返回的 `text` 是完整答复，`threadId` 标识会话，`turnId` 标识这一轮。追问时把上一次的 `threadId` 传回去，工作目录也保持不变。
-
-```python [Python · 在 main 内继续提问] wrap
-reply = await run_turn(
-    "同一个配置项在环境变量和文件里都有定义，哪个优先？",
-    cwd=Path.cwd(),
-    thread_id=result["threadId"],
-)
-print(reply["text"])
-```
-
-```javascript [Node.js · 在同一会话中追问] wrap
 const reply = await runTurn({
-  prompt: "同一个配置项在环境变量和文件里都有定义，哪个优先？",
-  cwd: process.cwd(),
-  threadId: result.threadId,
+  prompt: "如果环境变量和配置文件都设置了请求超时，哪个优先？请给出代码位置。",
+  cwd: workspace,
+  threadId: first.threadId,
 });
 console.log(reply.text);
 ```
 
-追问时示例会启动一个新的 App Server 进程。只要它能读到原先的会话记录，就能沿用第一次问答的内容。
+在 NestJS 里可以把这段调用放进服务方法。CommonJS 项目可以在异步方法里用 `await import("./client.mjs")` 加载客户端。
+::
 
-### 接收进度和中断任务
+`run_turn` 和 `runTurn` 是下载包封装的函数。每次调用都会启动一个 App Server 子进程，等一轮结束就关闭。第二次调用带上第一次返回的 `threadId`，新进程就能从原来的会话历史接着聊。两次调用的 `threadId` 相同，`turnId` 不同。
 
-示例里两个函数都可以传入进度回调。Python 的参数叫 `on_event`，Node.js 叫 `onEvent`。回调收到 `started` 时能拿到会话和轮次 ID，`command` 表示一条命令开始执行，`delta` 则带回一段新增文字。
+把脚本搬进后端时，最先要换的是 `cwd`。脚本的当前目录是你刚选的仓库，Web 服务的当前目录通常是后端自己的目录。应该由后端核对用户和项目权限，再把执行机上的仓库绝对路径传进去。恢复时，执行进程还要能读到原来的会话记录。
 
-如果页面需要「停止」按钮，可以给每次调用单独准备一个停止信号。
+**下载示例默认只读，拒绝额外授权，单轮超时 120 秒。** 它会回传进度，也支持中断。要给用户弹出交互式审批窗口，或者在执行途中补充指令，需要继续处理下面的协议消息。
 
-- Python 创建 `stop = asyncio.Event()`，调用时传入 `stop=stop`。用户点停止后，在原事件循环里调用 `stop.set()`。
-- Node.js 创建 `const controller = new AbortController()`，调用时传入 `signal: controller.signal`。停止时调用 `controller.abort()`。
+### 一轮任务里有哪些消息
 
-这两个示例都以只读方式运行，遇到额外授权会拒绝。后面提到的交互式审批和运行中追加指令，需要应用直接处理相应的协议消息。
+Python 用 `asyncio.create_subprocess_exec`，Node.js 用 `spawn`。连接建好后，后端往子进程的标准输入写入一行 JSON，再持续读取它的标准输出。双方按 [App Server 协议](https://github.com/openai/codex/blob/rust-v0.181.0-alpha.22/codex-rs/app-server/README.md)交换请求、响应和通知。
 
-## 页面上的进度从哪里来
+![后端发起一轮任务，App Server 推送进度，也能反过来请求审批。后端用原请求编号回传决定。](/figures/codex-harness/duplex.webp)
 
-查配置时，搜索和读文件都可能产生输出。前端要把它们放回各自的命令卡片，还要把最后的回答放进同一轮对话里。
+| 时机 | 协议消息 | 后端做什么 |
+| --- | --- | --- |
+| 每次建立连接 | `initialize` → `initialized` | 先发初始化请求，收到成功响应后再发就绪通知 |
+| 新建或继续对话 | `thread/start` 或 `thread/resume` | 保存新会话编号，或用原编号恢复 |
+| 提交问题 | `turn/start` | 记下本轮编号，这时还没有最终答案 |
+| 命令开始 | `item/started` | 为 `commandExecution` 类型的条目创建命令卡片 |
+| 回答逐步生成 | `item/agentMessage/delta` | 按条目编号追加文字 |
+| 一条消息或命令结束 | `item/completed` | 用完整记录更新原来的条目 |
+| 本轮结束 | `turn/completed` | 查看 `params.turn.status`，区分完成、失败和中断 |
 
-![Thread 包含多个 Turn，一个 Turn 又包含用户消息、命令、回复或文件变更等 Item。](/figures/codex-harness/state.webp)
+一条连接上可能同时有几个会话的消息。后端用 `threadId` 找对话，用 `turnId` 找这一轮，再按条目编号更新命令或回答。流式文字已经显示过，收到完整回答时就替换对应气泡的内容，否则同一段话会出现两遍。
 
-App Server 发来的通知带有相应的编号。后端用 `threadId` 找到对话，用 `turnId` 定位这一轮，再按 `itemId` 更新具体条目。即使两条命令的输出交替到达，页面也能分开显示。
+下载包把常用进度简化成三个回调事件。给 Python 传入 `on_event`，或给 Node.js 传入 `onEvent`，就能在 `started` 时拿到会话和轮次编号，在 `command` 时拿到命令条目编号，在 `delta` 时拿到新增文字。要显示命令原文和退出状态，还要把对应的原始条目传给页面。
 
-### 从握手到一轮结束
+### 为什么审批时要一直读消息
 
-Python 客户端用 `asyncio.create_subprocess_exec` 启动 App Server，Node.js 用 `spawn`。连接建立后，客户端先发 `initialize` 介绍自己，等到成功响应后再发 `initialized` 通知。这两步叫握手，每条连接只做一次。
+后端发出请求，接着读到的那行 JSON 可能是刚才的答复，也可能是另一条命令的进度，甚至是 App Server 在反过来问用户能不能执行某个操作。
 
-![启动请求由客户端发出，进度通知和审批请求从 App Server 返回。客户端沿原连接回传决定。](/figures/codex-harness/duplex.webp)
+- 只有 `method`、没有 `id` 的是通知，比如新生成的一段文字。
+- 同时有 `method` 和 `id` 的是服务端请求，需要用原来的 `id` 答复。
+- 有 `id`，还带有 `result` 或 `error` 的是对先前请求的响应。
 
-前面调用一次 `run_turn` 或 `runTurn`，背后就有一连串这样的消息。下表里的方法名都出现在 JSON 的 `method` 字段里。
+例如，命令审批请求 `item/commandExecution/requestApproval` 的编号是 `7`。用户点了「拒绝这条命令」，后端就在原连接上写回下面这一行。
 
-| 应用里的动作 | App Server 协议 |
-| --- | --- |
-| 打开新对话 | 发送 `thread/start`，保存返回的会话 ID |
-| 接着旧对话聊 | 发送 `thread/resume`，带上原会话 ID |
-| 发送问题 | 发送 `turn/start`，保存返回的轮次 ID |
-| 显示正在执行的命令 | 收到 `item/started`，条目类型为 `commandExecution` |
-| 逐段显示回答 | 收到 `item/agentMessage/delta`，把新增文字追加到对应消息 |
-| 更新某条记录 | 收到 `item/completed`，用完整条目更新这一项 |
-| 显示本轮结果 | 收到 `turn/completed`，读取 `params.turn.status` |
+```json
+{"id":7,"result":{"decision":"decline"}}
+```
 
-页面上同一段回答出现两遍，往往是因为前面已经逐段显示了文字，收到 `item/completed` 时又把完整答复追加了一遍。处理最后这条消息时，应该用完整文本替换对应气泡里的内容。
+这个 `7` 标识的是审批请求。等人确认时，读消息的循环仍要继续工作，其他会话可能正在输出。页面可以按请求给出的 `availableDecisions` 显示选项。在[命令审批](https://learn.chatgpt.com/docs/app-server#approvals)里，`decline` 拒绝这条命令，`cancel` 还会中断本轮。
 
-还有两个时间点容易混淆。`turn/start` 的响应只表示任务已受理。等到对应轮次的 `turn/completed`，才能从 `params.turn.status` 看出这轮是完成（`completed`）、失败（`failed`）还是被中断（`interrupted`）。[App Server 协议文档](https://learn.chatgpt.com/docs/app-server)列出了各类事件的字段。
-
-### 审批消息为什么要单独处理
-
-后端向 App Server 发出请求后，读到的下一条消息未必是答复。它可能是某条命令的新输出，也可能是 Codex 在等用户批准一次操作。
-
-| 收到的字段 | 客户端的处理方式 |
-| --- | --- |
-| `id` 和 `result` 或 `error` | 根据请求编号找到原来的调用 |
-| 有 `method`，没有 `id` | 这是进度通知，更新界面即可 |
-| 同时有 `method` 和 `id` | 这是 App Server 发来的请求，处理后用原编号答复 |
-
-以前面那条需要联网的命令为例。App Server 发来的命令审批请求叫 `item/commandExecution/requestApproval`，它有自己的 `id`。假设编号是 `7`，用户选择「拒绝这条命令」，后端就沿原连接发回 `{"id":7,"result":{"decision":"decline"}}`。这个 `7` 来自审批请求，和会话编号、轮次编号无关。等用户决定的这段时间，后端仍要继续读其他消息。
-
-在这类[命令审批](https://learn.chatgpt.com/docs/app-server#approvals)里，`decline` 让本轮继续，`cancel` 则会同时中断本轮。如果请求给出了 `availableDecisions`，页面按它列出的选项显示按钮。
-
-命令审批和文件变更审批都用 `decision` 表达决定。[MCP 工具发来的交互请求](https://learn.chatgpt.com/docs/app-server#mcp-server-elicitation-requests)还可能要求用户填写表单或打开一个链接，答复用的是 `action`。如果把所有请求都做成同一种审批弹窗，表单里需要的信息就没法传回去。
+[MCP 服务发来的交互请求](https://learn.chatgpt.com/docs/app-server#mcp-server-elicitation-requests)还可能要求填写表单或打开链接。它用 `mcpServer/elicitation/request` 发来，答复用 `action`，不能直接套用上面的命令审批格式。
 
 ### 追加指令、排队和停止
 
-![turn/start 发起工作，turn/steer 在运行中追加输入，turn/interrupt 请求中断。最终结果看 turn/completed。](/figures/codex-harness/control.webp)
+![turn/start 发起一轮工作，turn/steer 补充当前要求，turn/interrupt 请求中断。最终状态看 turn/completed。](/figures/codex-harness/control.webp)
 
-Codex 还在查配置，用户补了一句「只看生产环境」。这时用 `turn/steer` 把限制条件加到当前轮次，带上 `expectedTurnId` 指定要补充的那一轮。即使输入晚到了，服务端也能识别出这条指令已经过期。
+「只查生产环境」和「查完以后补一个测试」都能从同一个输入框发出去，后端的处理方式却不同。
 
-如果用户说的是「分析完再写一份迁移方案」，两件事就有先后顺序。需要排队时，应用要等当前轮次结束再发 `turn/start`。[这个版本的启动协议](https://github.com/openai/codex/blob/rust-v0.181.0-alpha.22/codex-rs/app-server-protocol/schema/typescript/v2/TurnStartParams.ts)允许把运行期间收到的新输入交给当前轮次，连续发送两次启动请求并不能保证顺序。
+**补充当前要求**用 `turn/steer`。带上 `expectedTurnId`，可以避免一条迟到的消息落进下一轮。
 
-点「停止」时，后端用 `threadId` 和 `turnId` 指定目标，发出 `turn/interrupt`。请求被受理时，页面可以显示「正在停止」。等这一轮的状态变成 `interrupted`，再显示「已停止」。
+**排到下一轮**，由应用先把消息排队，当前轮次结束后再发 `turn/start`。在[这个版本](https://github.com/openai/codex/blob/rust-v0.181.0-alpha.22/codex-rs/app-server-protocol/schema/typescript/v2/TurnStartParams.ts)里，执行期间再次发送 `turn/start`，新输入有可能被送进正在执行的轮次。
 
-## 会话历史存在哪里
+**请求停止**用 `turn/interrupt`，指定 `threadId` 和 `turnId`。页面收到中断请求回执时可以显示「正在停止」，等最终状态为 `interrupted` 再显示「已停止」。
 
-前面的两个脚本每次答完就退出，下一次还能接着聊，靠的是 Codex Core 保存在磁盘上的会话历史。本机默认存放在 [`CODEX_HOME`](https://learn.chatgpt.com/docs/config-file/config-advanced) 下，通常是 `~/.codex`。创建会话时如果设置了 `ephemeral: true`，这条临时会话就不能靠 ID 在下次启动时恢复。
+| 接入示例 | 调用前创建 | 调用时传入 | 点击停止时调用 |
+| --- | --- | --- | --- |
+| Python | `stop = asyncio.Event()` | `stop=stop` | `stop.set()` |
+| Node.js | `const controller = new AbortController()` | `signal: controller.signal` | `controller.abort()` |
 
-开发平台通常有自己的会话列表。侧栏里只该出现当前用户有权查看的对话。如果用 `thread/list` 查询 Codex 的记录，后端还要根据用户、项目和会话的对应关系筛选结果。
+### 重新打开页面，先读历史还是恢复会话
 
-### 看历史和继续聊
+用户点开昨天的对话，可能只是想找一条命令。用 `thread/read` 取会话信息，再用 `thread/turns/list` 分页读轮次就够了。前者默认不展开历史，返回 `turns: []` 也不能据此判断会话为空。
 
-点开一段旧对话时，`thread/read` 可以读取会话的基本信息，`thread/turns/list` 用于分页加载具体轮次。前者默认不展开历史，所以即使返回 `turns: []`，这条会话也可能有很多页内容。
-
-等用户真正发出追问，再调用 `thread/resume`。如果页面已经加载过历史，可以传 `excludeTurns: true`，省去这次响应里的重复内容。
-
-这里要分清关掉页面和结束进程。浏览器断开后，只要后端保留着任务和连接，Codex 就可以继续工作。要是执行命令的进程已经退出，恢复会话只能找回对话，跑到一半的命令不会从断点接着执行。[重新加入运行中的会话](https://github.com/openai/codex/blob/rust-v0.181.0-alpha.22/codex-rs/app-server/README.md#rejoining-a-running-thread)时，页面还要借助历史记录补齐断线期间遗漏的消息。
-
-### 会话分叉和上下文压缩
-
-找到配置加载逻辑后，如果有两种改法值得分别讨论，可以把会话分叉。`thread/fork` 可以从原来的历史分出另一条会话，两边后续的讨论各自保存。分叉复制的是对话记录，两条会话如果还在改同一份文件，修改仍然会互相影响。
-
-对话越长，早先的文件和命令输出就越占空间。模型每次能接收的信息量有上限，称为上下文窗口。宿主可以调用 [`thread/compact/start`](https://learn.chatgpt.com/docs/app-server#trigger-thread-compaction)，让 Core 把较早的信息整理成摘要。用户依然可以在页面上翻到原文，模型下一次读到的却可能只有摘要。
+等用户发出追问，再用 `thread/resume` 恢复会话。页面已经加载过历史时，可以传 `excludeTurns: true`，避免重复接收。前面提到的会话分叉和主动压缩上下文，对应 `thread/fork` 和 `thread/compact/start`。如果创建时设置了 `ephemeral: true`，会话不会持久化，进程退出后就无法靠编号恢复。
 
 ## 两个项目里的接入取舍
 
-前面的脚本跑完一轮就退出了。在下面两个项目中，后端还要把一次执行和产品里的对话、页面操作关联起来。比如用户点「发送」和点「批准」，浏览器发出了两次 HTTP 请求，后端却要把它们送到同一条 Codex 会话里。
+### Python 和 FastAPI 工作台为什么要存两份记录
 
-### Python 和 FastAPI 工作台里的两份记录
+一个带编辑器的工作台里，Codex 给用户写了一份草稿。用户采纳其中一半，自己又改了三行。第二天打开页面，应该显示哪个版本？
 
-在这个工作台里，用户可以一边和智能体讨论，一边编辑草稿。举个例子，Codex 给出了一段建议，用户采纳其中一半，又自己改了几行。第二天打开页面，用户想看到的是最后编辑的版本。只调用 `thread/resume`，能拿回 Codex 当时的建议，却拿不回用户在编辑器里改过的几行字。
+如果只恢复 Codex 会话，拿回的是当时的建议。用户在编辑器里改过的那三行，Codex 从来没见过。这个工作台因此保留了两份记录。**Core 保存对话和工具历史，工作台保存用户编辑后的草稿和页面快照。** 用户再说「把第二段缩短一点」时，仅凭会话历史就会改错版本。后端需要把当前草稿一并发过去。
 
-工作台因此保留了两份用途不同的记录。**应用管理草稿和业务会话的快照，Codex Core 保存原生对话历史。** 快照记录页面要展示的状态，原生历史供 Codex 继续推理。FastAPI 后端还可以通过 App Server 恢复或分叉会话，在对话变长时主动请求压缩上下文。
+同样的分工也体现在审批上。FastAPI 通过 SSE（服务器发送事件）把进度和操作预览推给 React 页面。用户点确认后，浏览器另发一次 HTTP 请求。后端核对操作者和待审批的操作，再沿着原来的 App Server 连接回传决定。业务工具执行时也会检查用户在当前工作区的权限。
 
-审批也有类似的分工。用户在 React 页面里先看到变更预览，再决定是否批准。FastAPI 通过 SSE（服务器发送事件）把进度推给页面。SSE 只能从后端往浏览器发送消息，所以用户点确认后，页面会再发一次 HTTP 请求。需要答复 Codex 的审批，由后端沿原来的 JSON-RPC 连接回传。业务 MCP 工具执行时，还会独立检查当前用户的工作区权限。
+在本机运行时，Python 后端直接启动 App Server。放到远程执行时，由执行机上的服务准备隔离环境、启动子进程。两种部署下，读写子进程标准输入输出的程序都和 Codex 在同一台机器上。
 
-这套工作台既能在本机运行，也能把任务交给远程执行服务。本机模式由 Python 后端直接拉起 App Server，远程模式由执行机上的服务负责启动进程和隔离环境。两边都通过 stdio 连接各自机器上的 App Server，处理会话和审批用的是同一套协议。
+### Node.js 和 NestJS 平台怎样找到正在执行的任务
 
-### Node.js 和 NestJS 平台里的会话映射
+另一个平台允许用户选择不同的智能体。NestJS 后端先根据用户权限选好模型、技能和工具，再为任务分配执行环境。它通过 `@openai/codex` 拿到可执行文件，由自己封装的适配层启动 App Server，直接收发协议消息。
 
-另一个项目允许用户选择不同的智能体。平台管理每个智能体可用的模型、Skill 和 MCP 工具，按用户角色控制访问权限。任务需要远程执行时，平台还负责分配沙箱和续期。这里的沙箱是承载任务的执行环境，里面的本地命令还要遵守 Codex 自己的沙箱策略。
+接入时有个细节很容易漏掉。平台知道业务对话对应哪个 `threadId`，能接着聊昨天的问题，却不一定能把「只查生产环境」送到正在工作的智能体手里。
 
-项目通过 `@openai/codex` 获得可执行文件。NestJS 后端单独封装了一层适配代码，启动 `codex app-server --listen stdio://` 后，直接收发 JSON-RPC 消息。模型调用、工具循环和[子智能体调度](https://learn.chatgpt.com/docs/agent-configuration/subagents)仍由 Codex Core 负责。
+**继续一段旧对话，需要找到会话历史。** 如果远程沙箱会被回收，想保留的历史就要放在能跨任务保存的位置。恢复前，后端还要核对会话和工作区的归属。
 
-适配层把产品里的对话编号和 Codex 的 `threadId` 对应起来。用户看见的是同一个输入框，后端要根据上一轮是否结束，决定这条消息往哪里发。
+**干预正在运行的任务，需要找到持有连接的执行进程。** 用户刷新页面后，后端可以帮新页面[重新加入运行中的会话](https://github.com/openai/codex/blob/rust-v0.181.0-alpha.22/codex-rs/app-server/README.md#rejoining-a-running-thread)，补齐期间错过的消息。原进程已经退出时，重新打开历史也无法让一条中途停掉的命令接着运行。
 
-- **执行中补一句话**，后端得找到持有原连接的执行进程，把 `turn/steer` 发给正在进行的轮次。新启动一个进程，即使知道会话 ID，也接管不了原进程中正在跑的命令。
-- **隔天继续聊**，后端根据业务对话编号找到对应的 `threadId`，在能读到原历史的执行环境里恢复会话，再发起新的一轮。如果沙箱会在任务结束后回收，就得把需要保留的历史放在沙箱之外。
+平台还会给有写入操作的业务请求分配编号、保存回执。这样即使连接中断，用户再次提交时，后端也能按原编号查询执行结果，避免重复写入。
 
-还有一种状态，两条路径都解决不了。假如外部工具已经写入数据，连接却在结果返回之前断开，用户再点一次，会不会写两遍？
-
-这个项目把操作回执和防止重复执行的逻辑放在业务系统里。重试时可以按原操作编号查找结果。恢复对话能找回当时讨论过什么，至于那次写入到底有没有生效，得由真正执行写入的系统给出答案。
+回到那 30 秒。如果查到运行中的版本确实设置了 `REQUEST_TIMEOUT=30`，就能解释配置文件里的 5 秒为什么没生效。调整部署变量后，再看一次新进程的启动日志。看到 `request timeout: 5`，才知道这次修改生效了。
