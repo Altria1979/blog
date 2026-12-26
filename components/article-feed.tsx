@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { blogConfig } from "@/blog.config";
 import type { Post } from "@/lib/posts";
-import { articlePage, paginationItems } from "@/lib/article-feed";
+import { articleFeedTitle, articlePage, paginationItems } from "@/lib/article-feed";
 import { formatDate } from "@/lib/format";
 import { Icon } from "./icon";
 import { FeaturedCarousel } from "./featured-carousel";
@@ -36,6 +37,11 @@ export function ArticleFeed({
       (!tag || post.tags.includes(tag)),
   );
   const { page, pageCount, start, end } = articlePage(filtered.length, params.get("page"));
+  const title = filtered.length ? articleFeedTitle(locale, blogConfig.title, { category, tag, page }) : t.noArticles;
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
 
   useEffect(() => {
     function closeCategoryMenu(event: PointerEvent | KeyboardEvent) {

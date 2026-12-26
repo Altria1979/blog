@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import { blogConfig } from "@/blog.config";
+import { articleFeedTitle } from "@/lib/article-feed";
 import { getCategories, getPosts } from "@/lib/posts";
 import { ArticleFeed } from "@/components/article-feed";
 import type { Locale } from "@/lib/i18n";
@@ -24,8 +26,11 @@ export default function HomePage({ locale = "zh" }: { locale?: Locale }) {
     wordCount: post.wordCount,
   }));
   return (
-    <Suspense fallback={<div className="feed-loading">{getPageMessages(locale).home.loading}</div>}>
-      <ArticleFeed posts={summaries} categories={getCategories(undefined, locale)} />
-    </Suspense>
+    <>
+      <title>{articleFeedTitle(locale, blogConfig.title)}</title>
+      <Suspense fallback={<div className="feed-loading">{getPageMessages(locale).home.loading}</div>}>
+        <ArticleFeed posts={summaries} categories={getCategories(undefined, locale)} />
+      </Suspense>
+    </>
   );
 }

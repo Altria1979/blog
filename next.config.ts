@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { blogConfig } from "./blog.config";
 import { defaultHomeLocale, localePath, locales } from "./lib/i18n";
 import { imageRemotePatterns } from "./lib/image-assets";
 
@@ -20,7 +19,7 @@ const nextConfig: NextConfig = {
         permanent: false,
       })),
       { source: "/", destination: localePath("/", defaultHomeLocale), permanent: false },
-      { source: "/favicon.ico", destination: blogConfig.avatar, permanent: false },
+      { source: "/favicon.ico", destination: "/icon", permanent: false },
     ];
   },
   // Inlined into the build; page refreshes and server restarts do not reset it.

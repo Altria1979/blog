@@ -18,8 +18,6 @@ import "@/app/i18n.css";
 export function siteMetadata(locale: Locale): Metadata {
   return {
     metadataBase: new URL(blogConfig.url),
-    title: { default: blogConfig.title, template: `%s · ${blogConfig.title}` },
-    icons: { icon: blogConfig.avatar },
     description: siteDescriptions[locale], authors: [{ name: blogConfig.author }],
     alternates: { types: { "application/rss+xml": localePath("/rss.xml", locale) } },
   };

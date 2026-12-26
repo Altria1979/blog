@@ -1,6 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { articlePage, paginationItems } from "../lib/article-feed.ts";
+import { articleFeedTitle, articlePage, paginationItems } from "../lib/article-feed.ts";
+
+test("the browser title follows the localized posts navigation and active filters", () => {
+  assert.equal(articleFeedTitle("zh", "Altria"), "文章 · Altria");
+  assert.equal(articleFeedTitle("en", "Altria"), "Posts · Altria");
+  assert.equal(articleFeedTitle("ja", "Altria"), "記事 · Altria");
+  assert.equal(articleFeedTitle("zh", "Altria", { category: "技术" }), "技术 · 文章");
+  assert.equal(articleFeedTitle("en", "Altria", { tag: "开源" }), "#Open source · Posts");
+  assert.equal(articleFeedTitle("ja", "Altria", { category: "技术", tag: "AI" }), "技術 · #AI · 記事");
+});
+
+test("the title reflects the displayed page, including after a filter resets pagination", () => {
+  const { page } = articlePage(12, "99");
+  assert.equal(articleFeedTitle("en", "Altria", { page }), "Page 2 · Posts");
+  assert.equal(articleFeedTitle("zh", "Altria", { category: "技术", page }), "技术 · 第 2 页 · 文章");
+  assert.equal(articleFeedTitle("ja", "Altria", { page }), "2 ページ目 · 記事");
+  assert.equal(articleFeedTitle("zh", "Altria", { page: 1 }), "文章 · Altria");
+});
 
 test("the feed fits ten articles before starting a second page", () => {
   for (const count of [0, 6, 10]) {
