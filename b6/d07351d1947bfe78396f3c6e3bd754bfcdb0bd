@@ -1,0 +1,38 @@
+components/article-feed.tsx
+  s_2d0d4c515e529e::t_377692ed9edea5 40-44
+  s_2d0d4c515e529e::t_5dcfa1d04cd3d2 7,9
+tests/article-feed.test.ts
+  s_2d0d4c515e529e::t_5dcfa1d04cd3d2 3,9-11,16-18
+  s_2d0d4c515e529e::t_37c883fe397459 5-8,12-15,19-20
+  s_2d0d4c515e529e::t_da8cd95a91a2ba 4
+lib/metadata.ts
+  s_2d0d4c515e529e::t_5dcfa1d04cd3d2 24,29-30
+  s_2d0d4c515e529e::t_90091b42ba6c75 31,38
+lib/article-feed.ts
+  s_2d0d4c515e529e::t_90091b42ba6c75 1-3,6-14,17
+  s_2d0d4c515e529e::t_5dcfa1d04cd3d2 15-16
+  s_2d0d4c515e529e::t_9ba2702c968cf2 18
+next.config.ts
+  s_2d0d4c515e529e::t_9df0f4c437d5e7 22
+app/icon.tsx
+  s_2d0d4c515e529e::t_9df0f4c437d5e7 1-19
+app/_pages/home.tsx
+  s_2d0d4c515e529e::t_5dcfa1d04cd3d2 2-3
+  s_2d0d4c515e529e::t_377692ed9edea5 29-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6d07351d1947bfe78396f3c6e3bd754bfcdb0bd",
+  "prompts": {},
+  "sessions": {
+    "s_2d0d4c515e529e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b19f-e7d7-73d1-9a90-a04b2e8342b1",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
