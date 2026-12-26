@@ -34,6 +34,13 @@
     "sha256": "81cdd103c2a8496bf0a5230b2607fac57809beda26dc99be8bb86e961cc4ea0a",
     "contentType": "image/webp"
   },
+  "/images/diary/2026-12-25-day-off/desk.webp": {
+    "width": 2048,
+    "height": 1536,
+    "bytes": 158726,
+    "sha256": "84b68713e109ec91061d7711bf1db4707a826124030d25a9bdd7c16b2d3e4cc6",
+    "contentType": "image/webp"
+  },
   "/images/diary/2026-12-25-day-off/lunch.webp": {
     "width": 2048,
     "height": 1536,
