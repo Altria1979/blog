@@ -238,6 +238,7 @@ button {
   color: var(--secondary);
   font-size: 12px;
   margin-top: 1px;
+  text-wrap: balance;
 }
 .search-trigger {
   display: flex;

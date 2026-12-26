@@ -1,3 +1,4 @@
+import type { Locale } from "./lib/i18n";
 import { defaultImageBaseUrl, imageBaseUrl } from "./lib/image-assets";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -6,7 +7,11 @@ const imageOrigin = imageBaseUrl();
 export const blogConfig = {
   title: "Altria",
   author: "Altria",
-  tagline: "总要有人去做的，不是吗？",
+  tagline: {
+    zh: "总要有人去做的，不是吗？",
+    en: "Someone has to do it, right?",
+    ja: "誰かがやらなきゃいけないんだよね？",
+  } satisfies Record<Locale, string>,
   description: "Altria 的个人博客，分享前端开发、技术探索和生活里的小事。",
   url: new URL(siteUrl).origin,
   established: "2026-09-30",

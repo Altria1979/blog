@@ -81,7 +81,7 @@ export function Sidebar({ posts, translations }: { posts: SearchPost[]; translat
         />
         <div>
           <strong>{blogConfig.title}</strong>
-          <span>{blogConfig.tagline}</span>
+          <span>{blogConfig.tagline[locale]}</span>
         </div>
       </Link>
   );
