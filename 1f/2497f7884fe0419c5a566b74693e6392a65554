@@ -1,0 +1,40 @@
+lib/traffic-service.ts
+  s_22c4bafc673513::t_2b48d76936900d 3,126
+app/globals.css
+  s_22c4bafc673513::t_1c50af8b457b08 477,493-513
+components/traffic-stats.tsx
+  s_22c4bafc673513::t_1c50af8b457b08 3,11-12,26-28,57,59,62-63,101-112
+  s_22c4bafc673513::t_018825272d3e7b 113
+tests/traffic-service.test.ts
+  s_22c4bafc673513::t_710eb8e1961314 440,446-448,469
+  s_22c4bafc673513::t_3da93c0a26a3c4 53,57,74,97,118,145,153,173
+README.md
+  s_22c4bafc673513::t_f95e28e9caed20 96,100,112
+lib/traffic-ranking.ts
+  s_22c4bafc673513::t_2b48d76936900d 10
+  s_22c4bafc673513::t_95a6650b5d75f3 11,26,40
+supabase/tests/traffic-region-top5.sql
+  s_22c4bafc673513::t_3da93c0a26a3c4 7,9-20,61-79,91
+tests/traffic-stats.test.ts
+  s_22c4bafc673513::t_710eb8e1961314 192,194,200-204,208-209,219
+lib/messages.ts
+  s_22c4bafc673513::t_1c50af8b457b08 18-19,50-51,80-81
+supabase/migrations/20261226090917_blog_traffic_country_top10.sql
+  s_22c4bafc673513::t_cdd77eb5cfdc43 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f2497f7884fe0419c5a566b74693e6392a65554",
+  "prompts": {},
+  "sessions": {
+    "s_22c4bafc673513": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b17b-f61d-7c21-993a-d82312cbd089",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
