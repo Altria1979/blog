@@ -1,0 +1,25 @@
+content/posts/en/2024-year-in-review.md
+  s_a55e439eadeb2b::t_0d3378142df2d7 7
+content/posts/2024-year-in-review.md
+  s_a55e439eadeb2b::t_0d3378142df2d7 7
+content/image-assets.json
+  s_a55e439eadeb2b::t_ec42af96a2e717 275-281
+content/posts/ja/2024-year-in-review.md
+  s_a55e439eadeb2b::t_0d3378142df2d7 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3955d31147d85c51ae136bef287a8246ade4d8b1",
+  "prompts": {},
+  "sessions": {
+    "s_a55e439eadeb2b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b42b-dab5-76a1-bf99-0a80b9372cc6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
