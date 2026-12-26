@@ -1,0 +1,21 @@
+blog.config.ts
+  s_9f7e7593a7e563::t_cb7637b822e56b 9
+README.md
+  s_9f7e7593a7e563::t_cb7637b822e56b 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ae57753f92d0c0c61871b008c6ad3a550f33466",
+  "prompts": {},
+  "sessions": {
+    "s_9f7e7593a7e563": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b29e-6fc9-7640-8176-b13f13e48607",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
