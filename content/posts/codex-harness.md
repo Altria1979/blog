@@ -5,7 +5,7 @@ description: 配置文件里写着 5 秒，服务启动时为什么仍然显示 
 date: 2026-12-25
 category: 技术
 tags: [Codex, Agent, Python, Node.js, MCP]
-cover: /figures/codex-harness/cover.webp
+cover: /images/posts/codex-harness/cover-c7e036ba.webp
 coverFilter: brightness(0.79) saturate(1.1)
 type: tech
 ---

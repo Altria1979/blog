@@ -5,7 +5,8 @@ description: 资料库里的文件名不能外发，助手怎样回答「Markdow
 date: 2026-12-26
 category: 技术
 tags: [DeepSeek, Agent, Cordis, Python, Node.js, MCP]
-cover: /figures/deepseek-harness/cover.webp
+cover: /images/posts/deepseek-harness/cover-9247e36a.webp
+coverPosition: top
 coverFilter: brightness(0.82) saturate(1.08)
 type: tech
 ---

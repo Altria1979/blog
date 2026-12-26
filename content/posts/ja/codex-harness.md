@@ -5,7 +5,7 @@ description: 設定ファイルには 5 秒と書いたのに、起動ログに�
 date: 2026-12-25
 category: 技术
 tags: [Codex, Agent, Python, Node.js, MCP]
-cover: /figures/codex-harness/cover.webp
+cover: /images/posts/codex-harness/cover-c7e036ba.webp
 coverFilter: brightness(0.79) saturate(1.1)
 type: tech
 locale: ja

@@ -5,7 +5,8 @@ description: ファイル名を外部に送らずに、アシスタントは「M
 date: 2026-12-26
 category: 技术
 tags: [DeepSeek, Agent, Cordis, Python, Node.js, MCP]
-cover: /figures/deepseek-harness/cover.webp
+cover: /images/posts/deepseek-harness/cover-9247e36a.webp
+coverPosition: top
 coverFilter: brightness(0.82) saturate(1.08)
 type: tech
 locale: ja

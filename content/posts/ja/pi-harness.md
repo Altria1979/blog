@@ -5,7 +5,7 @@ description: Pi では、一つの会話の中で複数の実装案を検討で�
 date: 2026-12-26
 category: 技术
 tags: [Pi, Agent, TypeScript, Node.js, Python, MCP]
-cover: /figures/pi-harness/cover.webp
+cover: /images/posts/pi-harness/cover-b4bb733d.webp
 coverFilter: brightness(0.8) saturate(1.05)
 type: tech
 locale: ja

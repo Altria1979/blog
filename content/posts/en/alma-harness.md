@@ -5,7 +5,8 @@ description: How does Alma put its own agent, Codex, and Claude Code on the same
 date: 2026-12-26
 category: 技术
 tags: [Alma, Agent, 多智能体, MCP, Python, Node.js]
-cover: /figures/alma-harness/cover.webp
+cover: /images/posts/alma-harness/cover-6d9cc9a2.webp
+coverPosition: top
 coverFilter: brightness(0.74) saturate(1.06)
 type: tech
 locale: en

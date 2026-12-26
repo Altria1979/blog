@@ -608,12 +608,40 @@
     "sha256": "df804e87c6a9436d56b73764b3a37f0fc00d0e3ee1f5527dc05a4d2d722519ff",
     "contentType": "image/webp"
   },
+  "/images/posts/alma-harness/cover-6d9cc9a2.webp": {
+    "width": 1920,
+    "height": 1174,
+    "bytes": 206520,
+    "sha256": "6d9cc9a2c6543711eb7431c83cfce6ca56d74873c821bc3f0c95fb3a10b21cc2",
+    "contentType": "image/webp"
+  },
+  "/images/posts/codex-harness/cover-c7e036ba.webp": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 187404,
+    "sha256": "c7e036bac0eca8017d5218d88fb91a3f6e77f7b8bd79ed784154f89e59a87f29",
+    "contentType": "image/webp"
+  },
+  "/images/posts/deepseek-harness/cover-9247e36a.webp": {
+    "width": 1920,
+    "height": 1315,
+    "bytes": 355708,
+    "sha256": "9247e36a315b8728a72e410ed84647ea71ffbc7519bfad80885660687bfacf35",
+    "contentType": "image/webp"
+  },
   "/images/posts/nextjs-blog/wallhaven-y8137x.jpg": {
     "width": 2048,
     "height": 1443,
     "bytes": 260011,
     "sha256": "f38550c2d5527c8771208442ea580bf0c9060be321c2fa1df629fdb7f43e38eb",
     "contentType": "image/jpeg"
+  },
+  "/images/posts/pi-harness/cover-b4bb733d.webp": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 219476,
+    "sha256": "b4bb733d87c8bdc59ba137729bfc0d1815ff11d2cb787a549fca99d1a6bf3e17",
+    "contentType": "image/webp"
   },
   "/images/sea.jpg": {
     "width": 1000,

@@ -19,6 +19,7 @@ export default function HomePage({ locale = "zh" }: { locale?: Locale }) {
     categories: post.categories,
     tags: post.tags,
     cover: post.cover,
+    coverPosition: post.coverPosition,
     type: post.type,
     featured: post.featured,
     recommend: post.recommend,
