@@ -643,6 +643,13 @@
     "sha256": "b4bb733d87c8bdc59ba137729bfc0d1815ff11d2cb787a549fca99d1a6bf3e17",
     "contentType": "image/webp"
   },
+  "/images/posts/sglang-voice-agent/wallhaven-jxeymq.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 301231,
+    "sha256": "760e50b56ed9dd4f71ce1b3081296d4182c2d602c4ce6ec1ad654cf79cfbf79a",
+    "contentType": "image/jpeg"
+  },
   "/images/sea.jpg": {
     "width": 1000,
     "height": 667,
