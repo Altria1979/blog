@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 704" width="2000" height="1408" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>Prompt 主出话流的超时与模型切换</title><desc>仅展示流中空闲和总时长超时。工具参数不计入可播报正文。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="704" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">Prompt 主出话流的超时与模型切换</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">仅展示流中空闲和总时长超时。工具参数不计入可播报正文。</text>
+<rect x="304" y="132" width="392" height="72" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="500" y="176" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">流中空闲或总时长超时</text>
+<path d="M500 204L500 253" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<rect x="239" y="255" width="522" height="75" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="500" y="300.5" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">已经下发可播放的文字了吗？</text>
+<path d="M500 330V371H253V415" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<path d="M500 330V371H747V415" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)"/>
+<rect x="266" y="350" width="108" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="320" y="375" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">尚未下发</text>
+<rect x="622" y="350" width="108" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="676" y="375" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="490">已经下发</text>
+<rect x="36" y="417" width="434" height="78" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="253" y="464" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">检查异常阈值与备选模型</text>
+<rect x="530" y="417" width="434" height="78" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="747" y="464" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="570">保留已发内容，停止旧流</text>
+<path d="M253 495L253 541" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<path d="M747 495L747 541" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#orange)"/>
+<rect x="36" y="543" width="434" height="85" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="253" y="580.5" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">满足条件时切换模型</text>
+<text x="253" y="611.5" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">未能切换时用补救话术收尾</text>
+<rect x="530" y="543" width="434" height="85" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="1.9"/>
+<text x="747" y="580.5" text-anchor="middle" font-size="24" fill="#ac500c" font-weight="570">不从头重播</text>
+<text x="747" y="611.5" text-anchor="middle" font-size="21" fill="#1e2f45" font-weight="450">根据已发内容和挂机状态收尾</text>
+<text x="500" y="675" text-anchor="middle" font-size="22" fill="#4b637e" font-weight="450">判断依据是服务端已下发的文字，电话侧此时未必已经播放。</text>
+</svg>

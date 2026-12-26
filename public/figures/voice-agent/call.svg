@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 795" width="2000" height="1590" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>外呼接入与开场时序</title><desc>级联外呼示例。拨号接口返回与网关临时响应的先后顺序可能变化。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="795" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">外呼接入与开场时序</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">级联外呼示例。拨号接口返回与网关临时响应的先后顺序可能变化。</text>
+<rect x="22" y="124" width="192" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="118" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">任务调度</text>
+<path d="M118 185V754" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="114" y="750" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="275" y="124" width="192" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="371" y="162" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">电话服务</text>
+<path d="M371 185V754" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="367" y="750" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="532" y="124" width="192" height="60" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="628" y="162" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">语音网关</text>
+<path d="M628 185V754" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="624" y="750" width="8" height="8" fill="#0c97ad" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="786" y="124" width="192" height="60" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="1.9"/>
+<text x="882" y="162" text-anchor="middle" font-size="24" fill="#6744bd" font-weight="570">对话服务</text>
+<path d="M882 185V754" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="878" y="750" width="8" height="8" fill="#8060df" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M118 240L371 240" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="118" cy="240" r="4" fill="#255fe2"/>
+<rect x="190.5" y="200" width="108" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="225" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">请求拨号</text>
+<path d="M371 298L628 298" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="298" r="4" fill="#13a06a"/>
+<rect x="450.56" y="258" width="97.88" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="283" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">INVITE</text>
+<path d="M371 344L118 344" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)" stroke-dasharray="7 7"/>
+<circle cx="371" cy="344" r="4" fill="#13a06a"/>
+<rect x="168.5" y="304" width="152" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="244.5" y="329" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">返回呼叫标识</text>
+<path d="M628 393L371 393" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)" stroke-dasharray="7 7"/>
+<circle cx="628" cy="393" r="4" fill="#0c97ad"/>
+<rect x="426.58000000000004" y="353" width="145.83999999999997" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="378" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">180 / 183</text>
+<path d="M628 455L371 455" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="628" cy="455" r="4" fill="#0c97ad"/>
+<rect x="422.07" y="415" width="154.85999999999999" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="440" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">200 OK 接听</text>
+<path d="M371 513L628 513" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="513" r="4" fill="#13a06a"/>
+<rect x="470.03" y="473" width="58.94" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="498" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">ACK</text>
+<rect x="222" y="536" width="556" height="50" fill="#eafaf1" stroke="#79d6a5" rx="8" stroke-width="1.4"/>
+<text x="500" y="569" text-anchor="middle" font-size="22" fill="#08764b" font-weight="500">建立或复用 RTP 会话，启动对话</text>
+<path d="M371 634L882 634" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="634" r="4" fill="#13a06a"/>
+<rect x="495.5" y="594" width="262" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="626.5" y="619" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">初始化对话，准备开场白</text>
+<path d="M882 690L371 690" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<circle cx="882" cy="690" r="4" fill="#8060df"/>
+<rect x="550.5" y="650" width="152" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="626.5" y="675" text-anchor="middle" font-size="22" fill="#6744bd" font-weight="490">返回开场话术</text>
+<path d="M371 738L628 738" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="371" cy="738" r="4" fill="#13a06a"/>
+<rect x="441.54" y="698" width="115.91999999999999" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="499.5" y="723" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">RTP 音频</text>
+</svg>

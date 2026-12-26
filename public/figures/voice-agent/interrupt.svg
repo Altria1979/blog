@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 754" width="2000" height="1508" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>用户打断后的两次处理</title><desc>以开启即时打断、支持轮次管理的 Prompt 级联链路为例。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="754" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">用户打断后的两次处理</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">以开启即时打断、支持轮次管理的 Prompt 级联链路为例。</text>
+<rect x="33" y="124" width="224" height="60" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="1.9"/>
+<text x="145" y="162" text-anchor="middle" font-size="24" fill="#194dbc" font-weight="570">用户</text>
+<path d="M145 185V713" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="141" y="709" width="8" height="8" fill="#255fe2" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="388" y="124" width="224" height="60" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="1.9"/>
+<text x="500" y="162" text-anchor="middle" font-size="24" fill="#05758f" font-weight="570">语音服务</text>
+<path d="M500 185V713" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="496" y="709" width="8" height="8" fill="#0c97ad" stroke="none" rx="4" stroke-width="1.8"/>
+<rect x="743" y="124" width="224" height="60" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="1.9"/>
+<text x="855" y="162" text-anchor="middle" font-size="24" fill="#08764b" font-weight="570">Prompt 出话</text>
+<path d="M855 185V713" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="7 7"/>
+<rect x="851" y="709" width="8" height="8" fill="#13a06a" stroke="none" rx="4" stroke-width="1.8"/>
+<path d="M855 235L500 235" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="855" cy="235" r="4" fill="#13a06a"/>
+<rect x="546.5" y="195" width="262" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="220" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">周六上门，下午两点……</text>
+<path d="M500 288L145 288" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="288" r="4" fill="#0c97ad"/>
+<rect x="246.5" y="248" width="152" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="273" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">周六上门……</text>
+<path d="M145 343L500 343" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="145" cy="343" r="4" fill="#255fe2"/>
+<rect x="268.5" y="303" width="108" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="328" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">等一下！</text>
+<rect x="35" y="367" width="930" height="50" fill="#fff6e8" stroke="#fac48a" rx="8" stroke-width="1.4"/>
+<text x="500" y="400" text-anchor="middle" font-size="22" fill="#ac500c" font-weight="500">中间结果满足打断条件，清理播放队列并使旧轮次失效</text>
+<path d="M855 470L500 470" stroke="#7991ab" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#gray)" stroke-dasharray="7 7"/>
+<circle cx="855" cy="470" r="4" fill="#7991ab"/>
+<rect x="579.5" y="430" width="196" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="455" text-anchor="middle" font-size="22" fill="#3b536d" font-weight="490">旧回复迟到，丢弃</text>
+<path d="M145 517L500 517" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#blue)"/>
+<circle cx="145" cy="517" r="4" fill="#255fe2"/>
+<rect x="246.5" y="477" width="152" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="322.5" y="502" text-anchor="middle" font-size="22" fill="#194dbc" font-weight="490">我想改到下午</text>
+<path d="M500 570L855 570" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#cyan)"/>
+<circle cx="500" cy="570" r="4" fill="#0c97ad"/>
+<rect x="568.5" y="530" width="218" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="555" text-anchor="middle" font-size="22" fill="#05758f" font-weight="490">句末文本和可用回执</text>
+<rect x="35" y="590" width="930" height="50" fill="#eafaf1" stroke="#79d6a5" rx="8" stroke-width="1.4"/>
+<text x="500" y="623" text-anchor="middle" font-size="22" fill="#08764b" font-weight="500">收到有效回执后，用估算的已播片段组装历史</text>
+<path d="M855 693L500 693" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15" marker-end="url(#green)"/>
+<circle cx="855" cy="693" r="4" fill="#13a06a"/>
+<rect x="590.5" y="653" width="174" height="34" fill="#f7fafe" stroke="none" rx="4" stroke-width="1.8"/>
+<text x="677.5" y="678" text-anchor="middle" font-size="22" fill="#08764b" font-weight="490">下午几点方便？</text>
+</svg>

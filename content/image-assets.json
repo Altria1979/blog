@@ -650,6 +650,13 @@
     "sha256": "760e50b56ed9dd4f71ce1b3081296d4182c2d602c4ce6ec1ad654cf79cfbf79a",
     "contentType": "image/jpeg"
   },
+  "/images/posts/voice-agent/cover-c07937e8.jpg": {
+    "width": 3508,
+    "height": 2480,
+    "bytes": 975663,
+    "sha256": "c07937e8ae2593e74f4985e90298aecfabf33e2b12aed8b652034dd58188b51d",
+    "contentType": "image/jpeg"
+  },
   "/images/sea.jpg": {
     "width": 1000,
     "height": 667,

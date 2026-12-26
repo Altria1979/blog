@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 1040" width="2000" height="2080" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title>级联语音的 LLM 预生成架构</title><desc>待验证方案。先用于无工具的 Prompt 对话，图中为拟定的实验阈值。</desc>
+<defs>
+<marker id="blue" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#255fe2"/></marker>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#13a06a"/></marker>
+<marker id="cyan" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#0c97ad"/></marker>
+<marker id="orange" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#e78122"/></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#8060df"/></marker>
+<marker id="gray" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 0 12 6 0 12 3 6Z" fill="#7991ab"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="1040" fill="#f7fafe" stroke="none" rx="0" stroke-width="1.8"/>
+<text x="36" y="53" text-anchor="start" font-size="34" fill="#1e2f45" font-weight="600">级联语音的 LLM 预生成架构</text>
+<text x="37" y="91" text-anchor="start" font-size="22" fill="#4b637e" font-weight="420">待验证方案。先用于无工具的 Prompt 对话，图中为拟定的实验阈值。</text>
+<rect x="336" y="117" width="328" height="58" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="500" y="155" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">用户实时音频 · PCM</text>
+<path d="M500 176V192" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/>
+<path d="M500 192H367V210" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M500 192H754V210" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<rect x="224" y="212" width="286" height="58" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="367" y="250" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">流式 ASR</text>
+<rect x="628" y="212" width="252" height="58" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="2.2"/>
+<text x="754" y="250" text-anchor="middle" font-size="27" fill="#05758f" font-weight="590">本地 VAD</text>
+<path d="M367 271V330" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/>
+<rect x="267" y="280" width="200" height="39" fill="#f7fafe" stroke="none" rx="5" stroke-width="1.8"/>
+<text x="367" y="308" text-anchor="middle" font-size="25" fill="#194dbc" font-weight="535">中间稿 Partial</text>
+<path d="M367 330H240V351" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M367 330H494V351" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M754 271V351" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#cyan)"/>
+<rect x="130" y="353" width="220" height="88" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="240" y="389" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">文本稳定</text>
+<text x="240" y="422" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">至少 100 毫秒</text>
+<rect x="368" y="353" width="252" height="88" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="2.2"/>
+<text x="494" y="389" text-anchor="middle" font-size="27" fill="#6744bd" font-weight="590">语义断句模型</text>
+<text x="494" y="422" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">Namo 判为完整</text>
+<rect x="639" y="353" width="230" height="88" fill="#e8faff" stroke="#0c97ad" rx="12" stroke-width="2.2"/>
+<text x="754" y="389" text-anchor="middle" font-size="27" fill="#05758f" font-weight="590">连续静音</text>
+<text x="754" y="422" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">至少 150 毫秒</text>
+<path d="M240 442V460H355V482" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M494 442V482" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#purple)"/>
+<path d="M754 442V460H645V482" stroke="#0c97ad" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#cyan)"/>
+<rect x="285" y="484" width="430" height="58" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="2.2"/>
+<text x="500" y="522" text-anchor="middle" font-size="27" fill="#6744bd" font-weight="590">三项同时满足才触发</text>
+<path d="M500 543V575" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#purple)"/>
+<rect x="285" y="577" width="430" height="88" fill="#f3efff" stroke="#8060df" rx="12" stroke-width="2.2"/>
+<text x="500" y="613" text-anchor="middle" font-size="28" fill="#6744bd" font-weight="590">LLM 预生成</text>
+<text x="500" y="646" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">缓存候选文本，不播报、不写入历史</text>
+<path d="M223 241H77V453H143V488" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<rect x="29" y="490" width="228" height="129" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2"/>
+<text x="143" y="527" text-anchor="middle" font-size="26" fill="#194dbc" font-weight="595">最终稿 Final</text>
+<text x="143" y="566" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">确认单句结束</text>
+<text x="143" y="597" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">过滤与补说合并</text>
+<path d="M143 620V751H265" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<path d="M881 241H923V453H857V488" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<rect x="743" y="490" width="228" height="129" fill="#fff6e8" stroke="#e78122" rx="12" stroke-width="2"/>
+<text x="857" y="527" text-anchor="middle" font-size="26" fill="#ac500c" font-weight="595">用户恢复说话</text>
+<text x="857" y="566" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">撤销本轮候选</text>
+<text x="857" y="597" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="480">丢弃迟到的结果</text>
+<path d="M857 620V643H717" stroke="#e78122" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#orange)" stroke-dasharray="7 7"/>
+<path d="M500 666V705" stroke="#8060df" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#purple)" stroke-dasharray="7 7"/>
+<text x="520" y="694" text-anchor="start" font-size="22" fill="#6744bd" font-weight="490">无需等生成完成</text>
+<rect x="267" y="707" width="466" height="88" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="500" y="743" text-anchor="middle" font-size="28" fill="#194dbc" font-weight="590">最终校验</text>
+<text x="500" y="776" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">核对输入、版本和会话上下文</text>
+<path d="M500 796V816H260V837" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#green)"/>
+<path d="M500 816H740V837" stroke="#255fe2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#blue)"/>
+<rect x="52" y="839" width="416" height="88" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="2.2"/>
+<text x="260" y="875" text-anchor="middle" font-size="27" fill="#08764b" font-weight="590">命中 · 复用候选</text>
+<text x="260" y="908" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">沿用在途请求或已缓存的文本</text>
+<rect x="532" y="839" width="416" height="88" fill="#edf4ff" stroke="#255fe2" rx="12" stroke-width="2.2"/>
+<text x="740" y="875" text-anchor="middle" font-size="27" fill="#194dbc" font-weight="590">不匹配或无候选</text>
+<text x="740" y="908" text-anchor="middle" font-size="23" fill="#1e2f45" font-weight="465">按正式输入发起 LLM 请求</text>
+<path d="M260 928V947H740V928" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7"/>
+<path d="M500 947V960" stroke="#13a06a" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" marker-end="url(#green)"/>
+<rect x="222" y="962" width="556" height="58" fill="#eafaf1" stroke="#13a06a" rx="12" stroke-width="2.2"/>
+<text x="500" y="1000" text-anchor="middle" font-size="27" fill="#08764b" font-weight="590">流式 TTS 合成 → 电话播放</text>
+</svg>
