@@ -20,6 +20,14 @@
 .diary-body.reading-prose { margin: 0; padding: 0; font-size: .95rem; line-height: 1.9; }
 .diary-body .markdown > :first-child { margin-top: 0; }
 .diary-body .markdown > :last-child { margin-bottom: 0; }
+.diary-body .diary-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.diary-body .diary-gallery .article-image-row { display: contents; }
+.diary-body .diary-gallery .article-image img { aspect-ratio: 1; object-fit: cover; }
+.diary-gallery .article-image-caption { display: none; }
 .diary-pagination { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .75rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .8rem; line-height: 1.5; }
 .diary-pagination > :first-child { justify-self: start; }
 .diary-pagination > :last-child { justify-self: end; text-align: right; }

@@ -27,6 +27,41 @@
     "sha256": "1258fa785915146d714b70258d2a5a554fa0a290a543b0de61f71400c17d068c",
     "contentType": "image/png"
   },
+  "/images/diary/2026-12-25-day-off/arknights.webp": {
+    "width": 1447,
+    "height": 1102,
+    "bytes": 189098,
+    "sha256": "81cdd103c2a8496bf0a5230b2607fac57809beda26dc99be8bb86e961cc4ea0a",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2026-12-25-day-off/lunch.webp": {
+    "width": 2048,
+    "height": 1536,
+    "bytes": 292884,
+    "sha256": "364f295f272365b4431486b5d5ad869e28f9dca8d05ed58e434d95732469ed30",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2026-12-25-day-off/mahjong.webp": {
+    "width": 1641,
+    "height": 915,
+    "bytes": 325658,
+    "sha256": "02ad88afaee1a68f71e87f23a47768e19474506823c5bf37f51aa95b30141a42",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2026-12-25-day-off/skewers.webp": {
+    "width": 1536,
+    "height": 2048,
+    "bytes": 313254,
+    "sha256": "51d7771e513172be0aa9bafbd18c321edb89d08491fdcae4b14d67e65f1c2643",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2026-12-25-day-off/valorant.webp": {
+    "width": 2540,
+    "height": 1416,
+    "bytes": 431138,
+    "sha256": "0c920b5c940ff4ae4385d2a12274ab5fbde5a239115b89eec9ad727e45a5d017",
+    "contentType": "image/webp"
+  },
   "/images/mountains.jpg": {
     "width": 1000,
     "height": 667,
