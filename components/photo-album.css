@@ -1,0 +1,154 @@
+.photo-album {
+  --album-red: #bd462e;
+  --album-muted: var(--secondary, #726b62);
+  --album-hairline: var(--line, #dfdad1);
+  --album-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  container-type: inline-size;
+  width: 100%;
+  color: var(--title, #282622);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+[data-theme="dark"] .photo-album { --album-red: #f0957b; }
+.photo-album button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  padding: 0;
+  min-width: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.photo-album button:disabled { opacity: .25; cursor: default; }
+.photo-album button:focus-visible, .photo-album input:focus-visible { outline: 2px solid var(--album-red); outline-offset: 1px; }
+.album-note, .album-controls, .album-lightbox > div {
+  display: flex;
+  align-items: center;
+}
+.album-heading {
+  padding-bottom: 14px;
+  font: 600 clamp(17px, 5.2cqw, 27px)/1.45 "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: .035em;
+}
+.album-heading > span {
+  margin-right: .18em;
+  color: var(--album-red);
+  font: italic clamp(32px, 10cqw, 56px)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+}
+.album-months { display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1px solid var(--album-hairline); }
+.album-months button {
+  font: 13px/1 var(--album-mono);
+  height: 42px;
+  color: var(--album-muted);
+  position: relative;
+}
+.album-months button[aria-current], .album-months button:hover { color: var(--album-red); font-weight: 700; }
+.album-months button[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  background: currentColor;
+  height: 2px;
+}
+.album-spread {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(3px, .8cqw, 6px);
+  aspect-ratio: 1.5;
+  touch-action: pan-y pinch-zoom;
+}
+.album-spread button { position: relative; overflow: hidden; background: var(--album-hairline); cursor: zoom-in; }
+.album-spread button img {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+.album-spread .album-fit img:last-child { object-fit: contain; }
+.album-spread img.album-matte { transform: scale(1.25); filter: blur(22px) brightness(.57); }
+.album-spread:is([data-layout="ww"],[data-layout="www"]) { grid-auto-flow: row; }
+.album-spread:is([data-layout="pw"],[data-layout="pww"]) { grid-template-columns: 2fr 3fr; }
+.album-spread:is([data-layout="wp"],[data-layout="wwp"]) { grid-template-columns: 3fr 2fr; }
+.album-spread:is([data-layout="ppw"],[data-layout="pww"],[data-layout="wwp"],[data-layout="wpp"],[data-layout="pwp"]) { grid-template-rows: 1fr 1fr; }
+.album-spread:is([data-layout="ppw"],[data-layout="pww"],[data-layout="pwp"]) > :first-child { grid-row: 1 / 3; }
+.album-spread:is([data-layout="wpp"],[data-layout="wwp"]) > :last-child { grid-row: 1 / 3; }
+@media (prefers-reduced-motion: no-preference) {
+  .album-spread { animation: album-in .32s ease-out; }
+  @keyframes album-in { from { opacity: .72; } to { opacity: 1; } }
+}
+.album-note, .album-clock { font: 13px/1.5 var(--album-mono); color: var(--album-muted); }
+.album-note { margin-top: 12px; justify-content: space-between; }
+.photo-album input[type="range"] {
+  width: 100%;
+  display: block;
+  height: 24px;
+  margin: 0 0 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--album-red) 0 0) left center no-repeat, linear-gradient(var(--album-hairline) 0 0) left center no-repeat;
+  accent-color: var(--album-red);
+  appearance: none;
+  cursor: pointer;
+}
+.photo-album input::-webkit-slider-thumb { appearance: none; background: var(--album-red); width: 10px; height: 10px; border-radius: 50%; }
+.photo-album input::-moz-range-thumb { background: var(--album-red); width: 10px; height: 10px; border: 0; border-radius: 50%; }
+.album-controls { gap: 4px; margin-inline: -9px; }
+.album-controls button, .album-lightbox button { width: 40px; height: 42px; flex: none; }
+.album-controls .album-play { width: 42px; border-radius: 50%; color: white; background: var(--album-red); }
+.album-controls button:enabled:hover { opacity: .72; }
+.album-controls .album-play + button { margin-right: auto; }
+.album-clock { margin-inline: 6px; white-space: nowrap; }
+.album-clock span { opacity: .5; }
+@container (max-width: 460px) {
+  .album-controls { gap: 0; }
+  .album-controls button { width: 38px; }
+  .album-controls .album-play { width: 38px; height: 38px; }
+  .album-clock { font-size: 11px; margin-inline: 4px; }
+  .album-months button, .album-note { font-size: 12px; }
+}
+@container (max-width: 305px) {
+  .album-heading { letter-spacing: normal; }
+  .album-controls button { width: 32px; }
+}
+/* Keep the diary's fixed sidebar buttons clear of playback controls. */
+@media (max-width: 1080px) {
+  .diary-body .album-note { margin-right: 3.25rem; }
+  .diary-body .photo-album input[type="range"] { width: calc(100% - 3.25rem); }
+  .diary-body .album-controls { margin-right: 2.8rem; }
+}
+@container (max-width: 295px) {
+  .diary-body .album-clock { display: none; }
+}
+.album-lightbox {
+  border: 0;
+  padding: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  color: white;
+  background: #111;
+  margin: 0;
+  overscroll-behavior: contain;
+}
+.album-lightbox::backdrop { background: #111; }
+.album-lightbox[open] { display: grid; grid-template-rows: 56px minmax(0, 1fr) 70px; align-items: center; justify-items: center; }
+.album-lightbox .album-close { justify-self: end; margin-right: 12px; }
+.album-lightbox > img { margin: 0; width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y pinch-zoom; }
+.album-lightbox > div { justify-content: space-between; width: min(95%, 440px); }
+.album-lightbox span { font: 13px var(--album-mono); }
+body:has(.album-lightbox[open]) { overflow: hidden; }

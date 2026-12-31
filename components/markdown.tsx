@@ -12,8 +12,9 @@ import {
   type InlineNode,
   type MarkdownBlock,
 } from "../lib/markdown";
-import { getImageRow, groupImageParagraphs, splitImageRows } from "../lib/article-images";
+import { getImageRow, getPhotoAlbum, groupImageParagraphs, splitImageRows } from "../lib/article-images";
 import { ArticleImage } from "./article-image";
+import { PhotoAlbum } from "./photo-album";
 import { CodeBlock } from "./code-block";
 import { highlightRichCode } from "../lib/code-highlight";
 import { parseCodeMeta, type CodeMeta } from "../lib/code";
@@ -249,6 +250,13 @@ function ContentComponent({ name, props, children = [], slots = {}, inline = fal
     }
     case "mermaid": return <MermaidDiagram code={text("code") ?? ""} />;
     case "music-score": return <MusicScore abc={text("abc") ?? ""} />;
+    case "photo-album": {
+      const album = getPhotoAlbum(defaultBlocks, props.audio);
+      if (!album || inline || Object.keys(slots).some(key => key !== "default")) {
+        return wrap("", <>{fallback}{Object.keys(slots).filter(key => key !== "default").map(slot)}</>);
+      }
+      return <PhotoAlbum photos={album.photos.map(photo => ({ ...photo, src: imageUrl(photo.src) }))} audio={album.audio} heading={text("heading")} />;
+    }
     case "video-embed": return <VideoEmbed type={text("type")} id={text("id") ?? ""} autoplay={flag("autoplay")} ratio={text("ratio")} poster={text("poster")} width={text("width")} height={text("height")} zoom={numberProp(props, "zoom")} />;
     case "github": return <GithubCard repo={text("repo") ?? text("repository") ?? ""} title={text("title")} description={text("description")} />;
     case "br": return <br />;
