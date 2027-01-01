@@ -1,0 +1,25 @@
+content/diary/ja/2027-01-01-new-year.md
+  s_df544d913b13dd::t_1b2e5736626a5d 1-14
+content/diary/en/2027-01-01-new-year.md
+  s_df544d913b13dd::t_1b2e5736626a5d 1-14
+content/diary/2027-01-01-new-year.md
+  s_df544d913b13dd::t_1b2e5736626a5d 1-14
+content/image-assets.json
+  s_df544d913b13dd::t_26dd1e681b7dc3 1731-1772
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5daa1be843b82359d8a07e767b2905d4902c2b9c",
+  "prompts": {},
+  "sessions": {
+    "s_df544d913b13dd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d1ae-e781-7091-bbb8-84badc65e383",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
