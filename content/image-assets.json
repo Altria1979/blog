@@ -1728,6 +1728,48 @@
     "sha256": "578497c2ecbb494885527af68e2304059ae9d8ee9f3e3187843174155e962615",
     "contentType": "image/webp"
   },
+  "/images/diary/2027-01-01-new-year/arknights.webp": {
+    "width": 1403,
+    "height": 1059,
+    "bytes": 201972,
+    "sha256": "0ae4d3ff02a15d31f395402fa4161a9393e13a837f84d2abac154434c4d69adb",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2027-01-01-new-year/evening-sky.webp": {
+    "width": 1536,
+    "height": 2048,
+    "bytes": 550082,
+    "sha256": "cf21e9b436c0141b279ac91ebb7ea71d2b726ca593ba6dcf016131944e5a64fa",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2027-01-01-new-year/finale.webp": {
+    "width": 2545,
+    "height": 1440,
+    "bytes": 744414,
+    "sha256": "3ccd0265ed6d73e60aab4353254949450e522417a3adf305c32e1df398a83caf",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2027-01-01-new-year/first-firework.webp": {
+    "width": 2534,
+    "height": 1386,
+    "bytes": 210784,
+    "sha256": "9e4bd8a903a5e18d11120fa18106779d6c0d239cd856333ea7e472f6c71fe2e0",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2027-01-01-new-year/golden-fireworks.webp": {
+    "width": 2557,
+    "height": 1440,
+    "bytes": 687052,
+    "sha256": "d59a731669987cf87570a4bae98c3504dcbe9a7a350772dfbc89f6bd117dcddf",
+    "contentType": "image/webp"
+  },
+  "/images/diary/2027-01-01-new-year/red-sparks.webp": {
+    "width": 2554,
+    "height": 1440,
+    "bytes": 785558,
+    "sha256": "0573624036544d4a2ed6c1ce9f4328e94eb817a95465c1782887852e49153159",
+    "contentType": "image/webp"
+  },
   "/images/mountains.jpg": {
     "width": 1000,
     "height": 667,
