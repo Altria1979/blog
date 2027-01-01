@@ -1,0 +1,68 @@
+lib/footprints.ts
+  s_85290712ff7d8f::t_afee5b40ac08be 1-2,4-13,16-49,51-56,59-75
+  s_85290712ff7d8f::t_c2c3f83b9ba00d 3,14-15,50,57-58
+tests/footprint-calendar.test.ts
+  s_85290712ff7d8f::t_2bc5adf96547c8 1-42
+tests/i18n.test.ts
+  s_85290712ff7d8f::t_87615cb69ff598 11,16-17,54,87,110-119
+  s_85290712ff7d8f::t_8c02cfc4b54292 120-121
+app/_pages/footprints.tsx
+  s_85290712ff7d8f::t_baf7c56f5f981a 1-28
+tests/footprints.test.ts
+  s_85290712ff7d8f::t_f27cb7836ff2e4 1-54,62-73
+  s_85290712ff7d8f::t_805ab4003a061c 55-61
+docs/footprints.md
+  s_85290712ff7d8f::t_5d034ea407d460 1-45
+lib/i18n.ts
+  s_85290712ff7d8f::t_58dd7a6e4053c0 40
+app/[locale]/footprints/page.tsx
+  s_85290712ff7d8f::t_58dd7a6e4053c0 1-18
+lib/messages.ts
+  s_85290712ff7d8f::t_58dd7a6e4053c0 4,36,66
+lib/page-messages.ts
+  s_85290712ff7d8f::t_87615cb69ff598 5,27-30,74-77,121-124
+lib/footprint-messages.ts
+  s_85290712ff7d8f::t_baf7c56f5f981a 1-45
+components/footprints.css
+  s_85290712ff7d8f::t_895001b6fe0672 1-4,85-90,122-127
+  s_85290712ff7d8f::t_53c1ae76176881 5-84,91-121,128
+README.md
+  s_85290712ff7d8f::t_5d034ea407d460 119
+app/sitemap.ts
+  s_85290712ff7d8f::t_87615cb69ff598 7,12,15,17
+lib/markdown.ts
+  s_85290712ff7d8f::t_afee5b40ac08be 502-518
+lib/metadata.ts
+  s_85290712ff7d8f::t_87615cb69ff598 24,27-28,31,39
+components/footprint-calendar.tsx
+  s_85290712ff7d8f::t_895001b6fe0672 79-85,125,135
+  s_85290712ff7d8f::t_b61e1deeb4982e 1-78,86-124,126-134,136-155
+components/sidebar.tsx
+  s_85290712ff7d8f::t_58dd7a6e4053c0 18,21
+app/(zh)/footprints/page.tsx
+  s_85290712ff7d8f::t_58dd7a6e4053c0 1-8
+AGENTS.md
+  s_85290712ff7d8f::t_8fcf0b38cff763 18-21
+components/icon.tsx
+  s_85290712ff7d8f::t_58dd7a6e4053c0 7
+content/footprints/2027-01.md
+  s_85290712ff7d8f::t_f27cb7836ff2e4 1
+lib/footprint-calendar.ts
+  s_85290712ff7d8f::t_2bc5adf96547c8 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5158c4331f1eb67c2473c6fd60f22a2218acb1fb",
+  "prompts": {},
+  "sessions": {
+    "s_85290712ff7d8f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d169-9af9-76e1-84e1-8f8ba2c750cd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Altria1979 <hakusai22@qq.com>"
+    }
+  }
+}
