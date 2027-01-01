@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 该 Skill 保留 Altria 的资料、文章与现有 URL；评论、碎语、娱乐收藏暂缓。后续明确用户需求优先。使用它不自动扩大当前任务范围，也不授权接入作者服务或部署。
 
 新增依赖须有用户明确请求；优先复用现有实现。上方 Next.js 指令与生成标记必须保留。
+
+## 足迹写作
+
+用户说「记一下今天的足迹」时，按北京时间凌晨 04:00 换日，凌晨 00:00 至 03:59 归前一天。指定日期时直接使用该日期。按[足迹写作指南](docs/footprints.md)追加到 `content/footprints/YYYY-MM.md` 对应日期下，同一天只用一个标题。仅记录用户提供的内容。

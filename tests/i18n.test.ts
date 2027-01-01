@@ -8,10 +8,13 @@ import {
   isLocale,
   languageTag,
   localePath,
+  localeSwitchUrl,
   locales,
   splitLocalePath,
 } from "../lib/i18n.ts";
 import { getHeadings } from "../lib/markdown.ts";
+import { getMessages } from "../lib/messages.ts";
+import { getPageMessages } from "../lib/page-messages.ts";
 import { getPost, getPosts, getTranslationManifest, parsePost } from "../lib/posts.ts";
 
 const postSource = (metadata = "", content = "A complete article body.") =>
@@ -48,6 +51,7 @@ test("language URLs preserve legacy Chinese content paths, query values, and anc
   const paths = [
     "/posts/hello",
     "/diary",
+    "/footprints",
     "/about",
     "/rss.xml",
     "/posts/hello?from=search&next=%2Fja%2Fabout#reading",
@@ -80,7 +84,7 @@ test("locale detection recognizes only supported complete first path segments", 
 });
 
 test("application alternates keep Chinese canonical paths and exclude removed or unknown pages", () => {
-  for (const path of ["/", "/diary", "/about"]) {
+  for (const path of ["/", "/diary", "/footprints", "/about"]) {
     const expected = {
       zh: path === "/" ? "/zh" : path,
       en: localePath(path, "en"),
@@ -101,6 +105,18 @@ test("application alternates keep Chinese canonical paths and exclude removed or
   for (const path of ["/zh/about", "/posts/missing", "/en/posts/missing", "/english/about", "/%E0%A4%A"]) {
     assert.deepEqual(getLocaleAlternates(path, {}), {}, path);
   }
+});
+
+test("footprints labels agree with page titles and locale switches retain date links", () => {
+  const names = { zh: "足迹", en: "Footprints", ja: "足跡" };
+  for (const locale of locales) {
+    const path = localePath("/footprints", locale);
+    assert.equal(getMessages(locale).footprints, names[locale]);
+    assert.equal(getPageMessages(locale).footprints.title, names[locale]);
+    assert.ok(getPageMessages(locale).footprints.description("Altria").includes("Altria"));
+    assert.equal(localeSwitchUrl(path, "?date=2027-03-31", "#day"), `${path}?date=2027-03-31#day`);
+  }
+  assert.deepEqual(getLocaleAlternates("/zh/footprints", {}), {});
 });
 
 test("existing posts default to Chinese and translated posts retain their explicit group", () => {

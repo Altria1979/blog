@@ -1,7 +1,7 @@
 import type { Locale } from "./i18n";
 
 const zh = {
-  posts: "文章", diary: "日记", about: "关于", home: "首页",
+  posts: "文章", diary: "日记", footprints: "足迹", about: "关于", home: "首页",
   mainNavigation: "主导航", navigationMenu: "导航菜单", openNavigation: "打开导航菜单", closeNavigation: "关闭导航菜单",
   avatar: (name: string) => `${name} 的头像`, siteHome: (name: string) => `${name}首页`,
   sidebarNote: ["在自己的节奏里，", "把日子写成故事。"], email: "邮箱", aboutSite: "关于这个小站",
@@ -33,7 +33,7 @@ const zh = {
 type Messages = typeof zh;
 
 const en: Messages = {
-  posts: "Posts", diary: "Diary", about: "About", home: "Home",
+  posts: "Posts", diary: "Diary", footprints: "Footprints", about: "About", home: "Home",
   mainNavigation: "Main navigation", navigationMenu: "Navigation menu", openNavigation: "Open navigation menu", closeNavigation: "Close navigation menu",
   avatar: (name) => `${name}'s avatar`, siteHome: (name) => `${name} home`,
   sidebarNote: ["At my own pace,", "turning days into stories."], email: "Email", aboutSite: "About this blog",
@@ -63,7 +63,7 @@ const en: Messages = {
 };
 
 const ja: Messages = {
-  posts: "記事", diary: "日記", about: "このブログについて", home: "ホーム",
+  posts: "記事", diary: "日記", footprints: "足跡", about: "このブログについて", home: "ホーム",
   mainNavigation: "メインナビゲーション", navigationMenu: "ナビゲーションメニュー", openNavigation: "ナビゲーションメニューを開く", closeNavigation: "ナビゲーションメニューを閉じる",
   avatar: (name) => `${name}のアバター`, siteHome: (name) => `${name}のホーム`,
   sidebarNote: ["自分のペースで、", "日々を物語に。"], email: "メール", aboutSite: "このブログについて",

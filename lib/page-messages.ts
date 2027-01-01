@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 
 type PageMessages = {
   home: { loading: string };
+  footprints: { title: string; description: (author: string) => string };
   about: {
     title: string;
     description: (author: string) => string;
@@ -23,6 +24,10 @@ type PageMessages = {
 const messages: Record<Locale, PageMessages> = {
   zh: {
     home: { loading: "文章加载中…" },
+    footprints: {
+      title: "足迹",
+      description: (author) => `从年度热力图回看 ${author} 的季度目标和每天的学习、工作、游戏与生活随笔。`,
+    },
     about: {
       title: "关于",
       description: (author) =>
@@ -66,6 +71,10 @@ const messages: Record<Locale, PageMessages> = {
   },
   en: {
     home: { loading: "Loading posts…" },
+    footprints: {
+      title: "Footprints",
+      description: (author) => `Explore ${author}’s year, quarterly goals and daily notes on learning, work, games and life. Entries are in Chinese.`,
+    },
     about: {
       title: "About",
       description: (author) =>
@@ -109,6 +118,10 @@ const messages: Record<Locale, PageMessages> = {
   },
   ja: {
     home: { loading: "記事を読み込み中…" },
+    footprints: {
+      title: "足跡",
+      description: (author) => `${author} の四半期ごとの目標や、勉強、仕事、ゲーム、日々の暮らしの記録を年間カレンダーから振り返ります。本文は中国語です。`,
+    },
     about: {
       title: "このブログについて",
       description: (author) =>

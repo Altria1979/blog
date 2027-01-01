@@ -15,9 +15,10 @@ import { getMessages } from "@/lib/messages";
 import { useLocale } from "./locale-provider";
 
 
-const navigation: { href: string; label: "posts" | "diary" | "about"; icon: IconName }[] = [
+const navigation: { href: string; label: "posts" | "diary" | "footprints" | "about"; icon: IconName }[] = [
   { href: "/", label: "posts", icon: "posts" },
   { href: "/diary", label: "diary", icon: "pencil" },
+  { href: "/footprints", label: "footprints", icon: "footprints" },
   { href: "/about", label: "about", icon: "user" },
 ];
 

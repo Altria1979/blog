@@ -499,6 +499,23 @@ export function parseMarkdown(content: string): MarkdownBlock[] {
   return [...blocks, ...definitions];
 }
 
+/** Split before rendering so each section can resolve its own footnotes and anchors. */
+export function splitMarkdownSections(source: string, level: number) {
+  const headings = parseSource(source).flatMap((node) => {
+    if (node.type !== "heading" || node.depth !== level) return [];
+    const start = node.position?.start.offset;
+    const end = node.position?.end.offset;
+    return start === undefined || end === undefined ? [] : [{ start, end }];
+  });
+  return {
+    preamble: source.slice(0, headings[0]?.start),
+    sections: headings.map(({ start, end }, index) => ({
+      heading: source.slice(start, end),
+      content: source.slice(end, headings[index + 1]?.start),
+    })),
+  };
+}
+
 export function getHeadings(content: string): Heading[] {
   const headings: Heading[] = [];
   const visit = (blocks: MarkdownBlock[]) => {

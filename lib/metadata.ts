@@ -21,13 +21,14 @@ export function metadataAlternates(locale: Locale, paths: LocaleAlternates, fall
     types: { "application/rss+xml": localePath("/rss.xml", locale) },
   };
 }
-export function pageMetadata(page: "home" | "about", locale: Locale): Metadata {
+export function pageMetadata(page: "home" | "about" | "footprints", locale: Locale): Metadata {
   const path = page === "home" ? "/" : `/${page}`;
   const t = getPageMessages(locale);
-  const description = page === "about" ? t.about.description(blogConfig.author) : siteDescriptions[locale];
+  const title = page === "home" ? undefined : t[page].title;
+  const description = page === "home" ? siteDescriptions[locale] : t[page].description(blogConfig.author);
   return {
     // The feed renders its own title alongside the active client-side filters.
-    title: page === "about" ? t.about.title : undefined,
+    title,
     description,
     alternates: metadataAlternates(
       locale,
@@ -35,7 +36,7 @@ export function pageMetadata(page: "home" | "about", locale: Locale): Metadata {
       page === "home" ? defaultHomeLocale : "zh",
     ),
     openGraph: {
-      type: "website", title: page === "home" ? blogConfig.title : t.about.title, description,
+      type: "website", title: title ?? blogConfig.title, description,
       siteName: blogConfig.title, url: localePath(path, locale),
       locale: { zh: "zh_CN", en: "en_US", ja: "ja_JP" }[locale],
       images: [{ url: imageUrl("/images/mountains.jpg"), width: 1000, height: 667, alt: blogConfig.title }],

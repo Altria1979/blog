@@ -1,0 +1,128 @@
+/* Preserve the title and one subtitle line when browsing a quarter without a goal. */
+.footprints .diary-header { min-height: calc(2rem * 1.3 + .6rem + .9rem * 1.8); }
+.footprints .page-description { text-wrap: balance; }
+.footprint-goal-short { display: none; }
+.footprint-overview {
+  margin-bottom: 2.5rem;
+  color: var(--secondary);
+  font-size: .75rem;
+}
+.footprint-range,
+.footprint-caption,
+.footprint-controls,
+.footprint-scale {
+  display: flex;
+  align-items: center;
+}
+.footprint-range {
+  font-size: .9rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  min-height: 2.25rem;
+}
+.footprint-range select {
+  color: var(--text);
+  font: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  padding: .35rem;
+}
+.footprint-controls {
+  margin-left: auto;
+}
+.footprint-overview button {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.footprint-controls button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-radius: .45rem;
+  font-size: .8rem;
+}
+.footprint-controls button:hover:enabled {
+  background: var(--panel);
+  color: var(--accent);
+}
+.footprint-controls button:disabled { opacity: .35; }
+.footprint-quarter { display: none; }
+.footprint-grid {
+  display: grid;
+  grid-template-columns: 1.5rem repeat(var(--weeks), minmax(0, 1fr));
+  grid-template-rows: 1.75rem repeat(7, auto);
+  align-items: center;
+  font-size: .7rem;
+  margin: .25rem -1.5px .55rem 0;
+}
+.footprint-weekday { grid-column: 1; }
+.footprint-month,
+.footprint-day { grid-column-start: var(--week); }
+.footprint-month {
+  grid-row: 1;
+  grid-column-end: span 3;
+  white-space: nowrap;
+  padding-left: 1px;
+}
+.footprint-day {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+.footprint-day::before,
+.footprint-scale i {
+  background: var(--level, var(--line));
+  border-radius: 2px;
+}
+.footprint-day::before {
+  content: "";
+  width: calc(100% - 3px);
+  aspect-ratio: 1;
+}
+.footprint-overview [data-level="1"] { --level: color-mix(in srgb, var(--accent) 24%, var(--line)); }
+.footprint-overview [data-level="2"] { --level: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.footprint-overview [data-level="3"] { --level: color-mix(in srgb, var(--accent) 56%, var(--line)); }
+.footprint-overview [data-level="4"] { --level: color-mix(in srgb, var(--accent) 71%, var(--line)); }
+.footprint-overview [data-level="5"] { --level: color-mix(in srgb, var(--accent) 86%, var(--line)); }
+.footprint-overview [data-level="6"] { --level: var(--accent); }
+.footprint-day:hover::before { outline: 1px solid var(--secondary); outline-offset: 1px; }
+.footprint-day[aria-pressed="true"]::before { outline: 1.5px solid var(--text); outline-offset: 1px; }
+.footprint-day:focus-visible { outline-offset: 1px; z-index: 1; }
+.footprint-caption {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.footprint-scale { gap: 4px; }
+.footprint-scale i { width: 11px; height: 11px; }
+.footprint-scale i:first-child { margin-left: 3px; }
+.footprint-scale i:last-child { margin-right: 3px; }
+.footprints .diary-body .footprint-empty { color: var(--secondary); margin: 0; }
+
+@container (max-width: 634px) {
+  .footprint-overview { max-width: 28rem; }
+  .footprint-quarter { display: inline-block; }
+  .footprint-range > .footprint-quarter { margin-left: .4em; }
+  .footprint-grid {
+    grid-template-columns: 1.5rem repeat(14, minmax(0, 1fr));
+    margin-top: 0;
+    font-size: .75rem;
+  }
+  .footprint-grid [data-outside="true"] { display: none; }
+  .footprint-day, .footprint-month { grid-column-start: var(--local-week); }
+  .footprint-day::before { width: calc(100% - 5px); border-radius: 3px; }
+}
+@container (max-width: 480px) {
+  .footprint-overview { margin-bottom: 2rem; }
+}
+@container (max-width: 350px) {
+  .footprint-goal-title { display: none; }
+  .footprint-goal-short { display: inline; }
+  .footprint-scale { gap: 3px; }
+  .footprint-scale i { width: 9px; height: 9px; }
+}
